@@ -90,6 +90,11 @@ const GROUP={
    [
     26
    ]
+  ],
+  [
+   [
+    27
+   ]
   ]
  ],
  "topicWeights": [
@@ -98,8 +103,14 @@ const GROUP={
   2,
   1,
   2,
+  2,
   2
  ],
+ "relativPlan": {
+  "ab": 20801,
+  "akkTage": 5,
+  "kaertchenTage": 10
+ },
  "sound": false,
  "ohneKarten": [
   "po:Sonne",
@@ -359,7 +370,8 @@ const STAGES=[
  {id:12,name:"Adjektive im Akkusativ",desc:"den und einen großen ..."},
  {id:13,name:"Adjektive im Dativ",desc:"mit dem, mit einem: immer -en"},
  {id:14,name:"Adjektive gemischt",desc:"alle Artikel, alle Fälle"},
- {id:26,name:"der oder den?",desc:"Der Bär frisst den Honig."}
+ {id:26,name:"der oder den?",desc:"Der Bär frisst den Honig."},
+ {id:27,name:"Relativsätze",desc:"ein Kleid, das neu ist"}
 ];
 const INTRO={   // kurz halten (Mike 2026-09-27): hoechstens zwei kurze Saetze mit Beispiel
  2:"Mehrzahl heißt: mehr als eins. Der Artikel ist dann immer die: der Ball → die Bälle.",
@@ -375,7 +387,9 @@ const INTRO={   // kurz halten (Mike 2026-09-27): hoechstens zwei kurze Saetze m
  12:"Beim der-Wort: den großen Hund, einen großen Hund. Sonst wie vorher.",
  13:"Nach mit immer -en: mit dem großen Hund, mit einer kleinen Katze.",
  14:"Alles gemischt. Schau auf den Artikel: -e, -er, -es oder -en?",
- 26:"Der Bär (wer?) frisst den Honig (was?). Nur bei „was?“ wird der zu den."
+ 26:"Der Bär (wer?) frisst den Honig (was?). Nur bei „was?“ wird der zu den.",
+ 27:"Nach dem Komma kommt der, die oder das. Das Wort passt zum Nomen davor, auch nach ein, eine, einen oder mein: ein Kleid (das Kleid), das neu ist; einen Tisch (der Tisch), der wackelt.",
+ "27a":"Mach aus dem Teil nach dem Komma einen Satz mit dem Nomen: ein Zug, der hier hält → Der Zug hält hier; ein Zug, den ich nehme → Ich nehme den Zug. die und das bleiben gleich."
 };
 const ADJ_LEAD={nom:["Das ist"], akk:["Ich sehe"], dat:["Hier ist ein Bild mit"]};   // passt zu jedem Nomen (nicht: mit einem wilden Elch spielen)
 

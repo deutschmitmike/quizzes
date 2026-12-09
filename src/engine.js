@@ -732,7 +732,13 @@ const TOPIC_SETS=[
  {stage:22, kind:"cloze", hint:"Welches Pronomen?", data:`%%DATA:dativpronomen%%`},
  {stage:23, kind:"cloze", hint:"Welches Reflexivpronomen?", data:`%%DATA:reflexiv%%`},
  {stage:24, kind:"cloze", hint:"Konjunktiv II", data:`%%DATA:konjunktiv2%%`},
- {stage:25, kind:"cloze", hint:"Welches Relativpronomen?", data:`%%DATA:relativ%%`}];
+ {stage:25, kind:"cloze", hint:"Welches Relativpronomen?", data:`%%DATA:relativ%%`},
+ {stage:27, kind:"cloze", hint:"Welches Wort passt?", data:`%%DATA:relativ_kyana%%`}];   // Kyana (Mike 2026-12-09): Relativsaetze Nominativ/Akkusativ, 9. Feld = Fall N/A, Hinweisfeld leer (sonst verraet es den Artikel)
+// Relativsaetze Kyana (Stufe 27): Freischaltung nach Uebungstagen mit diesem Thema (CFG.relativPlan: ab = erster Tag, akkTage, kaertchenTage)
+function relTage(){ return Object.keys(S.relTage||{}).length; }
+function relNeuOk(it){ const R=CFG.relativPlan; if(!R||it.stage!==27) return true;   // darf diese Karte neu dazukommen?
+  if(today()<R.ab) return false; const f=TITEM[it.id]; return !(f&&f[8]==="A"&&relTage()<R.akkTage); }
+function relAkk(it){ const f=it&&it.stage===27&&TITEM[it.id]; return !!(f&&f[8]==="A"); }
 function hashId(t){ let h=5381; for(let i=0;i<t.length;i++) h=((h<<5)+h+t.charCodeAt(i))>>>0; return h.toString(36); }
 const TSET={}, TITEM={};
 TOPIC_SETS.forEach(ts=>{ TSET[ts.stage]=ts; ts.rows=ts.data.trim()?ts.data.trim().split("\n").map(l=>l.split("|")):[]; });
@@ -754,6 +760,9 @@ function tileBlocks(target, variants){ const P=/[.?!]$/.exec(target), punct=P?P[
   const B=blocks.map(x=>x.join(" ")); if(B.length<3) return null;
   if(B.length>=5) B.splice(2,2,B[2]+" "+B[3]);   // Subjekt + naechster Teil zusammen, sonst waeren Umstellungen wie "hat selbst Mia" moeglich
   return {fixed:B[0], tiles:B.slice(1), punct}; }
+function relKaertchen(f){ const i=f[0].indexOf("{_}"), m=/[.?!]$/.exec(f[0]), punct=m?m[0]:"";   // fester Anfang bis zum Komma, dann das richtige Wort, die Woerter danach und die drei anderen als Kaertchen
+  const rest=f[0].slice(i+3).replace(/[.?!]$/,"").trim().split(" "); const extra=[f[3],f[4],f[6]].filter(Boolean);
+  return {fixed:f[0].slice(0,i).trim(), tiles:[f[2]].concat(rest), extra, punct, hint:"Bau den Satz zu Ende. Das Verb kommt ans Ende. Bei zwei Verben steht habe, hast, hat, ist, kann, kannst oder will ganz hinten."}; }
 function topicCard(it){
   if(it.kind==="order"||it.kind==="cloze"){ const f=TITEM[it.id], ts=TSET[it.stage];
     if(it.kind==="order"){ const q=/\?$/.test(f[0]), w=q&&/^(\S+ )?(wann|was|wo|wohin|woher|warum|wie|wer|wen|wem|welche[rsnm]?)\b/i.test(f[0]);
@@ -761,7 +770,9 @@ function topicCard(it){
       return {prompt:'<div class="hint">'+ts.hint+'</div>', options:shuffle([f[0],f[1],f[2]]), correct:f[0], tiles:tb,
       scaffold:!q?"Im Hauptsatz steht das konjugierte Verb an Position 2.":w?"In W-Fragen steht das Verb direkt nach dem Fragewort (Position 2).":"In Ja/Nein-Fragen steht das Verb ganz vorne (Position 1).",
       explain:f[3]||"", speak:f[0]}; }
-    return {prompt:'<div class="hint">'+ts.hint+'</div><div class="sentence">'+f[0].replace("{_}",'<span class="blank">?</span>')+'</div><div class="scaffold" style="margin-top:10px;">'+(f[1].indexOf("(")>=0?f[1]:"("+f[1]+")")+'</div>',
+    const relK=it.stage===27&&CFG.relativPlan&&relTage()>=CFG.relativPlan.kaertchenTage&&Math.random()<0.5?relKaertchen(f):null;   // Wortsalat: Relativsatz aus Kaertchen, die vier Woerter der/die/das/den liegen dabei
+    return {prompt:'<div class="hint">'+ts.hint+'</div><div class="sentence">'+f[0].replace("{_}",'<span class="blank">?</span>')+'</div>'+(f[1]?'<div class="scaffold" style="margin-top:10px;">'+(f[1].indexOf("(")>=0?f[1]:"("+f[1]+")")+'</div>':''),
+      tiles:relK, satz:relK?f[0].replace("{_}",f[2]):null,
       options:shuffle([f[2],f[3],f[4]].concat(f[6]?[f[6]]:[])), correct:f[2], scaffold:maskAns(f[5],f[2]),   /* 7. Feld = optionale 4. Antwort */ explain:f[5]||"", speak:f[0].replace("{_}",f[2]), blankFill:true, fills:[f[2]], typed:[f[2]].concat(/\(wo\?\)/.test(f[5]||"")&&/^in (der|dem)$/.test(f[2])?["wo"]:[]).concat(f[7]?f[7].split(";"):[]), typedHint:"Lösung eintippen"}; }   /* 8. Feld = weitere richtige Tipp-Antworten (a;b) */
   const big='<div class="word" style="font-size:clamp(24px,7vw,34px)">';
   if(it.kind==="pres"||it.kind==="modal"){ const v=PBY[it.kind+":"+it.word], s=rnd(v.sents), corr=v.forms[s.p];
@@ -1716,7 +1727,7 @@ function startSession(mode){
     { const GROUPS_ALL=CFG.topicGroups, GW_ALL=CFG.topicWeights, STEP_OPEN=3;   // Themen und Gewichte kommen aus dem Steckbrief
       const START=startPhase(), da=st=>STAGES.some(x=>x.id===st)&&(!START||START.includes(st)||(FOCUS&&+FOCUS.stage===st));   // sanfter Start: erste Tage nur einige Themen (ein Lehrer-Schwerpunkt gilt trotzdem)
       const GROUPS=[], GW=[]; GROUPS_ALL.forEach((g,i)=>{ if(g.flat().some(da)){ GROUPS.push(g.map(t=>t.filter(da)).filter(t=>t.length)); GW.push(GW_ALL[i]); } });   // Themen in Stufen-Ebenen: Artikel, Plural, Praepositionen, Pronomen, Adjektive, Verben
-      const orderStage=st=>{ const c=ITEMS.filter(it=>it.stage===st&&!S.cards[it.id]);
+      const orderStage=st=>{ const c=ITEMS.filter(it=>it.stage===st&&!S.cards[it.id]&&relNeuOk(it));
         if(FACH_ALLEIN||(CFG.fachDazu&&FACH.some(x=>x.th===st))) return c;   // Fachwortschatz: Reihenfolge der Datei (Bedeutung, Artikel, Mehrzahl je Wort)
         if(st===1){ const byG={der:[],die:[],das:[]}; c.sort((a,b)=>nounKey(a)-nounKey(b)).forEach(it=>byG[G[it.word]].push(it));   // haeufigste zuerst, Artikel ausgewogen
           const wk=weakGenus(); const ord= wk ? shuffle(["der","die","das"].filter(g=>g!==wk)).flatMap(g=>[wk,g]) : shuffle(["der","die","das"]); const p=[]; let x=0;   // schwaechster Artikel doppelt
@@ -1725,7 +1736,7 @@ function startSession(mode){
         if(st===15||st===16){ const vz=CFG.verbenZuerst||[], vk=it=>{ const i=vz.indexOf(it.word); return i>=0?i:1000+VBY[it.word].rank; }; return c.sort((a,b)=>vk(a)-vk(b)); }   // verbenZuerst im Steckbrief (Mia & Olivia, Mike 2026-11-13): Alltagsverben zuerst, sonst Haeufigkeit
         if(st===17||st===18) return c;   // Praesens/Modalverben: Reihenfolge der Datei = Haeufigkeit
         return shuffle(c); };
-      const seenIn=st=>ITEMS.filter(it=>it.stage===st&&S.cards[it.id]).length, leftIn=st=>ITEMS.some(it=>it.stage===st&&!S.cards[it.id]);
+      const seenIn=st=>ITEMS.filter(it=>it.stage===st&&S.cards[it.id]).length, leftIn=st=>ITEMS.some(it=>it.stage===st&&!S.cards[it.id]&&relNeuOk(it));
       const ws=weakStage(STAGES.map(x=>x.id).filter(x=>x!==1));                     // schwaechste Stufe: ihr Thema bekommt mehr
       const w=GW.map((x,i)=>x+(ws&&GROUPS[i].flat().includes(+ws)?1:0)+(FOCUS&&GROUPS[i].flat().includes(+FOCUS.stage)?4:0));   // Lehrer-Schwerpunkt: deutlich mehr
       const lists=GROUPS.map(gr=>{ const open=[]; for(let i=0;i<gr.length;i++){ if(i===0||gr[i-1].every(st=>seenIn(st)>=STEP_OPEN||!leftIn(st))) open.push(...gr[i]); else break; }   // naechste Ebene, wenn jede Stufe davor STEP_OPEN Karten gesehen hat
@@ -1744,7 +1755,7 @@ function startSession(mode){
         ITEMS.filter(it=>it.stage===1&&!S.cards[it.id]&&!neu.includes(it)).sort((a,b)=>nounKey(a)-nounKey(b)).forEach(it=>byG[G[it.word]].push(it));   // je Artikel: haeufigste Woerter zuerst
         p=[]; const wk=weakGenus(); const ord= wk ? shuffle(["der","die","das"].filter(g=>g!==wk)).flatMap(g=>[wk,g]) : shuffle(["der","die","das"]); let x=0;   // schwaechster Artikel kommt doppelt so oft
         while(byG.der.length||byG.die.length||byG.das.length){ const g=ord[x%ord.length]; if(byG[g].length) p.push(byG[g].shift()); x++; }
-      } else { const c=ITEMS.filter(it=>it.stage===stage&&!S.cards[it.id]&&!neu.includes(it));
+      } else { const c=ITEMS.filter(it=>it.stage===stage&&!S.cards[it.id]&&!neu.includes(it)&&relNeuOk(it));
         p = stage===2 ? c.sort((a,b)=>nounKey(a)-nounKey(b)) : shuffle(c); }   // Mehrzahl: haeufigste zuerst
       let a=0; for(let i=0;i<p.length&&a<k&&neu.length<poolMax;i++){neu.push(p[i]);a++;}};
     let stagesNew=[]; for(let st=1;st<=S.unlocked;st++){ if(ITEMS.some(it=>it.stage===st&&!S.cards[it.id])) stagesNew.push(st); }
@@ -1771,13 +1782,13 @@ function startSession(mode){
     const dueCapped=due.slice(0,MAX_SESSION-MIN_NEW);               // Wiederholungen zuerst (gut für unregelmäßiges Spielen)
     const room=Math.max(0,MAX_SESSION-dueCapped.length);
     queue=dueCapped.concat(neu.slice(0,room));                       // neue nur, wenn nach den Wiederholungen Platz bleibt
-    if(FOCUS){   // Lehrer-Schwerpunkt: jede Runde mindestens FOCUS_MIN Karten des Themas, auch bei Rueckstau (sonst steuert er nur die wenigen neuen Karten; Mike 2026-10-11)
+    if(FOCUS){ const FMIN=+FOCUS.min||FOCUS_MIN;   // Lehrer-Schwerpunkt: jede Runde mindestens FOCUS_MIN Karten des Themas (oder FOCUS.min), auch bei Rueckstau (sonst steuert er nur die wenigen neuen Karten; Mike 2026-10-11)
       const fs=+FOCUS.stage, inQ=new Set(queue.map(q=>q.id)), hat=queue.filter(q=>q.stage===fs).length;
-      if(hat<FOCUS_MIN && STAGES.some(x=>x.id===fs) && (CFG.allOpen||fs<=S.unlocked)){
-        const frisch=ITEMS.filter(it=>it.stage===fs&&!S.cards[it.id]);
+      if(hat<FMIN && STAGES.some(x=>x.id===fs) && (CFG.allOpen||fs<=S.unlocked)){
+        const frisch=ITEMS.filter(it=>it.stage===fs&&!S.cards[it.id]&&relNeuOk(it));
         if(fs===1||fs===2) frisch.sort((a,b)=>nounKey(a)-nounKey(b)); else shuffle(frisch);   // Nomen: haeufigste zuerst
         const bald=ITEMS.filter(it=>it.stage===fs&&S.cards[it.id]&&!inQ.has(it.id)).sort((a,b)=>S.cards[a.id].due-S.cards[b.id].due);   // ist das Thema durch: bald faellige als Extra-Uebung
-        const dazu=frisch.concat(bald).slice(0,FOCUS_MIN-hat);
+        const dazu=frisch.concat(bald).slice(0,FMIN-hat);
         let frei=Math.max(0,MAX_SESSION-queue.length);
         for(let i=queue.length-1;i>=0&&frei<dazu.length;i--) if(queue[i].stage!==fs){ queue.splice(i,1); frei++; }   // Platz: hinten stehen die am wenigsten dringenden, sie kommen beim naechsten Mal
         queue=queue.concat(dazu.slice(0,frei));
@@ -1800,13 +1811,14 @@ function nextCard(){
   if(queue.length===0){ finishSession(); return; }
   current=queue[0];
   if(CFG.intros && INTRO[current.stage] && !(S.seenIntro&&S.seenIntro[current.stage])
-     && !Object.keys(S.cards).some(id=>byId[id]&&byId[id].stage===current.stage)){ showIntro(current.stage); return; }   // nur bei einem Thema, das noch nie geuebt wurde
+     && !Object.keys(S.cards).some(id=>byId[id]&&byId[id].stage===current.stage)){ showIntro(current.stage); return; }
+  if(CFG.intros && relAkk(current) && INTRO["27a"] && !(S.seenIntro&&S.seenIntro["27a"]) && !Object.keys(S.cards).some(id=>byId[id]&&relAkk(byId[id]))){ showIntro("27a"); return; }   // Relativsaetze: neu mit den   // nur bei einem Thema, das noch nie geuebt wurde
   renderCurrent();
 }
 function showIntro(stage){
   const box=document.getElementById("promptBox"), opts=document.getElementById("opts"), fb=document.getElementById("fb");
   fb.textContent=""; fb.className="feedback"; opts.innerHTML="";
-  box.innerHTML='<div class="hint">Neu: '+stageName(stage)+'</div><div class="intro">'+INTRO[stage]+'</div>';
+  box.innerHTML='<div class="hint">Neu: '+(stage==="27a"?stageName(27)+" mit den":stageName(stage))+'</div><div class="intro">'+INTRO[stage]+'</div>';
   { const rem=new Set(queue.map(q=>q.id)).size, done=Math.max(0,sessionTotal-rem); document.getElementById("sessN").textContent=done+"/"+sessionTotal; document.getElementById("progBar").style.width=(sessionTotal?100*done/sessionTotal:0)+"%"; }
   const b=document.createElement("button"); b.className="btn big"; b.textContent="Verstanden, los!";
   b.onclick=()=>{ S.seenIntro=S.seenIntro||{}; S.seenIntro[stage]=1; save(); renderCurrent(); };
@@ -1833,16 +1845,17 @@ function renderCurrent(){
     setTimeout(()=>{ try{inp.focus();}catch(e){} },60);
   } else if(recall && d.tiles && CFG.typedRecall){                          // sichere Satzbau-Karte: Satz aus Kaertchen bauen
     if(it.kind==="order") box.innerHTML='<div class="hint">Bau den Satz: tippe die Teile in der richtigen Reihenfolge.</div>';
-    const T=d.tiles.tiles, built=[], pool=shuffle(T.map((x,i)=>i)); if(pool.every((x,i)=>x===i)) pool.reverse();
+    if(d.tiles.hint) box.innerHTML='<div class="hint">'+d.tiles.hint+'</div>';
+    const T=d.tiles.tiles.concat(d.tiles.extra||[]), N=d.tiles.tiles.length, built=[], pool=shuffle(T.map((x,i)=>i)); if(pool.every((x,i)=>x===i)) pool.reverse();
     const line=document.createElement("div"); line.style.cssText="font-size:clamp(18px,5vw,24px); font-weight:700; text-align:center; min-height:44px; margin:0 0 10px;";
     const chips=document.createElement("div"); chips.style.cssText="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px;";
     const b=document.createElement("button"); b.className="ctlbtn weiter"; b.textContent="Prüfen"; b.style.display="none";
-    const draw=()=>{ line.textContent=[d.tiles.fixed].concat(built.map(i=>T[i])).join(" ")+(built.length===T.length?d.tiles.punct:" …");
+    const draw=()=>{ line.textContent=[d.tiles.fixed].concat(built.map(i=>T[i])).join(" ")+(built.length===N?d.tiles.punct:" …");
       chips.innerHTML=""; pool.forEach(i=>{ const c=document.createElement("button"); c.className="ctlbtn"; c.textContent=T[i]; c.style.fontSize="18px"; c.disabled=built.includes(i); c.style.opacity=c.disabled?"0.3":"1";
         c.onclick=()=>{ if(!built.includes(i)){ built.push(i); draw(); } }; chips.appendChild(c); });
-      b.style.display=built.length===T.length?"":"none"; };
+      b.style.display=built.length===N?"":"none"; };
     const back=document.createElement("button"); back.className="ctlbtn"; back.textContent="⌫"; back.onclick=()=>{ built.pop(); draw(); };
-    b.onclick=()=>finishRecall(satzOk(d,[d.tiles.fixed].concat(built.map(i=>T[i])).join(" ")+d.tiles.punct), d, it);
+    b.onclick=()=>{ const s=[d.tiles.fixed].concat(built.map(i=>T[i])).join(" ")+d.tiles.punct; if(d.satz) letzteEingabe=s; finishRecall(d.satz?s===d.satz:satzOk(d,s), d, it); };
     const row=document.createElement("div"); row.style.cssText="display:flex; gap:8px; justify-content:center;"; row.appendChild(back); row.appendChild(b);
     opts.appendChild(line); opts.appendChild(chips); opts.appendChild(row); draw();
   } else if(recall && d.typed && CFG.typedRecall){                             // sichere Karte: selbst schreiben (Plural, Perfekt, Praeteritum)
@@ -1900,7 +1913,7 @@ let letzteEingabe="";   // getippte Antwort, wird bei Fehler angezeigt
 function finishRecall(right,d,it){ if(!answeredAt) answeredAt=Date.now();                          // Tipp-Modus: Ergebnis + Weiter (wie answer, aber ohne Knopf-Markierung)
   const fb=document.getElementById("fb"); document.getElementById("opts").innerHTML=""; if(d.blankFill) fillBlanks(d);
   if(right){ fb.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]; fb.className="feedback ok"; beep(true); setMascot("playMascot","happy",true); }
-  else { fb.innerHTML=GENTLE[Math.floor(Math.random()*GENTLE.length)]+" Richtig ist: "+d.correct+(d.auch?" (auch: "+d.auch.join(", ")+")":"")+(letzteEingabe?'<span class="why">Du hast geschrieben: „'+esc(letzteEingabe)+'“</span>':'')+'<span class="why">'+d.explain+'</span>'; fb.className="feedback bad"; beep(false); setMascot("playMascot","oops"); }
+  else { fb.innerHTML=GENTLE[Math.floor(Math.random()*GENTLE.length)]+" Richtig ist: "+(d.tiles&&d.satz?"„"+esc(d.satz)+"“":d.correct)+(d.auch?" (auch: "+d.auch.join(", ")+")":"")+(letzteEingabe?'<span class="why">Du hast geschrieben: „'+esc(letzteEingabe)+'“</span>':'')+'<span class="why">'+d.explain+'</span>'; fb.className="feedback bad"; beep(false); setMascot("playMascot","oops"); }
   pending={d,it,right}; say(d.speak); fb.insertAdjacentHTML("beforeend", zhHtml(it,d)); letzteEingabe="";
   const ctl=document.createElement("div"); ctl.className="ctl";
   const nb=document.createElement("button"); nb.className="ctlbtn weiter"; nb.textContent="Weiter ›"; nb.onclick=commitNext; ctl.appendChild(nb);
@@ -1911,6 +1924,7 @@ function commitNext(){
   if(!pending) return; const {d,it,right}=pending; pending=null;
   if(advTimer){clearTimeout(advTimer);advTimer=null;}
   const card=S.cards[it.id]||{box:0,due:today(),miss:0,born:today()};
+  if(it.stage===27&&CFG.relativPlan){ S.relTage=S.relTage||{}; S.relTage[today()]=1; }   // Relativsaetze Kyana: Uebungstage mit diesem Thema (schalten Akkusativ und Kaertchen frei)
   const firstAttempt=!missSess[it.id];
   if(firstAttempt){ S.stats=S.stats||{attempts:0,firstRight:0}; S.stats.attempts++; if(right) S.stats.firstRight++; }  // Genauigkeit erster Versuch
   { S.log=S.log||[]; let L=S.log[S.log.length-1];                // Uebungstagebuch: pro Tag Karten, Treffer im 1. Versuch, falsche Karten, erste/letzte Antwort
@@ -2150,14 +2164,15 @@ let tapN=0, tapT=null;   // Eltern-Bereich versteckt: 5x auf die Begrüßung tip
 };
 if(ERLAUBT && SYNC_URL && S.playerName && ERLAUBT.indexOf(S.playerName)<0){ S=fresh(); fixS(); save(); }   // alte Testnamen auf diesem Geraet vergessen
 if(SYNC_URL && !S.playerName && !(CFG.allowSkip && S.noName)){ show("welcome"); } else { show("home"); }  // Name zuerst (Willkommensseite), sonst direkt zur Startseite
-function holeFocus(){ if(SYNC_URL){ try{ fetch(SYNC_URL+FOCUS_PATH+".json?t="+Date.now()).then(r=>r.json()).then(fo=>{ FOCUS=(fo&&fo.stage&&fo.until>=today())?fo:null; }).catch(()=>{}); }catch(e){} } }   // Lehrer-Schwerpunkt holen
+function holeFocus(){ if(SYNC_URL){ try{ fetch(SYNC_URL+FOCUS_PATH+".json?t="+Date.now()).then(r=>r.json()).then(fo=>{ FOCUS=(fo&&fo.stage&&fo.until>=today()&&!(fo.from>today()))?fo:null; }).catch(()=>{}); }catch(e){} } }   // Lehrer-Schwerpunkt holen
 holeFocus(); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") holeFocus(); });   // auch wenn die App lange im Hintergrund offen war
 cloudSync();   // beim Oeffnen neueren Online-Stand holen (falls SYNC_URL gesetzt)
 
 /* ===== Lehrer: Schwerpunkt nur anzeigen. Setzen nur Mike ueber Claude Code (Mike 2026-10-31), keine Knoepfe mehr ===== */
 (function(){ const now=document.getElementById("focusNow"); if(!now) return;
   const url=DB_BASE+FOCUS_PATH+".json";
-  const show=fo=>{ now.textContent=(fo&&fo.stage&&fo.until>=today())?("Aktuell: "+fo.name+" (noch "+(fo.until-today())+" Tage)"):"Aktuell: kein Schwerpunkt"; };
+  const show=fo=>{ now.textContent=(fo&&fo.stage&&fo.until>=today())?(fo.from>today()?"Geplant: "+fo.name+" (ab "+datumKurz(fo.from)+", "+(fo.until-fo.from+1)+" Tage)":"Aktuell: "+fo.name+" (noch "+(fo.until-today())+" Tage)"):"Aktuell: kein Schwerpunkt"; };
+  function datumKurz(n){ const x=new Date(n*86400000); return x.getUTCDate()+"."+(x.getUTCMonth()+1)+"."; }
   fetch(url+"?t="+Date.now()).then(r=>r.json()).then(show).catch(()=>{ now.textContent="offline"; });
 })();
 /* ===== Fortschritt als Datei sichern / laden (zusaetzlich zur Online-Sicherung) ===== */

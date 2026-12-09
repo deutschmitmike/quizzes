@@ -1,0 +1,66 @@
+Ich habe ein Geschenk bekommen, {_} mir gefällt.||das|der|die|das Geschenk → das. Das Geschenk gefällt mir.|den||N
+Der Nachbar hat einen Hund, {_} nachts bellt.||der|die|das|der Hund → der. Der Hund bellt nachts.|den||N
+Ich habe eine Freundin, {_} gut singen kann.||die|der|das|die Freundin → die. Die Freundin kann gut singen.|den||N
+Das ist der Film, {_} ich zweimal gesehen habe.||den|der|die|der Film → den. Ich habe den Film zweimal gesehen.|das||A
+Das ist ein Buch, {_} sehr spannend ist.||das|der|die|das Buch → das. Das Buch ist sehr spannend.|den||N
+Ich habe einen Freund, {_} in Berlin wohnt.||der|die|das|der Freund → der. Der Freund wohnt in Berlin.|den||N
+Hier ist ein Bild, {_} ich gemalt habe.||das|der|die|das Bild → das. Ich habe das Bild gemalt.|den||A
+Das ist meine Jacke, {_} ich so gern trage.||die|der|das|die Jacke → die. Ich trage die Jacke so gern.|den||A
+Wir haben ein Haus, {_} einen großen Garten hat.||das|der|die|das Haus → das. Das Haus hat einen großen Garten.|den||N
+Hier ist mein Stift, {_} nicht mehr schreibt.||der|die|das|der Stift → der. Der Stift schreibt nicht mehr.|den||N
+Wo ist der Schlüssel, {_} du gefunden hast?||den|der|die|der Schlüssel → den. Du hast den Schlüssel gefunden.|das||A
+Das ist meine Lehrerin, {_} immer so nett ist.||die|der|das|die Lehrerin → die. Die Lehrerin ist immer so nett.|den||N
+Ich habe ein Fahrrad, {_} Papa repariert hat.||das|der|die|das Fahrrad → das. Papa hat das Fahrrad repariert.|den||A
+Das ist ein Schal, {_} mein Onkel gekauft hat.||den|der|die|der Schal → den. Mein Onkel hat den Schal gekauft.|das||A
+Wir singen ein Lied, {_} wir gut kennen.||das|der|die|das Lied → das. Wir kennen das Lied gut.|den||A
+Wir haben einen Lehrer, {_} lustig ist.||der|die|das|der Lehrer → der. Der Lehrer ist lustig.|den||N
+Das ist mein Zimmer, {_} ganz klein ist.||das|der|die|das Zimmer → das. Das Zimmer ist ganz klein.|den||N
+Ich habe eine Brille, {_} ich zum Lesen brauche.||die|der|das|die Brille → die. Ich brauche die Brille zum Lesen.|den||A
+Hier kommt ein Bus, {_} zur Schule fährt.||der|die|das|der Bus → der. Der Bus fährt zur Schule.|den||N
+Hier ist ein Pulli, {_} mein Opa gestrickt hat.||den|der|die|der Pulli → den. Mein Opa hat den Pulli gestrickt.|das||A
+Wir haben eine Katze, {_} viel schläft.||die|der|das|die Katze → die. Die Katze schläft viel.|den||N
+Wir haben ein Kaninchen, {_} Möhren liebt.||das|der|die|das Kaninchen → das. Das Kaninchen liebt Möhren.|den||N
+Ich habe ein Eis gekauft, {_} ich jetzt esse.||das|der|die|das Eis → das. Ich esse das Eis jetzt.|den||A
+Im Zoo gibt es einen Affen, {_} Bananen klaut.||der|die|das|der Affe → der. Der Affe klaut Bananen.|den||N
+Ich kenne eine Frau, {_} drei Hunde hat.||die|der|das|die Frau → die. Die Frau hat drei Hunde.|den||N
+Wir haben einen Kuchen gebacken, {_} wir morgen essen.||den|der|die|der Kuchen → den. Wir essen den Kuchen morgen.|das||A
+Ich suche mein Heft, {_} blau ist.||das|der|die|das Heft → das. Das Heft ist blau.|den||N
+Ich habe eine Idee, {_} ich dir verraten will.||die|der|das|die Idee → die. Ich will dir die Idee verraten.|den||A
+Ich kenne einen Jungen, {_} schnell rennen kann.||der|die|das|der Junge → der. Der Junge kann schnell rennen.|den||N
+Ich habe ein Foto, {_} du gemacht hast.||das|der|die|das Foto → das. Du hast das Foto gemacht.|den||A
+Das ist ein Turm, {_} ich gebaut habe.||den|der|die|der Turm → den. Ich habe den Turm gebaut.|das||A
+Wir haben ein Auto, {_} sieben Sitze hat.||das|der|die|das Auto → das. Das Auto hat sieben Sitze.|den||N
+Wo ist meine Mütze, {_} hier lag?||die|der|das|die Mütze → die. Die Mütze lag hier.|den||N
+Meine Mama kocht eine Suppe, {_} wir alle mögen.||die|der|das|die Suppe → die. Wir alle mögen die Suppe.|den||A
+Da fliegt ein Ball, {_} mir gehört.||der|die|das|der Ball → der. Der Ball gehört mir.|den||N
+Im Park sitzt ein Kind, {_} weint.||das|der|die|das Kind → das. Das Kind weint.|den||N
+Ich habe einen Schneemann gebaut, {_} mein Hund umgeworfen hat.||den|der|die|der Schneemann → den. Mein Hund hat den Schneemann umgeworfen.|das||A
+Ich mache ein Puzzle, {_} ich von Papa habe.||das|der|die|das Puzzle → das. Ich habe das Puzzle von Papa.|den||A
+Meine Mama hat eine Uhr, {_} falsch geht.||die|der|das|die Uhr → die. Die Uhr geht falsch.|den||N
+Ich habe einen Teddy, {_} Bobby heißt.||der|die|das|der Teddy → der. Der Teddy heißt Bobby.|den||N
+Bei uns gibt es ein Schwimmbad, {_} eine Rutsche hat.||das|der|die|das Schwimmbad → das. Das Schwimmbad hat eine Rutsche.|den||N
+Das ist meine Puppe, {_} ich Lili nenne.||die|der|das|die Puppe → die. Ich nenne die Puppe Lili.|den||A
+Mein Bruder hat einen Stein gefunden, {_} er behalten will.||den|der|die|der Stein → den. Er will den Stein behalten.|das||A
+Hier liegt ein Löffel, {_} schmutzig ist.||der|die|das|der Löffel → der. Der Löffel ist schmutzig.|den||N
+Hier ist eine Blume, {_} gut riecht.||die|der|das|die Blume → die. Die Blume riecht gut.|den||N
+Das ist mein Kuscheltier, {_} ich überall mitnehme.||das|der|die|das Kuscheltier → das. Ich nehme das Kuscheltier überall mit.|den||A
+Mein Opa hat einen Traktor, {_} noch fährt.||der|die|das|der Traktor → der. Der Traktor fährt noch.|den||N
+Da ist ein Apfel, {_} ich mitgebracht habe.||den|der|die|der Apfel → den. Ich habe den Apfel mitgebracht.|das||A
+Kennst du ein Spiel, {_} Spaß macht?||das|der|die|das Spiel → das. Das Spiel macht Spaß.|den||N
+Ich male eine Karte, {_} ich Oma schicke.||die|der|das|die Karte → die. Ich schicke Oma die Karte.|den||A
+Das ist ein Hut, {_} mir zu groß ist.||der|die|das|der Hut → der. Der Hut ist mir zu groß.|den||N
+Ich habe ein Geheimnis, {_} ich niemandem sage.||das|der|die|das Geheimnis → das. Ich sage niemandem das Geheimnis.|den||A
+Das ist mein Rucksack, {_} mein Bruder vergessen hat.||den|der|die|der Rucksack → den. Mein Bruder hat den Rucksack vergessen.|das||A
+Ich lese eine Geschichte, {_} von einem Drachen erzählt.||die|der|das|die Geschichte → die. Die Geschichte erzählt von einem Drachen.|den||N
+Ich habe ein Pferd gesehen, {_} ganz schnell gerannt ist.||das|der|die|das Pferd → das. Das Pferd ist ganz schnell gerannt.|den||N
+Ich habe eine Muschel gefunden, {_} ich Mama schenke.||die|der|das|die Muschel → die. Ich schenke Mama die Muschel.|den||A
+Ich habe einen Bruder, {_} Gitarre spielt.||der|die|das|der Bruder → der. Der Bruder spielt Gitarre.|den||N
+Ich zeige dir ein Video, {_} ich lustig finde.||das|der|die|das Video → das. Ich finde das Video lustig.|den||A
+Ich habe eine Oma, {_} mich oft besucht.||die|der|das|die Oma → die. Die Oma besucht mich oft.|den||N
+Kennst du einen Trick, {_} du mir zeigen kannst?||den|der|die|der Trick → den. Du kannst mir den Trick zeigen.|das||A
+Meine Oma hat ein Handy, {_} sehr laut klingelt.||das|der|die|das Handy → das. Das Handy klingelt sehr laut.|den||N
+Hier ist der Brief, {_} ich gerade schreibe.||den|der|die|der Brief → den. Ich schreibe gerade den Brief.|das||A
+Wir haben ein Zelt, {_} wir im Sommer aufbauen.||das|der|die|das Zelt → das. Wir bauen das Zelt im Sommer auf.|den||A
+Da drüben steht ein Baum, {_} ganz alt ist.||der|die|das|der Baum → der. Der Baum ist ganz alt.|den||N
+Das ist ein Wort, {_} ich nicht verstehe.||das|der|die|das Wort → das. Ich verstehe das Wort nicht.|den||A
+Das ist eine Brücke, {_} zum Spielplatz führt.||die|der|das|die Brücke → die. Die Brücke führt zum Spielplatz.|den||N

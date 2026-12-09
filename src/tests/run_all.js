@@ -11,7 +11,7 @@ const warn = (f, m) => { warns++; console.log("  Hinweis " + f + ": " + m); };
 const EXP = "{G:(typeof G!=='undefined'?G:{}),P:(typeof P!=='undefined'?P:{}),ITEMS,byId,cardData,label,STAGES,S:()=>S,setS:x=>{S=x},fresh,KEY,EXTRA_ROUNDS,CFG,MAX:()=>MAX_SESSION,startDaily,startSession,commitNext,today," +
   "queue:()=>queue,current:()=>current,missSess:()=>missSess,setPending:p=>{pending=p},show,switchPlayer:(typeof switchPlayer==='function'?switchPlayer:null)," +
   "lbPickName:(typeof lbPickName==='function'?lbPickName:null),VERBS:(typeof VERBS!=='undefined'?VERBS:[]),wrongPart:(typeof wrongPart==='function'?wrongPart:null)," +
-  "ZH_S:(typeof ZH_S!=='undefined'?ZH_S:{}),VBY,perfSents,pratSents,pratOpts,AUXF,capAt0,PBY,KBY,fullSent,nameSwap:(typeof nameSwap==='function'?nameSwap:null)}";
+  "ZH_S:(typeof ZH_S!=='undefined'?ZH_S:{}),VBY,perfSents,pratSents,pratOpts,AUXF,capAt0,PBY,KBY,fullSent,nameSwap:(typeof nameSwap==='function'?nameSwap:null),relNeuOk:(typeof relNeuOk==='function'?relNeuOk:null),relKaertchen:(typeof relKaertchen==='function'?relKaertchen:null)}";
 // alle festen Saetze, so wie die App sie als d.speak bildet (Schluessel fuer die chinesische Satzuebersetzung)
 function allSentences(X) { const out = new Set();
   for (const it of X.ITEMS) {
@@ -26,6 +26,35 @@ for (const rel of process.argv.slice(2)) {
   const file = path.resolve(REPO, rel), name = path.relative(REPO, file);
   let sb, X; try { sb = load(file, EXP); X = sb.__X; } catch (e) { fail(name, "laedt nicht: " + e.message); continue; }
   let checks = 0;
+  if (X.STAGES.some(s => s.id === 27) && X.relNeuOk) {   // Relativsaetze Kyana (2026-12-09): Datenzeilen, Optionen, Freischaltung
+    const rows = fs.readFileSync(path.join(REPO, "src/data/relativ_kyana.txt"), "utf8").trim().split("\n").map(l => l.split("|")), V = ["das", "den", "der", "die"];
+    const seen = new Set();
+    rows.forEach((f, i) => { const z = "relativ_kyana Zeile " + (i + 1);
+      if (f.length !== 9) fail(name, z + ": " + f.length + " statt 9 Felder");
+      if (f[1] !== "") fail(name, z + ": Hinweisfeld muss leer sein (verraet sonst den Artikel)");
+      if ([f[2], f[3], f[4], f[6]].slice().sort().join() !== V.join()) fail(name, z + ": Optionen muessen genau der/die/das/den sein");
+      if (!/^[NA]$/.test(f[8])) fail(name, z + ": Fall muss N oder A sein");
+      if (f[2] === "den" && f[8] !== "A") fail(name, z + ": den nur im Akkusativ");
+      if ((f[0].match(/\{_\}/g) || []).length !== 1 || !/, \{_\} /.test(f[0])) fail(name, z + ": genau eine Luecke direkt nach dem Komma");
+      if (/,/.test(f[0].slice(f[0].indexOf("{_}")))) fail(name, z + ": Relativsatz muss am Satzende stehen");
+      if (!/[.?!]$/.test(f[0])) fail(name, z + ": Satzzeichen am Ende fehlt");
+      const k = X.relKaertchen(f); if (new Set(k.tiles).size !== k.tiles.length) warn(name, z + ": doppeltes Wort in den Kaertchen");
+      const s = f[0].replace("{_}", f[2]); if (seen.has(s)) fail(name, z + ": doppelter Satz"); seen.add(s); });
+    const R0 = X.CFG.relativPlan, S0 = X.S(), t0 = X.today(), its = X.ITEMS.filter(it => it.stage === 27);
+    if (its.length !== rows.length) fail(name, "Stufe 27: " + its.length + " Karten statt " + rows.length);
+    const akk = its.filter(it => X.cardData(it).speak && rows.find(f => f[0].replace("{_}", f[2]) === X.cardData(it).speak)[8] === "A");
+    try { const st = X.fresh(); X.setS(st);
+      X.CFG.relativPlan = { ab: t0 + 1, akkTage: 5, kaertchenTage: 10 };
+      if (its.some(X.relNeuOk)) fail(name, "Stufe 27 vor dem Starttag freigegeben");
+      X.CFG.relativPlan = { ab: t0, akkTage: 5, kaertchenTage: 10 };
+      if (akk.some(X.relNeuOk) || !its.filter(it => !akk.includes(it)).every(X.relNeuOk)) fail(name, "Stufe 27: in Phase 1 nur Nominativ");
+      st.relTage = {}; for (let d = 0; d < 5; d++) st.relTage[t0 - d] = 1;
+      if (!its.every(X.relNeuOk)) fail(name, "Stufe 27: nach 5 Uebungstagen auch Akkusativ");
+      for (let d = 5; d < 10; d++) st.relTage[t0 - d] = 1; let k = 0;
+      for (const it of its) for (let r = 0; r < 4; r++) { const d = X.cardData(it); if (d.tiles) { k++; if (d.tiles.fixed + " " + d.tiles.tiles.join(" ") + d.tiles.punct !== d.satz) fail(name, it.id + ": Kaertchen ergeben nicht den Satz"); } }
+      if (!k) fail(name, "Stufe 27: nach 10 Uebungstagen keine Kaertchen");
+    } finally { X.CFG.relativPlan = R0; X.setS(S0); }
+  }
   // 1) jede Karte mehrfach rendern
   for (const it of X.ITEMS) for (let k = 0; k < 3; k++) {
     let d; try { d = X.cardData(it); } catch (e) { fail(name, it.id + " wirft " + e.message); break; }
