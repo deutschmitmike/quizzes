@@ -665,7 +665,7 @@ const INTRO={   // kurz halten (Mike 2026-09-27): hoechstens zwei kurze Saetze m
 
 const ADJ_LEAD={nom:["Das ist","Hier ist","Da ist"], akk:["Ich sehe","Ich suche","Mia hat","Olivia braucht","Ich finde"], dat:["Ich erzähle von","Mia träumt von","Olivia spricht von"]};
 
-const CFG=Object.assign({},GROUP,{teacher:true, build:"2026-12-09-3"});
+const CFG=Object.assign({},GROUP,{teacher:true, build:"2026-12-09-4"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -10202,6 +10202,14 @@ function startSession(mode){
         let frei=Math.max(0,MAX_SESSION-queue.length);
         for(let i=queue.length-1;i>=0&&frei<dazu.length;i--) if(queue[i].stage!==fs){ queue.splice(i,1); frei++; }   // Platz: hinten stehen die am wenigsten dringenden, sie kommen beim naechsten Mal
         queue=queue.concat(dazu.slice(0,frei));
+      }
+      const FNEU=+FOCUS.neu||0;   // Schwerpunkt mit neu: so viele NEUE Karten des Themas pro Tag, auch wenn faellige Wiederholungen die FMIN-Plaetze schon fuellen (Mike 2026-12-09, Kyana Relativsaetze)
+      if(FNEU && STAGES.some(x=>x.id===fs) && (CFG.allOpen||fs<=S.unlocked)){
+        const inQ2=new Set(queue.map(q=>q.id)), schon=Object.keys(S.cards).filter(id=>S.cards[id].born===t&&byId[id]&&byId[id].stage===fs).length+queue.filter(q=>q.stage===fs&&!S.cards[q.id]).length;
+        const fr=shuffle(ITEMS.filter(it=>it.stage===fs&&!S.cards[it.id]&&!inQ2.has(it.id)&&relNeuOk(it))).slice(0,Math.max(0,FNEU-schon));
+        let frei=Math.max(0,MAX_SESSION-queue.length);
+        for(let i=queue.length-1;i>=0&&frei<fr.length;i--) if(queue[i].stage!==fs){ queue.splice(i,1); frei++; }   // Platz wie oben: die am wenigsten dringenden Karten anderer Themen kommen beim naechsten Mal
+        queue=queue.concat(fr.slice(0,frei));
       }
     }
     if(queue.length<TARGET_SESSION){                                 // immer auf ~TARGET auffuellen: noch-nicht-faellige Karten als Extra-Wiederholung, bald faellige zuerst
