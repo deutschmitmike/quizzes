@@ -107,3 +107,4 @@ p:Mittag$
 [elinor] ps:
 [elinor] pa:
 [elinor] adj:
+[der-die-das] t27:1l0278o$   # Kyana Relativsätze: Puzzle (auch „der Puzzle“ möglich) → Kartenspiel, 2026-12-09, Karte war vor dem 14.12. für niemanden erreichbar
