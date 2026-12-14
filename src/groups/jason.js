@@ -29,12 +29,12 @@ const GROUP={
   "Perfekt!"
  ],
  "roundStart": [
-  60,
+  55,
   40,
   45
  ],
  "roundFull": [
-  60,
+  55,
   40,
   45
  ],
