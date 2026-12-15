@@ -707,7 +707,7 @@ const INTRO={   // kurz halten (Mike 2026-09-27): hoechstens zwei kurze Saetze m
 
 const ADJ_LEAD={nom:["Das ist","Hier ist","Da ist"], akk:["Ich sehe","Ich suche","Mia hat","Olivia braucht","Ich finde"], dat:["Ich erzähle von","Mia träumt von","Olivia spricht von"]};
 
-const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-15-4"});
+const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-15-5"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -8240,6 +8240,9 @@ function nomakkCard(it){ const f=NA[it.fi], gs=G[it.s], go=G[it.w], o=naOpts(gs,
     speak:satz, blankFill:true, fills:[cap(nom),akk], typed:[nom+" "+akk], typedHint:"zwei Wörter mit Leerzeichen, erst die erste Lücke"}; }
 // ===== selbst schreiben (sichere Karten): Plural, Perfekt, Präteritum =====
 function normAns(s){ return (s||"").toLowerCase().replace(/…|\.\.\./g," ").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[.,!?]/g," ").replace(/\s+/g," ").trim(); }
+// Groß oder klein (Lois, Stufe 63, 2026-12-15): Karten mit d.exakt vergleichen getippte Antworten mit Groß/klein (sonst zaehlt "lernen" fuer "Lernen")
+function normExakt(s){ return (s||"").replace(/…|\.\.\./g," ").replace(/ae/g,"ä").replace(/oe/g,"ö").replace(/ue/g,"ü").replace(/Ae/g,"Ä").replace(/Oe/g,"Ö").replace(/Ue/g,"Ü").replace(/ß/g,"ss").replace(/[.,!?]/g," ").replace(/\s+/g," ").trim(); }
+function typedOk(d,v){ const n=d.exakt?normExakt:normAns; return (d.typed||[]).some(x=>n(x)===n(v)); }
 // ===== Vergleich mit der eigenen Vorwoche (statt Rangliste) =====
 function weekHtml(){ const wk=Math.floor((today()+3)/7), sich=Object.values(S.cards).filter(c=>c.box>=SICHER_BOX).length;
   if(!S.wk) S.wk={w:wk,start:sich,prev:null};
@@ -9738,7 +9741,228 @@ Das Geschenk ist für meinen Bruder.|Das Geschenk ist für meinem Bruder.|Das Ge
 Valentina kommt gerade aus der Schule.|Valentina kommt gerade aus die Schule.|Valentina kommt gerade aus den Schule.|„aus“ steht immer mit Dativ: aus der Schule.
 Ohne meine Brille sehe ich nichts.|Ohne meiner Brille sehe ich nichts.|Ohne mein Brille sehe ich nichts.|„ohne“ steht immer mit Akkusativ: ohne meine Brille.
 Nach dem Training gehe ich heim.|Nach das Training gehe ich heim.|Nach den Training gehe ich heim.|„nach“ steht immer mit Dativ: nach dem Training.
-Lena steigt in die Straßenbahn ein.|Lena steigt in der Straßenbahn ein.|Lena steigt in den Straßenbahn ein.|Wohin? Das ist eine Richtung, also Akkusativ: in die Straßenbahn.`}];
+Lena steigt in die Straßenbahn ein.|Lena steigt in der Straßenbahn ein.|Lena steigt in den Straßenbahn ein.|Wohin? Das ist eine Richtung, also Akkusativ: in die Straßenbahn.`},
+ // Lois Teil 1 (Mike 2026-12-15: „Bau alles“): ein Thema darf mehrere Kartentypen haben (mehrere Eintraege mit derselben Stufe, TSI merkt sich den Eintrag pro Karte)
+ {stage:60, kind:"cloze", hint:"sein oder ihr? Der Besitzer steht im Satz.", data:`Unsere Schule feiert heuer {_} hundertsten Geburtstag.||ihren|seinen|ihrem|„die Schule“ → ihr; der Geburtstag, Akkusativ: ihren hundertsten Geburtstag.|seinem
+Beim Skikurs schreibt jedes Kind {_} Namen auf den Helm.||seinen|ihren|seinem|„jedes Kind“ → sein; der Name, Akkusativ: seinen Namen.|ihrem
+Am letzten Schultag bekommt jeder {_} Zeugnis.||sein|ihr|seine|„jeder“ → sein; das Zeugnis, Akkusativ: sein Zeugnis.|ihre
+Eine Frau hat in der Straßenbahn {_} Geldbörse verloren.||ihre|seine|ihrer|„eine Frau“ → ihr; die Geldbörse, Akkusativ: ihre Geldbörse.|seiner
+Beim Ausflug muss jede Person bei {_} Gruppe bleiben.||ihrer|seiner|ihre|„jede Person“ → ihr; bei + Dativ, die Gruppe: ihrer Gruppe.|seine
+Das Geschäft am Hauptplatz gibt {_} Stammkunden zehn Prozent Rabatt.||seinen|ihren|seine|„das Geschäft“ → sein; wem gibt es Rabatt? Dativ Plural: seinen Stammkunden.|ihre
+Vor der Schularbeit legen alle {_} Handys in eine Kiste.||ihre|seine|ihren|„alle“ ist Plural → ihr; die Handys, Akkusativ Plural: ihre Handys.|seinen
+Nach dem Match bedankt sich jeder Spieler bei {_} Trainer.||seinem|ihrem|seinen|„jeder Spieler“ → sein; bei + Dativ, der Trainer: seinem Trainer.|ihren
+Man sollte {_} Passwort niemandem verraten.||sein|ihr|seinen|„man“ → sein; das Passwort, Akkusativ: sein Passwort.|ihren
+Bei der Modeschau zeigt jede Schülerin {_} Kollektion.||ihre|seine|ihren|„jede Schülerin“ → ihr; die Kollektion, Akkusativ: ihre Kollektion.|seinen
+Jede Person im Kurs erzählt, wie {_} Wochenende war.||ihr|sein|ihre|„jede Person“ → ihr; das Wochenende, Nominativ: ihr Wochenende.|seine
+Jemand hat {_} Regenschirm im Atelier stehen lassen.||seinen|ihren|sein|„jemand“ → sein; der Regenschirm, Akkusativ: seinen Regenschirm.|ihr
+Die Stadt hat {_} Bürgern ein neues Hallenbad versprochen.||ihren|seinen|ihre|„die Stadt“ → ihr; wem hat sie es versprochen? Dativ Plural: ihren Bürgern.|seine
+Die Klasse hat {_} Klassenzimmer selbst ausgemalt.||ihr|sein|ihren|„die Klasse“ → ihr; das Klassenzimmer, Akkusativ: ihr Klassenzimmer.|seinen
+Zum Muttertag schenkt jeder Bub {_} Mutter Blumen.||seiner|ihrer|seine|„jeder Bub“ → sein; wem schenkt er Blumen? Dativ: seiner Mutter.|ihre
+Heute hat zum Glück niemand {_} Schere vergessen.||seine|ihre|seinen|„niemand“ → sein; die Schere, Akkusativ: seine Schere.|ihren
+Bei der Kontrolle muss jede Person {_} Fahrschein zeigen.||ihren|seinen|ihr|„jede Person“ → ihr; der Fahrschein, Akkusativ: ihren Fahrschein.|sein
+Keiner wollte {_} Platz am Fenster hergeben.||seinen|ihren|sein|„keiner“ → sein; der Platz, Akkusativ: seinen Platz.|ihr
+Vor den Sommerferien räumt jeder Schüler {_} Kasten aus.||seinen|ihren|seinem|„jeder Schüler“ → sein; der Kasten, Akkusativ: seinen Kasten.|ihrem
+Viele aus meiner Klasse fahren am Wochenende zu {_} Großeltern.||ihren|seinen|ihre|„viele“ ist Plural → ihr; zu + Dativ Plural: ihren Großeltern.|seine
+Die Firma ist stolz, weil {_} Lehrlinge den Wettbewerb gewonnen haben.||ihre|seine|ihren|„die Firma“ → ihr; die Lehrlinge, Nominativ Plural: ihre Lehrlinge.|seinen
+Ein Bub aus meiner Klasse erzählt, dass {_} Schwester als Model arbeitet.||seine|ihre|seiner|„ein Bub“ → sein; die Schwester, Nominativ: seine Schwester.|ihrer
+Jeder im Team hofft, dass {_} Entwurf bei der Modeschau gezeigt wird.||sein|ihr|seinen|„jeder“ → sein; der Entwurf, Nominativ: sein Entwurf.|ihren
+Der Verein lädt {_} Mitglieder jedes Jahr zu einem Grillfest ein.||seine|ihre|seinen|„der Verein“ → sein; die Mitglieder, Akkusativ Plural: seine Mitglieder.|ihren
+Jede muss am Ende der Stunde {_} Nähmaschine abdecken.||ihre|seine|ihren|„jede“ → ihr; die Nähmaschine, Akkusativ: ihre Nähmaschine.|seinen
+Die Schüler der 1A haben {_} Professorin eine Torte gebacken.||ihrer|seiner|ihre|„die Schüler“ ist Plural → ihr; wem haben sie die Torte gebacken? Dativ: ihrer Professorin.|seine
+Ein Mann hat {_} Fahrrad direkt vor dem Schultor abgestellt.||sein|ihr|seinen|„ein Mann“ → sein; das Fahrrad, Akkusativ: sein Fahrrad.|ihren
+Die Mannschaft hat mit {_} neuen Kapitän endlich wieder gewonnen.||ihrem|seinem|ihren|„die Mannschaft“ → ihr; mit + Dativ, der Kapitän: ihrem neuen Kapitän.|seinen`},
+ {stage:60, kind:"fehler", hint:"Fehlerjagd: Der Besitzer steht im Satz. Tippe auf das falsche Wort.", data:`Man soll [ihren] Müll nach dem Picknick selbst wegräumen.|seinen|seinem|ihrem|„man“ → sein; der Müll, Akkusativ: seinen Müll.|den
+Die Burschen aus der 3A spielen in ihrer Freizeit Basketball.|-|||Der Satz ist richtig. „die Burschen“ ist Plural → ihr; in der Freizeit (Dativ): in ihrer Freizeit.
+Jede Person zahlt [sein] Getränk selbst.|ihr|ihren|seinen|„jede Person“ → ihr; das Getränk, Akkusativ: ihr Getränk.|das;ein
+Elias packt [seine] Rucksack für den Ausflug.|seinen|ihren|ihrem|„Elias“ → sein; der Rucksack, Akkusativ: seinen Rucksack.|den;einen
+Im Musikunterricht darf jeder Schüler [ihr] Lieblingslied vorspielen.|sein|seinen|ihren|„jeder Schüler“ → sein; das Lieblingslied, Akkusativ: sein Lieblingslied.|das;ein
+Ein Bub aus unserem Haus repariert sein Moped selbst.|-|||Der Satz ist richtig. „ein Bub“ → sein; das Moped, Akkusativ: sein Moped.
+Das Gymnasium neben uns hat [ihre] eigene Theatergruppe.|seine|seiner|ihrer|„das Gymnasium“ → sein; die Theatergruppe, Akkusativ: seine eigene Theatergruppe.|eine
+Die Klasse 4B hat mit [ihrem] Idee den ersten Preis gewonnen.|ihrer|seiner|seinem|„die Klasse“ → ihr; mit + Dativ, die Idee: ihrer Idee.|der;einer
+Die Spielerinnen packen nach dem Training [ihren] Sachen ein.|ihre|seine|seinen|„die Spielerinnen“ → ihr; die Sachen, Akkusativ Plural: ihre Sachen.|die
+In der Pause schaut jeder Bub nur auf [ihr] Handy.|sein|seinen|ihren|„jeder Bub“ → sein; schauen auf + Akkusativ, das Handy: sein Handy.|das
+Jede Schülerin näht ihr Kleid für den Abschlussball selbst.|-|||Der Satz ist richtig. „jede Schülerin“ → ihr; das Kleid, Akkusativ: ihr Kleid.
+Die Bäckerei ist für [ihrem] Brot bekannt.|ihr|sein|seinen|„die Bäckerei“ → ihr; für + Akkusativ, das Brot: ihr Brot.|das
+Der Verein sucht für seine Jugendmannschaft einen neuen Trainer.|-|||Der Satz ist richtig. „der Verein“ → sein; für + Akkusativ, die Jugendmannschaft: seine Jugendmannschaft.
+Valentina telefoniert jeden Abend mit [ihrer] Bruder.|ihrem|seinem|seinen|„Valentina“ → ihr; mit + Dativ, der Bruder: ihrem Bruder.|dem;einem`},
+ {stage:60, kind:"order", hint:"Welcher Satz ist richtig? Der Besitzer steht im Satz.", data:`Die Schule hat ihren Turnsaal renoviert.|Die Schule hat seine Turnsaal renoviert.|Die Schule hat ihre Turnsaal renoviert.|„die Schule“ → ihr; der Turnsaal, Akkusativ: ihren Turnsaal.
+Jedes Kind darf sein Lieblingsbuch mitnehmen.|Jedes Kind darf ihr Lieblingsbuch mitnehmen.|Jedes Kind darf ihren Lieblingsbuch mitnehmen.|„jedes Kind“ → sein; das Lieblingsbuch, Akkusativ: sein Lieblingsbuch.
+Frau Gruber hat ihrem Sohn geglaubt.|Frau Gruber hat seinem Sohn geglaubt.|Frau Gruber hat seinen Sohn geglaubt.|„Frau Gruber“ → ihr; jemandem glauben + Dativ: ihrem Sohn.
+Jede Tänzerin wartet auf ihren Auftritt.|Jede Tänzerin wartet auf seinem Auftritt.|Jede Tänzerin wartet auf ihrem Auftritt.|„jede Tänzerin“ → ihr; warten auf + Akkusativ, der Auftritt: ihren Auftritt.
+Man muss seinen eigenen Schlafsack mitbringen.|Man muss ihrem eigenen Schlafsack mitbringen.|Man muss ihren eigenen Schlafsack mitbringen.|„man“ → sein; der Schlafsack, Akkusativ: seinen eigenen Schlafsack.
+Die Zwillinge haben ihre Führerscheinprüfung bestanden.|Die Zwillinge haben seinen Führerscheinprüfung bestanden.|Die Zwillinge haben ihren Führerscheinprüfung bestanden.|„die Zwillinge“ ist Plural → ihr; die Führerscheinprüfung, Akkusativ: ihre Führerscheinprüfung.
+Der Verein gratuliert seiner besten Spielerin.|Der Verein gratuliert ihre besten Spielerin.|Der Verein gratuliert seine besten Spielerin.|„der Verein“ → sein; gratulieren + Dativ: seiner besten Spielerin.
+Der Tormann bedankt sich bei seinen Fans.|Der Tormann bedankt sich bei ihren Fans.|Der Tormann bedankt sich bei ihre Fans.|„der Tormann“ → sein; bei + Dativ Plural: seinen Fans.`},
+ {stage:61, kind:"cloze", hint:"Genitiv, während, wegen, trotz, laut", data:`Wegen {_} Bauarbeiten fährt heute keine Straßenbahn zum Bahnhof.||der|die|des|Nach wegen steht der Genitiv, Plural: der Bauarbeiten.||dieser
+Die Chefin lobt die Skizzen {_}.|unser Praktikant|unseres Praktikanten|unseres Praktikants|unseres Praktikant|Genitiv: der Praktikant → unseres Praktikanten, mit -en.
+Laut {_} Rezept braucht man drei Eier für den Teig.||dem|das|den|Nach laut steht oft der Dativ: das Rezept → dem Rezept.|der|diesem;einem;jedem;meinem;deinem;seinem;ihrem;unserem;eurem
+Sophie ist trotz {_} Erkältung ins Training gegangen.||ihrer|ihre|ihren|Nach trotz steht der Genitiv: die Erkältung → ihrer Erkältung.||der;einer;dieser
+Kennst du den Namen {_} neuen Englischprofessorin?||der|die|den|Genitiv: die Englischprofessorin → der neuen Englischprofessorin.|des|meiner;deiner;seiner;ihrer;unserer;eurer;dieser
+Hannah hat während {_} Flugs die ganze Zeit geschlafen.||des|dem|den|Nach während steht der Genitiv: der Flug → des Flugs.|der|eines;dieses;ihres
+Laut {_} Plakat beginnt die Party um acht.||dem|das|den|Nach laut steht oft der Dativ: das Plakat → dem Plakat.||diesem;einem;meinem;deinem;seinem;ihrem;unserem;eurem
+Das Haus {_} Großeltern liegt direkt am See.||meiner|meine|meinen|Genitiv, Plural: meiner Großeltern.||der;deiner;seiner;ihrer;unserer;eurer;dieser
+Während {_} Konzerts darf man nicht telefonieren.||eines|einem|ein|Nach während steht der Genitiv: das Konzert → eines Konzerts.|einer|des;dieses;jedes
+Die Tür {_} Nähsaals klemmt schon seit Montag.||des|das|dem|Genitiv: der Nähsaal → des Nähsaals.|der|eines;dieses;meines;deines;seines;ihres;unseres;eures
+Während {_} Ferien arbeitet Jonas im Supermarkt.||der|die|des|Nach während steht der Genitiv, Plural: der Ferien.||seiner;dieser
+Laut {_} Professorin müssen wir den Rock bis Freitag abgeben.||unserer|unsere|unseren|Nach laut steht oft der Dativ: die Professorin → unserer Professorin.||der;meiner;dieser
+Tobias darf wegen {_} Verletzung nicht mitspielen.||seiner|seine|seinen|Nach wegen steht der Genitiv: die Verletzung → seiner Verletzung.||der;einer;dieser
+Im Abverkauf haben sie den Preis {_} Stiefel halbiert.||der|die|den|Genitiv, Plural: der Stiefel.|des|dieser;aller
+Trotz {_} schlechten Wetters war das Schulfest ein Erfolg.||des|das|dem|Nach trotz steht der Genitiv: das Wetter → des schlechten Wetters.|der|dieses
+Das Handy {_} liegt noch an der Kassa.|der Kunde|des Kunden|des Kundes|des Kunde|Genitiv: der Kunde → des Kunden, mit -n.||eines Kunden;dieses Kunden;meines Kunden;deines Kunden;seines Kunden;ihres Kunden;unseres Kunden;eures Kunden
+Wegen {_} Feiertags hat die Bäckerei heute zu.||des|der|das|Nach wegen steht der Genitiv: der Feiertag → des Feiertags.||eines;dieses
+Die Trainerin kennt die Stärken {_} Spielerinnen genau.||ihrer|ihre|ihren|Genitiv, Plural: ihrer Spielerinnen.||der;aller;dieser
+Laut {_} Veranstaltern kommen heuer über tausend Leute zum Stadtlauf.||den|die|der|Nach laut steht oft der Dativ, Plural mit -n: den Veranstaltern.||diesen
+Elias fährt trotz {_} Regens mit dem Rad zur Schule.||des|den|das|Nach trotz steht der Genitiv: der Regen → des Regens.|der|dieses
+Der Bruder {_} Mitschülerin ist Snowboardlehrer am Kreischberg.||einer|eine|einen|Genitiv: die Mitschülerin → einer Mitschülerin.||der;dieser;meiner;deiner;seiner;ihrer;unserer;eurer
+Laut {_} Fahrplan kommt der nächste Bus um halb acht.||dem|den|der|Nach laut steht oft der Dativ: der Fahrplan → dem Fahrplan.|das|diesem;meinem;deinem;seinem;ihrem;unserem;eurem
+Wir gehen wegen {_} guten Torten so gern in dieses Café.||der|die|des|Nach wegen steht der Genitiv, Plural: der guten Torten.||dieser
+Das Match fällt wegen {_} Sturms aus.||eines|einem|ein|Nach wegen steht der Genitiv: der Sturm → eines Sturms.|einer|des;dieses
+Der Akku {_} Handys hält nur noch zwei Stunden.||meines|meinem|meinen|Genitiv: das Handy → meines Handys.||des;eines;deines;seines;ihres;unseres;eures;dieses
+Felix ist trotz {_} Warnungen auf den zugefrorenen Teich gegangen.||der|die|des|Nach trotz steht der Genitiv, Plural: der Warnungen.||aller;dieser;meiner;deiner;ihrer;unserer;eurer
+Die Mutter {_} wartet schon vor dem Turnsaal.|der Bub|des Buben|des Bubs|des Bub|Genitiv: der Bub → des Buben, mit -en.||eines Buben;dieses Buben
+Während {_} Mittagspause holen wir uns oft eine Semmel.||der|die|den|Nach während steht der Genitiv: die Mittagspause → der Mittagspause.||unserer;dieser
+Die Entwürfe {_} Schülerinnen hängen jetzt im Gang.||der|die|den|Genitiv, Plural: der Schülerinnen.||aller;dieser;meiner;deiner;seiner;ihrer;unserer;eurer
+Wegen {_} kaputten Fensters ist es in der Klasse eiskalt.||des|das|der|Nach wegen steht der Genitiv: das Fenster → des kaputten Fensters.||eines;dieses;unseres;eures
+Laut {_} Trainer müssen wir mehr laufen.||unserem|unseren|unser|Nach laut steht oft der Dativ: der Trainer → unserem Trainer.||dem;diesem;meinem
+Moritz hat trotz {_} Schmerzen bis zum Schluss gespielt.||der|die|des|Nach trotz steht der Genitiv, Plural: der Schmerzen.||seiner;dieser;aller
+Der Reißverschluss {_} Geldbörse ist kaputt.||meiner|meine|meinen|Genitiv: die Geldbörse → meiner Geldbörse.||der;deiner;seiner;ihrer;unserer;eurer;dieser
+Während {_} Modeschau war ich sehr nervös.||der|die|den|Nach während steht der Genitiv: die Modeschau → der Modeschau.||einer;meiner;unserer;dieser`},
+ {stage:61, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Wegen [die] neuen Zahnspange kann Hannah kaum essen.|der|den|des|Nach wegen steht der Genitiv: die Zahnspange → der neuen Zahnspange.|ihrer;dieser;einer
+Die Fotos des [Fotograf] hängen jetzt in der Aula.|Fotografen|Fotografs|Fotografes|Genitiv: der Fotograf → des Fotografen, mit -en.|
+Laut dem Schild ist das Geschäft am Sonntag geschlossen.|-|||Der Satz ist richtig. Nach laut steht oft der Dativ: das Schild → dem Schild.
+Die Ideen [den] Mädchen aus der 3B waren richtig gut.|der|die|des|Genitiv, Plural: der Mädchen.|dieser;aller
+Trotz [das] Nebels ist der Bus pünktlich gekommen.|des|den|der|Nach trotz steht der Genitiv: der Nebel → des Nebels.|dieses;eines
+Der Ärmel meines Pullovers hat ein Loch.|-|||Der Satz ist richtig. Genitiv: der Pullover → meines Pullovers.
+Laut [die] Klassenvorständin ist die Schularbeit am Donnerstag.|der|den|dem|Nach laut steht oft der Dativ: die Klassenvorständin → der Klassenvorständin.|einer;unserer;eurer;meiner;deiner;ihrer;dieser
+Während [das] Ausflugs hat es die ganze Zeit geregnet.|des|der|den|Nach während steht der Genitiv: der Ausflug → des Ausflugs.|eines;dieses;meines;deines;seines;ihres;unseres;eures
+Der Garten des [Haus] ist riesig.|Hauses|Häuser|Hause|Genitiv: das Haus → des Hauses, mit -es.|
+Während [die] Turniere übernachten wir immer in einer Jugendherberge.|der|des|das|Nach während steht der Genitiv, Plural: der Turniere.|dieser;unserer;aller
+Wegen der hohen Preise kaufe ich meine Stoffe am Flohmarkt.|-|||Der Satz ist richtig. Nach wegen steht der Genitiv, Plural: der hohen Preise.
+Laut [der] Kassabon hat die Hose nur 25 Euro gekostet.|dem|den|das|Nach laut steht oft der Dativ: der Kassabon → dem Kassabon.|einem;diesem;meinem;deinem;seinem;ihrem;unserem;eurem
+Trotz der Müdigkeit hat Laura bis Mitternacht genäht.|-|||Der Satz ist richtig. Nach trotz steht der Genitiv: die Müdigkeit → der Müdigkeit.
+Das Fahrrad [das] Briefträgers lehnt am Zaun.|des|den|der|Genitiv: der Briefträger → des Briefträgers.|eines;dieses;meines;deines;seines;ihres;unseres;eures`},
+ {stage:61, kind:"order", hint:"Welcher Satz ist richtig?", data:`Wegen eines Unfalls ist unsere Straße gesperrt.|Wegen ein Unfalls ist unsere Straße gesperrt.|Wegen einen Unfalls ist unsere Straße gesperrt.|Nach wegen steht der Genitiv: der Unfall → eines Unfalls.
+Das Büro des Direktors ist ziemlich klein.|Das Büro der Direktors ist ziemlich klein.|Das Büro das Direktors ist ziemlich klein.|Genitiv: der Direktor → des Direktors.
+Trotz ihrer Angst ist Leonie auf die Bühne gegangen.|Trotz ihre Angst ist Leonie auf die Bühne gegangen.|Trotz ihren Angst ist Leonie auf die Bühne gegangen.|Nach trotz steht der Genitiv: die Angst → ihrer Angst.
+Die Fahrräder unserer Professoren sind ganz neu.|Die Fahrräder unsere Professoren sind ganz neu.|Die Fahrräder unseren Professoren sind ganz neu.|Genitiv, Plural: unserer Professoren.
+Laut meinem Handy ist es schon halb neun.|Laut meinen Handy ist es schon halb neun.|Laut mein Handy ist es schon halb neun.|Nach laut steht oft der Dativ: das Handy → meinem Handy.
+Während des Spiels hat mein kleiner Bruder geschlafen.|Während das Spiels hat mein kleiner Bruder geschlafen.|Während der Spiels hat mein kleiner Bruder geschlafen.|Nach während steht der Genitiv: das Spiel → des Spiels.
+Der Laptop meiner Cousine ist schon wieder kaputt.|Der Laptop meine Cousine ist schon wieder kaputt.|Der Laptop meinen Cousine ist schon wieder kaputt.|Genitiv: die Cousine → meiner Cousine.
+Wegen meines Zahnarzttermins komme ich später.|Wegen meinen Zahnarzttermins komme ich später.|Wegen meiner Zahnarzttermins komme ich später.|Nach wegen steht der Genitiv: der Zahnarzttermin → meines Zahnarzttermins.
+Die Trikots der Spieler sind schon gewaschen.|Die Trikots die Spieler sind schon gewaschen.|Die Trikots den Spieler sind schon gewaschen.|Genitiv, Plural: der Spieler.
+Trotz der vielen Proben war die Aufführung nicht perfekt.|Trotz die vielen Proben war die Aufführung nicht perfekt.|Trotz des vielen Proben war die Aufführung nicht perfekt.|Nach trotz steht der Genitiv, Plural: der vielen Proben.
+Der Vater deines Freundes holt uns ab.|Der Vater deinen Freundes holt uns ab.|Der Vater deiner Freundes holt uns ab.|Genitiv: der Freund → deines Freundes.
+Während der Semesterferien fahren wir nach Kärnten.|Während die Semesterferien fahren wir nach Kärnten.|Während des Semesterferien fahren wir nach Kärnten.|Nach während steht der Genitiv, Plural: der Semesterferien.`},
+ {stage:62, kind:"cloze", hint:"Plural: mit oder ohne -n?", data:`Heuer sind die {_} in Mathe ziemlich schwer.|das Thema|Themen|Thema|Themens|Thema hat im Plural die Form Themen: die Themen.||Themata
+In der Früh sind die {_} nach Graz immer voll.|der Zug|Züge|Zügen|Zug|Nominativ Plural ohne extra -n: die Züge.
+Alle Straßenbahnen in Graz {_} gestern Verspätung.|haben|hatten|hatte|hattet|„alle Straßenbahnen“ ist Plural: hatten.
+Auf den {_} vom Wandertag sehe ich total müde aus.|das Bild|Bildern|Bilder|Bild|Dativ Plural: Das Nomen bekommt -n, auf den Bildern.
+Der Korb mit den frischen Semmeln {_} schon auf dem Tisch.|stehen|steht|stehen|stehst|Nur ein Korb: steht.||stand
+In Wien gibt es über hundert {_}.|das Museum|Museen|Museums|Museum|Museum hat im Plural die Form Museen: hundert Museen.
+Am Abend chatte ich lange mit meinen {_} aus dem Sommercamp.|der Freund|Freunden|Freunde|Freund|Dativ Plural: Das Nomen bekommt -n, mit meinen Freunden.
+Im Sommer wandert unsere Nachbarin oft mit ihren {_} auf den Schöckl.|das Enkelkind|Enkelkindern|Enkelkinder|Enkelkind|Dativ Plural: Das Nomen bekommt -n, mit ihren Enkelkindern.
+In den {_} am Meer gibt es oft keine Klimaanlage.|das Hotel|Hotels|Hoteln|Hotel|Hotels endet auf -s, darum im Dativ Plural kein -n: in den Hotels.
+Anna und Felix {_} gerade auf Skikurs in Schladming.|sein|sind|ist|seid|Anna und Felix sind zwei Personen, also Plural: sind.||waren
+Für die Weste brauche ich noch vier {_}.|der Knopf|Knöpfe|Knöpfen|Knopf|Akkusativ Plural ohne extra -n: vier Knöpfe.
+Auf der Weide hinter dem Haus stehen vier {_}.|das Pferd|Pferde|Pferden|Pferd|Nominativ Plural ohne extra -n: vier Pferde.
+Letzte Woche {_} Jonas und Tobias leider nicht mitturnen.|können|konnten|konnte|konntet|Jonas und Tobias sind zwei Personen, also Plural: konnten.
+Die Professorin gibt den {_} die Schularbeit zurück.|der Schüler|Schülern|Schüler|Schülers|Dativ Plural: Das Nomen bekommt -n, den Schülern.
+Zwei {_} von Elias spielen in einer Band.|der Freund|Freunde|Freunden|Freund|Nominativ Plural ohne extra -n: zwei Freunde.
+Für die Modeschau sind schon fünf {_} fertig.|das Kleid|Kleider|Kleidern|Kleid|Nominativ Plural ohne extra -n: fünf Kleider.
+Herr Gruber korrigiert gerade unsere {_}.|das Heft|Hefte|Heften|Heft|Akkusativ Plural ohne extra -n: unsere Hefte.
+Letztes Wochenende {_} meine Cousinen aus Linz bei uns auf Besuch.|sein|waren|war|wart|„meine Cousinen“ ist Plural: waren.
+Die Trainerin ist mit den {_} sehr zufrieden.|der Läufer|Läufern|Läufer|Läufers|Dativ Plural: Das Nomen bekommt -n, mit den Läufern.
+Der Trainer der Mädchen {_} immer eine Pfeife um den Hals.|tragen|trägt|tragen|trägst|Nur ein Trainer: trägt.||trug
+Im Feriencamp teile ich das Zimmer mit zwei {_}.|die Freundin|Freundinnen|Freundin|Freundins|Freundinnen endet schon auf -n, darum kein weiteres -n: mit zwei Freundinnen.
+Die Direktorin schickt allen {_} eine Nachricht.|der Lehrer|Lehrern|Lehrer|Lehrers|Dativ Plural: Das Nomen bekommt -n, allen Lehrern.
+Im Ausverkauf {_} die Pullover letzte Woche nur zehn Euro.|kosten|kosteten|kostete|kostetet|„die Pullover“ ist Plural: kosteten.
+Felix leiht seinen {_} oft sein Rad.|der Bruder|Brüdern|Brüder|Bruder|Dativ Plural: Das Nomen bekommt -n, seinen Brüdern.
+In den Ferien verkauft Tobias den {_} am Wörthersee Eis.|der Urlauber|Urlaubern|Urlauber|Urlaubers|Dativ Plural: Das Nomen bekommt -n, den Urlaubern.
+Nach der Schule spielen die {_} im Hof Fußball.|das Kind|Kinder|Kindern|Kind|Nominativ Plural ohne extra -n: die Kinder.
+Letzten Dezember {_} uns die Lichter am Hauptplatz besonders gut.|gefallen|gefielen|gefiel|gefielt|„die Lichter“ ist Plural: gefielen.
+Am Christkindlmarkt kennt Valentina schon alle {_}.|der Stand|Stände|Ständen|Stand|Akkusativ Plural ohne extra -n: alle Stände.
+Zu Weihnachten schenke ich meinen {_} selbst genähte Schals.|die Tante|Tanten|Tante|Tantes|Tanten endet schon auf -n, darum kein weiteres -n: meinen Tanten.
+Beim Schulfest grillen die {_} Würstel für alle.|der Vater|Väter|Vätern|Vater|Nominativ Plural ohne extra -n: die Väter.
+Von allen {_} im Chor hat Lena eine Karte bekommen.|das Mitglied|Mitgliedern|Mitglieder|Mitglied|Dativ Plural: Das Nomen bekommt -n, von allen Mitgliedern.
+Am Nachmittag hilft Elias den {_} im Schwimmkurs.|der Anfänger|Anfängern|Anfänger|Anfängers|Dativ Plural: Das Nomen bekommt -n, den Anfängern.
+Bei der Schularbeit gestern {_} alle Handys im Rucksack bleiben.|müssen|mussten|musste|musstet|„alle Handys“ ist Plural: mussten.
+Paul und Simon {_} gestern Abend lange auf der Party.|bleiben|blieben|blieb|bliebt|Paul und Simon sind zwei Personen, also Plural: blieben.`},
+ {stage:62, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Meine [Freunden] gehen am Samstag alle aufs Konzert.|Freunde|Freund|Freundes|Nominativ Plural ohne extra -n: meine Freunde.|Freundinnen
+Die Sessel im Klassenzimmer sind total unbequem.|-|||Der Satz ist richtig. Nominativ Plural ohne extra -n, Verb im Plural: die Sessel sind.
+Hannah und ihre Freundin [kommt] morgen zu uns.|kommen|kam|kommst|Hannah und ihre Freundin sind zwei Personen, also Plural: kommen.|
+Der Nikolaus bringt allen [Kinder] ein Sackerl mit Nüssen.|Kindern|Kind|Kinders|Dativ Plural: Das Nomen bekommt -n, allen Kindern.|
+Am Freitag spielen die [Lehrern] gegen die Schüler Volleyball.|Lehrer|Lehrers|Lehrerin|Nominativ Plural ohne extra -n: die Lehrer.|Lehrerinnen
+Mein Onkel kauft seinen [Söhne] neue Fußballschuhe.|Söhnen|Sohn|Sohnen|Dativ Plural: Das Nomen bekommt -n, seinen Söhnen.|
+Am Elternsprechtag waren alle Zimmer im ersten Stock besetzt.|-|||Der Satz ist richtig. Nominativ Plural ohne extra -n, Verb im Plural: alle Zimmer waren.
+Die Buben aus dem ersten Stock [fährt] jeden Tag mit dem Skateboard.|fahren|fährst|fuhr|„die Buben“ ist Plural: fahren.|fuhren
+In unserer Klasse tragen viele [Schülern] eine Brille.|Schüler|Schülers|Schülerin|Nominativ Plural ohne extra -n: viele Schüler.|Schülerinnen
+Wir helfen den Nachbarn beim Schneeschaufeln.|-|||Der Satz ist richtig. Nachbarn endet schon auf -n, darum im Dativ Plural kein weiteres -n.
+Am Sonntag gehe ich mit vier [Mitschüler] eislaufen.|Mitschülern|Mitschülers|Mitschülerin|Dativ Plural: Das Nomen bekommt -n, mit vier Mitschülern.|Mitschülerinnen
+Zwei Seiten in meinem Heft [ist] eingerissen.|sind|war|bist|„zwei Seiten“ ist Plural: sind.|waren
+Zu Ostern telefonieren wir mit unseren Cousins in Australien.|-|||Der Satz ist richtig. Cousins endet auf -s, darum im Dativ Plural kein -n.
+Im Fernsehen haben wir die österreichischen [Skifahrern] gesehen.|Skifahrer|Skifahrers|Skifahrerin|Akkusativ Plural ohne extra -n: die Skifahrer.|Skifahrerinnen`},
+ {stage:62, kind:"order", hint:"Welcher Satz ist richtig?", data:`Das Praktikum bei den Schneidern war anstrengend.|Das Praktikum bei den Schneider war anstrengend.|Das Praktikum bei den Schneiderin war anstrengend.|Dativ Plural: Das Nomen bekommt -n, bei den Schneidern.
+Die Bäcker stehen um drei Uhr auf.|Die Bäckern stehen um drei Uhr auf.|Die Bäckerin stehen um drei Uhr auf.|Nominativ Plural ohne extra -n: die Bäcker.
+Die neuen Schuhe kosten hundert Euro.|Die neuen Schuhe kostet hundert Euro.|Die neuen Schuhe kostest hundert Euro.|„die neuen Schuhe“ ist Plural: kosten.
+Lena und ihr Bruder haben einen kleinen Hund.|Lena und ihr Bruder hat einen kleinen Hund.|Lena und ihr Bruder habt einen kleinen Hund.|Lena und ihr Bruder sind zwei Personen, also Plural: haben.
+Für das Referat wählen wir zwei Themen aus.|Für das Referat wählen wir zwei Thema aus.|Für das Referat wählen wir zwei Themens aus.|Thema hat im Plural die Form Themen: zwei Themen.
+Meine Mutter hat mit den Ärzten gesprochen.|Meine Mutter hat mit den Ärzte gesprochen.|Meine Mutter hat mit den Arzt gesprochen.|Dativ Plural: Das Nomen bekommt -n, mit den Ärzten.
+Diese goldenen Pokale gehören den Gewinnern.|Diese goldenen Pokale gehören den Gewinner.|Diese goldenen Pokale gehören den Gewinners.|gehören + Dativ, im Plural bekommt das Nomen -n: den Gewinnern.
+Alle Schüler der ersten Klasse bekommen ein Tablet.|Alle Schülern der ersten Klasse bekommen ein Tablet.|Alle Schülers der ersten Klasse bekommen ein Tablet.|Nominativ Plural ohne extra -n: alle Schüler.
+Im Park hören wir den Musikern zu.|Im Park hören wir den Musiker zu.|Im Park hören wir den Musikers zu.|zuhören + Dativ, im Plural bekommt das Nomen -n: den Musikern.
+Die Mädchen dürfen bis zehn Uhr fernsehen.|Die Mädchen darf bis zehn Uhr fernsehen.|Die Mädchen dürft bis zehn Uhr fernsehen.|„die Mädchen“ ist Plural: dürfen.
+Unsere Nachbarin bringt ihre Kinder zur Volksschule.|Unsere Nachbarin bringt ihre Kindern zur Volksschule.|Unsere Nachbarin bringt ihre Kind zur Volksschule.|Akkusativ Plural ohne extra -n: ihre Kinder.
+Unsere neuen Nachbarn kommen aus Slowenien.|Unsere neuen Nachbarn kommt aus Slowenien.|Unsere neuen Nachbarn kommst aus Slowenien.|„unsere neuen Nachbarn“ ist Plural: kommen.`},
+ {stage:63, kind:"fehler", hint:"Groß oder klein? Tippe auf das falsch geschriebene Wort.", exakt:true, data:`Für den kaputten Reißverschluss gibt es eine einfache [lösung].|Lösung|lösung||Lösung ist ein Nomen und wird großgeschrieben: eine einfache Lösung.|
+In den Ferien ist bei uns nichts [besonderes] passiert.|Besonderes|besonderes||Nach nichts wird das Adjektiv zum Nomen: nichts Besonderes.|
+Morgen probiere ich das lange Kleid noch einmal an.|-|||Der Satz ist richtig. Das Adjektiv lang steht vor dem Nomen Kleid und bleibt klein: das lange Kleid.
+Gestern habe ich eine richtig [Spannende] Serie angefangen.|spannende|Spannende||Das Adjektiv spannend steht vor dem Nomen Serie und bleibt klein: eine spannende Serie.|
+Kennst du den schnellsten [weg] zum Hauptbahnhof?|Weg|weg||Weg ist hier ein Nomen und wird großgeschrieben: der schnellste Weg.|
+Hannah kommt am Nachmittag zum [lernen] zu mir.|Lernen|lernen||Nach zum wird lernen zum Nomen: zum Lernen.|
+Im Gehen schreibt Moritz oft Nachrichten auf dem Handy.|-|||Der Satz ist richtig. Nach im wird gehen zum Nomen (im Gehen), das Verb schreibt bleibt klein.
+Jede [Neue] Schülerin bekommt von der Klassenvorständin einen Stundenplan.|neue|Neue||Das Adjektiv neu steht vor dem Nomen Schülerin und bleibt klein: jede neue Schülerin.|
+Kannst du mir bei der Bluse kurz [Helfen]?|helfen|Helfen||Nach können steht das Verb im Infinitiv und bleibt klein: helfen.|
+Hast du etwas [süßes] für die Jause dabei?|Süßes|süßes||Nach etwas wird süß zum Nomen: etwas Süßes.|
+Wir müssen heute noch das Wohnzimmer [Aufräumen].|aufräumen|Aufräumen||Nach müssen steht das Verb im Infinitiv und bleibt klein: aufräumen.|
+Nach dem Essen gehen wir noch eine Runde spazieren.|-|||Der Satz ist richtig. Nach dem wird essen zum Nomen (nach dem Essen), das Verb spazieren bleibt klein.
+In meinem ganzen [leben] war ich noch nie so nervös.|Leben|leben||Leben ist hier ein Nomen und wird großgeschrieben: in meinem ganzen Leben.|
+Wie findest du dieses [Bunte] Kleid im Schaufenster?|bunte|Bunte||Das Adjektiv bunt steht vor dem Nomen Kleid und bleibt klein: dieses bunte Kleid.|
+Beim Zuschneiden muss man sehr genau arbeiten.|-|||Der Satz ist richtig. Nach beim wird zuschneiden zum Nomen: beim Zuschneiden.
+Beim [nähen] höre ich gern Musik.|Nähen|nähen||Nach beim wird nähen zum Nomen: beim Nähen.|
+Das Konzert in der Stadthalle beginnt am [abend] um acht.|Abend|abend||Abend ist ein Nomen und wird großgeschrieben: am Abend.|
+Dieser [Dicke] Schal kratzt total am Hals.|dicke|Dicke||Das Adjektiv dick steht vor dem Nomen Schal und bleibt klein: dieser dicke Schal.|
+Am Wochenende [Schlafe] ich immer bis zehn.|schlafe|Schlafe||Verben schreibt man klein: ich schlafe.|
+Leonie hat mir nichts Genaues über die Party erzählt.|-|||Der Satz ist richtig. Nach nichts wird genau zum Nomen: nichts Genaues.
+Nach dem langen [warten] beim Arzt war ich schlecht gelaunt.|Warten|warten||Nach dem langen wird warten zum Nomen: nach dem langen Warten.|
+Mit dieser [Dünnen] Nadel geht das Nähen viel leichter.|dünnen|Dünnen||Das Adjektiv dünn steht vor dem Nomen Nadel und bleibt klein: mit dieser dünnen Nadel.|
+Für die Modeschau [Üben] wir jeden Tag.|üben|Üben||Verben schreibt man klein: wir üben.|
+Wir laufen jeden Dienstag mit der Klasse durch den Stadtpark.|-|||Der Satz ist richtig. Nach wir ist laufen ein Verb und bleibt klein.
+Auf der Modemesse haben wir viel [interessantes] gesehen.|Interessantes|interessantes||Nach viel wird interessant zum Nomen: viel Interessantes.|
+Bis Freitag sollen wir eine Skizze für den Rock [Zeichnen].|zeichnen|Zeichnen||Nach sollen steht das Verb im Infinitiv und bleibt klein: zeichnen.|
+Am Morgen sind die Semmeln beim Bäcker noch ganz [Warm].|warm|Warm||Das Adjektiv warm beschreibt die Semmeln und bleibt klein: noch ganz warm.|
+Vor dem Schlafen lese ich immer ein paar Seiten.|-|||Der Satz ist richtig. Nach dem wird schlafen zum Nomen (vor dem Schlafen), das Verb lese bleibt klein.
+Nach dem Training ist Leonie immer total [Müde].|müde|Müde||Das Adjektiv müde beschreibt Leonie und bleibt klein: total müde.|
+Das [tanzen] beim Schulball hat mir richtig Spaß gemacht.|Tanzen|tanzen||Nach das wird tanzen zum Nomen: das Tanzen.|
+Ich fahre in der Früh immer mit dem Bus zur Schule.|-|||Der Satz ist richtig. Früh ist hier ein Nomen: in der Früh.
+Bei Mathe brauche ich oft [hilfe] von meinem Bruder.|Hilfe|hilfe||Hilfe ist ein Nomen und wird großgeschrieben: Hilfe von meinem Bruder.|`},
+ {stage:63, kind:"order", hint:"Groß oder klein? Welcher Satz ist richtig?", exakt:true, data:`Beim Lesen im Bus wird mir oft schlecht.|Beim lesen im bus wird mir oft schlecht.|Beim lesen im Bus wird mir oft Schlecht.|Nach beim wird lesen zum Nomen: beim Lesen.
+Hast du am Abend Zeit für einen Film?|Hast du am Abend zeit für einen film?|Hast du am abend zeit für einen Film?|Zeit ist ein Nomen und wird großgeschrieben: Zeit für einen Film.
+Diese bequeme Hose ziehe ich jeden Tag an.|Diese Bequeme Hose Ziehe ich jeden Tag an.|Diese Bequeme hose ziehe ich jeden Tag an.|Das Adjektiv bequem steht vor dem Nomen Hose und bleibt klein.
+Mein Opa ist bei der Gartenarbeit immer sehr fleißig.|Mein Opa ist bei der gartenarbeit immer sehr Fleißig.|Mein opa ist bei der Gartenarbeit immer sehr Fleißig.|Das Adjektiv fleißig beschreibt den Opa und bleibt klein.
+Zum Üben schreibe ich die Wörter auf bunte Kärtchen.|Zum üben schreibe ich die wörter auf bunte Kärtchen.|Zum üben schreibe ich die Wörter auf Bunte Kärtchen.|Nach zum wird üben zum Nomen: zum Üben.
+Wir schreiben am Montag in der Früh eine Schularbeit.|Wir schreiben am montag in der früh eine Schularbeit.|Wir Schreiben am Montag in der früh eine Schularbeit.|Früh ist hier ein Nomen: in der Früh.
+Im Atelier lernen wir das Nähen mit der Maschine.|Im Atelier Lernen wir das nähen mit der Maschine.|Im Atelier lernen wir das nähen mit der maschine.|Nach das wird nähen zum Nomen: das Nähen.
+Sophie wünscht ihrer Oma zum Geburtstag alles Gute.|Sophie Wünscht ihrer Oma zum Geburtstag alles gute.|Sophie wünscht ihrer Oma zum geburtstag alles gute.|Nach alles wird gut zum Nomen: alles Gute.
+In diesem warmen Pullover friere ich nie.|In diesem Warmen pullover friere ich nie.|In diesem Warmen Pullover Friere ich nie.|Das Adjektiv warm steht vor dem Nomen Pullover und bleibt klein.
+Den Weg zur Schule gehe ich jeden Tag zu Fuß.|Den weg zur Schule gehe ich jeden Tag zu fuß.|Den weg zur schule gehe ich jeden Tag zu Fuß.|Weg ist hier ein Nomen und wird großgeschrieben: den Weg.
+Ich habe dir etwas Schönes aus Wien mitgebracht.|Ich Habe dir etwas schönes aus Wien mitgebracht.|Ich habe dir etwas schönes aus Wien Mitgebracht.|Nach etwas wird schön zum Nomen: etwas Schönes.
+Nach dem Schwimmen hatte Elias großen Hunger.|Nach dem schwimmen hatte Elias großen hunger.|Nach dem schwimmen hatte Elias Großen Hunger.|Nach dem wird schwimmen zum Nomen: nach dem Schwimmen.
+Am Samstag gehen Jonas und ich einkaufen.|Am samstag gehen Jonas und ich Einkaufen.|Am Samstag Gehen Jonas und ich Einkaufen.|Das Verb einkaufen bleibt klein: wir gehen einkaufen.
+Jeder kleine Fehler kostet bei der Schularbeit einen Punkt.|Jeder Kleine Fehler kostet bei der Schularbeit einen punkt.|Jeder Kleine Fehler kostet bei der schularbeit einen Punkt.|Das Adjektiv vor dem Nomen Fehler bleibt klein: jeder kleine Fehler.
+Im Fernsehen läuft heute nichts Lustiges.|Im Fernsehen Läuft heute nichts lustiges.|Im fernsehen läuft heute nichts lustiges.|Nach nichts wird lustig zum Nomen: nichts Lustiges.
+Nach dem Abendessen war ich mit Laura im Kino.|Nach dem abendessen war ich mit Laura im kino.|Nach dem Abendessen War ich mit Laura im kino.|Kino ist ein Nomen und wird großgeschrieben: im Kino.
+Ich finde das Zeichnen von Schnittmustern noch schwierig.|Ich Finde das zeichnen von Schnittmustern noch schwierig.|Ich finde das zeichnen von Schnittmustern noch Schwierig.|Nach das wird zeichnen zum Nomen: das Zeichnen.
+Im Sommer fahren wir oft mit dem Rad an den See.|Im Sommer Fahren wir oft mit dem rad an den See.|Im Sommer Fahren wir oft mit dem Rad an den see.|Das Verb fahren bleibt klein: wir fahren.`}];
 // Fehlerjagd (kind "fehler", Lois 2026-12-15): Zeile "Satz mit [falschem Wort]|Korrektur|falsch2|falsch3|Erklaerung|weitere richtige Korrekturen a;b"
 // oder richtiger Satz "Satz ohne Klammern|-|||Erklaerung". Schritt 1: falsches Wort antippen oder "Der Satz ist richtig". Schritt 2: verbessern (Auswahl, ab Box 3 tippen).
 const FEHLER_OK="Der Satz ist richtig.";
@@ -9753,11 +9977,12 @@ function relNeuOk(it){ const R=CFG.relativPlan; if(!R||it.stage!==27) return tru
   if(today()<R.ab) return false; const f=TITEM[it.id]; return !(f&&f[8]==="A"&&relTage()<R.akkTage); }
 function relAkk(it){ const f=it&&it.stage===27&&TITEM[it.id]; return !!(f&&f[8]==="A"); }
 function hashId(t){ let h=5381; for(let i=0;i<t.length;i++) h=((h<<5)+h+t.charCodeAt(i))>>>0; return h.toString(36); }
-const TSET={}, TITEM={};
+const TSET={}, TITEM={}, TSI={};
 TOPIC_SETS.forEach(ts=>{ TSET[ts.stage]=ts; ts.rows=ts.data.trim()?ts.data.trim().split("\n").map(l=>l.split("|")):[]; });
+function tsOf(it){ return TOPIC_SETS[TSI[it.id]]||TSET[it.stage]; }   // Eintrag der Karte (mehrere Kartentypen pro Stufe moeglich)
 function topicItems(){ const o=[], has=id=>STAGES.some(x=>x.id===id);
-  TOPIC_SETS.forEach(ts=>{ if(!has(ts.stage)) return; ts.rows.forEach(f=>{ const key=ts.kind==="order"?f[0]:f[0].replace("{_}",f[2]);
-    const id="t"+ts.stage+":"+hashId(key); if(TITEM[id]) return; TITEM[id]=f; o.push({id, stage:ts.stage, kind:ts.kind}); }); });
+  TOPIC_SETS.forEach((ts,si)=>{ if(!has(ts.stage)) return; ts.rows.forEach(f=>{ const key=ts.kind==="order"?f[0]:f[0].replace("{_}",f[2]);
+    const id="t"+ts.stage+":"+hashId(key); if(TITEM[id]) return; TITEM[id]=f; TSI[id]=si; o.push({id, stage:ts.stage, kind:ts.kind}); }); });
   if(has(17)||has(18)) PRAES.forEach(v=>{ if(has(v.kind==="pres"?17:18)) o.push({id:(v.kind==="pres"?"vp:":"vm:")+v.inf, stage:v.kind==="pres"?17:18, kind:v.kind, word:v.inf}); });
   if(has(19)) NSATZ.forEach((n,i)=>o.push({id:"ns:"+i, stage:19, kind:"nsatz", idx:i}));
   if(has(20)) KOMP.forEach(k=>{ o.push({id:"ko:"+k.adj+":K", stage:20, kind:"komp", word:k.adj, form:"K"}); o.push({id:"ko:"+k.adj+":S", stage:20, kind:"komp", word:k.adj, form:"S"}); });
@@ -9783,14 +10008,14 @@ function relKaertchen(f){ const i=f[0].indexOf("{_}"), m=/[.?!]$/.exec(f[0]), pu
   const rest=f[0].slice(i+3).replace(/[.?!]$/,"").trim().split(" "); const extra=[f[3],f[4],f[6]].filter(Boolean);
   return {fixed:f[0].slice(0,i).trim(), tiles:[f[2]].concat(rest), extra, punct, hint:"Bau den Satz zu Ende. Das Verb kommt ans Ende. Bei zwei Verben steht habe, hast, hat, ist, kann, kannst oder will ganz hinten."}; }
 function topicCard(it){
-  if(it.kind==="fehler"){ const f=TITEM[it.id], ts=TSET[it.stage], F=fehlerParse(f);
+  if(it.kind==="fehler"){ const f=TITEM[it.id], ts=tsOf(it), F=fehlerParse(f);
     const prompt='<div class="hint">'+ts.hint+' Ist alles richtig, tippe auf „Der Satz ist richtig“.</div>';
     if(F.bad<0) return {prompt, options:[FEHLER_OK], correct:FEHLER_OK, explain:f[4]||"", speak:F.satz, satz:F.satz, fehler:F};
     return {prompt, options:shuffle([F.fix,f[2],f[3]].filter(Boolean)), correct:F.fix, auch:f[5]?f[5].split(";"):null, explain:f[4]||"", speak:F.satz, satz:F.satz, fehler:F,
-      typed:[F.fix].concat(f[5]?f[5].split(";"):[]), typedHint:"richtiges Wort"}; }
-  if(it.kind==="order"||it.kind==="cloze"){ const f=TITEM[it.id], ts=TSET[it.stage];
+      typed:[F.fix].concat(f[5]?f[5].split(";"):[]), typedHint:"richtiges Wort", exakt:!!ts.exakt}; }
+  if(it.kind==="order"||it.kind==="cloze"){ const f=TITEM[it.id], ts=tsOf(it);
     if(it.kind==="order"){ const q=/\?$/.test(f[0]), w=q&&/^(\S+ )?(wann|was|wo|wohin|woher|warum|wie|wer|wen|wem|welche[rsnm]?)\b/i.test(f[0]);
-      const yn=q&&!w, tb=yn?null:tileBlocks(f[0],[f[1],f[2]]);
+      const yn=q&&!w, tb=yn||ts.exakt?null:tileBlocks(f[0],[f[1],f[2]]);   // Groß/klein (exakt): immer Auswahl, Kaertchen zeigen die Schreibung schon
       return {prompt:'<div class="hint">'+ts.hint+'</div>', options:shuffle([f[0],f[1],f[2]]), correct:f[0], tiles:tb,
       scaffold:!q?"Im Hauptsatz steht das konjugierte Verb an Position 2.":w?"In W-Fragen steht das Verb direkt nach dem Fragewort (Position 2).":"In Ja/Nein-Fragen steht das Verb ganz vorne (Position 1).",
       explain:f[3]||"", speak:f[0]}; }
@@ -11392,7 +11617,7 @@ function renderCurrent(){
     const inp=document.createElement("input"); inp.type="text"; inp.placeholder=d.typedHint||"Antwort"; ["autocapitalize","autocomplete","autocorrect"].forEach(a=>inp.setAttribute(a,"off")); inp.setAttribute("spellcheck","false");
     inp.style.cssText="border:2px solid var(--der); border-radius:14px; padding:12px; font-family:inherit; font-size:20px; text-align:center; width:min(100%,300px);";
     const b=document.createElement("button"); b.className="ctlbtn weiter"; b.style.padding="12px 18px"; b.textContent="Prüfen";
-    const go=()=>{ if(!inp.value.trim()) return; letzteEingabe=inp.value.trim(); finishRecall(d.typed.some(x=>normAns(x)===normAns(inp.value)), d, it); };   /* keine Tippfehler-Toleranz (Mike 2026-09-27): exakt wie die Loesung */
+    const go=()=>{ if(!inp.value.trim()) return; letzteEingabe=inp.value.trim(); finishRecall(typedOk(d,inp.value), d, it); };   /* keine Tippfehler-Toleranz (Mike 2026-09-27): exakt wie die Loesung */
     b.onclick=go; inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
     const um=document.createElement("div"); um.style.cssText="display:flex; gap:6px; justify-content:center; width:100%; margin-top:8px;";
     ["ä","ö","ü","ß"].forEach(ch=>{ const k=document.createElement("button"); k.className="ctlbtn"; k.textContent=ch;
@@ -11432,7 +11657,7 @@ function renderFehler(d,it,recall){ const opts=document.getElementById("opts"), 
       const inp=document.createElement("input"); inp.type="text"; inp.placeholder=d.typedHint||"Antwort"; ["autocapitalize","autocomplete","autocorrect"].forEach(a=>inp.setAttribute(a,"off")); inp.setAttribute("spellcheck","false");
       inp.style.cssText="border:2px solid var(--der); border-radius:14px; padding:12px; font-family:inherit; font-size:20px; text-align:center; width:min(100%,300px);";
       const b=document.createElement("button"); b.className="ctlbtn weiter"; b.style.padding="12px 18px"; b.textContent="Prüfen";
-      const go=()=>{ if(!inp.value.trim()) return; letzteEingabe=inp.value.trim(); const r=d.typed.some(x=>normAns(x)===normAns(inp.value)); if(r) zeige(); finishRecall(r, d, it); };
+      const go=()=>{ if(!inp.value.trim()) return; letzteEingabe=inp.value.trim(); const r=typedOk(d,inp.value); if(r) zeige(); finishRecall(r, d, it); };
       b.onclick=go; inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
       const um=document.createElement("div"); um.style.cssText="display:flex; gap:6px; justify-content:center; width:100%; margin-top:8px;";
       ["ä","ö","ü","ß"].forEach(ch=>{ const k=document.createElement("button"); k.className="ctlbtn"; k.textContent=ch;

@@ -38,10 +38,10 @@ const GROUP={
  "verbenZuerst": [],
  "adjDatPrep": "von",
  "cardWord": "Karten",
- "focusOpts": [[51,"Präposition und Fall"],[52,"Relativsätze"],[53,"Präteritum"],[54,"Perfekt"],[55,"Adjektivendungen"],[56,"Dativ oder Akkusativ"],[57,"als, wenn, wann, ob"],[58,"Fehlerjagd"],[59,"Ganze Sätze"]],
+ "focusOpts": [[51,"Präposition und Fall"],[52,"Relativsätze"],[53,"Präteritum"],[54,"Perfekt"],[55,"Adjektivendungen"],[56,"Dativ oder Akkusativ"],[57,"als, wenn, wann, ob"],[58,"Fehlerjagd"],[59,"Ganze Sätze"],[60,"sein oder ihr"],[61,"Genitiv"],[62,"Plural mit oder ohne -n"],[63,"Groß oder klein"]],
  "zh": false,
- "topicGroups": [[[51]],[[52]],[[53],[54]],[[55]],[[56]],[[57]],[[58]],[[59]]],
- "topicWeights": [2,2,2,2,2,1,2,1],
+ "topicGroups": [[[51]],[[52]],[[53],[54]],[[55]],[[56]],[[57]],[[58]],[[59]],[[60]],[[61]],[[62]],[[63]]],
+ "topicWeights": [2,2,2,2,2,1,2,1,2,2,2,2],
  "sound": false,
  "wochenZiel": 7,
  "minKaertchen": 3, "falscheKaertchen": true, "kaertchenEinzeln": true, "zielWort": ["Karte","Karten"],
@@ -222,7 +222,11 @@ const STAGES=[   // Lois (Mike 2026-12-15): sechs Kernthemen nach ihrem Fehlerbi
  {id:56,name:"Dativ oder Akkusativ?",desc:"Welcher Fall nach dem Verb?"},
  {id:57,name:"als, wenn, wann, ob",desc:"einmal, jedes Mal, Zeit oder ja/nein"},
  {id:58,name:"Fehlerjagd",desc:"Fehler finden und verbessern"},
- {id:59,name:"Ganze Sätze",desc:"Welcher Satz ist richtig?"}
+ {id:59,name:"Ganze Sätze",desc:"Welcher Satz ist richtig?"},
+ {id:60,name:"sein oder ihr",desc:"Wem gehört es? Welche Endung?"},
+ {id:61,name:"Genitiv",desc:"des, der; während, wegen, trotz, laut"},
+ {id:62,name:"Plural mit oder ohne -n",desc:"die Schüler, mit den Schülern"},
+ {id:63,name:"Groß oder klein",desc:"Nomen groß, Verben und Adjektive klein"}
 ];
 const INTRO={   // kurz halten (Mike 2026-09-27): hoechstens zwei kurze Saetze mit Beispiel
  51:"Bei in, an, auf, über, unter, vor, hinter, neben, zwischen: wohin? → Akkusativ (Er trägt die Gitarre in den Keller.), wo? → Dativ (Die Gitarre steht im Keller.). Nach mit, aus, bei, zu, von, nach, seit immer Dativ, nach durch, für, ohne, um, gegen immer Akkusativ.",
@@ -233,7 +237,11 @@ const INTRO={   // kurz halten (Mike 2026-09-27): hoechstens zwei kurze Saetze m
  56:"Manche Verben brauchen den Dativ, zum Beispiel helfen, danken, gratulieren, gehören, gefallen: Ich vertraue dem Kapitän. Andere brauchen den Akkusativ, zum Beispiel fragen, unterstützen, besuchen, anrufen: Ich bewundere den Kapitän.",
  57:"als = einmal in der Vergangenheit (Als das Konzert aus war, …), wenn = jedes Mal oder Gegenwart und Zukunft (Wenn die Geige verstimmt ist, …). Die Frage nach der Zeit ist wann, die Frage nach ja oder nein ist ob: Ich weiß nicht, ob er Geige spielt.",
  58:"Lies den Satz genau. Ist ein Wort falsch, tippe es an und verbessere es; manche Sätze haben keinen Fehler.",
- 59:"Nur einer der Sätze ist richtig. Lies jeden Satz bis zum Ende."
+ 59:"Nur einer der Sätze ist richtig. Lies jeden Satz bis zum Ende.",
+ 60:"Der Besitzer bestimmt das Wort:<br>sein: jeder, jemand, niemand, keiner, man, der Gast, das Kind, der Verein<br>ihr: jede, alle, viele, die Gäste (Plural), die Kundin, die Firma<br>Die Endung passt zum Nomen danach, wie bei mein: Jeder Gast holt seinen Mantel, jede Kundin ihre Tasche.",
+ 61:"Der Genitiv zeigt, zu wem oder was etwas gehört:<br>der/das → des, eines, meines und am Nomen -s oder -es: das Ende des Films<br>manche Personen → -n oder -en, wie im Dativ: dem Kollegen → des Kollegen, dem Studenten → des Studenten<br>die → der, einer, meiner: die Farbe der Jacke<br>Plural → der, meiner: die Zimmer der Gäste<br>Nach während, wegen und trotz steht der Genitiv (wegen der Kälte), nach laut oft der Dativ (laut dem Wetterbericht, laut der Zeitung).",
+ 62:"Im Nominativ Plural kommt kein extra -n dazu, und das Verb steht im Plural: Die Gäste warten; auch im Akkusativ kein -n: Ich frage die Gäste. Im Dativ Plural kommt -n dazu (mit den Gästen), außer das Nomen endet schon auf -n oder -s (mit den Frauen, mit den Autos).",
+ 63:"Nomen schreibt man groß, auch Verben und Adjektive, wenn sie selbst das Nomen sind, oft nach das, dem, beim, zum, im oder nach etwas, nichts, viel, alles (das Turnen, beim lauten Singen, etwas Neues). Steht danach ein Nomen oder sind sie Verb oder Adjektiv im Satz, bleiben sie klein: die rote Jacke, das stimmt, wir turnen."
 };
 
 const ADJ_LEAD={nom:["Das ist","Hier ist","Da ist"], akk:["Ich sehe","Ich suche","Mia hat","Olivia braucht","Ich finde"], dat:["Ich erzähle von","Mia träumt von","Olivia spricht von"]};

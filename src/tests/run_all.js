@@ -8,7 +8,7 @@ const DET = /^(genus|plural|case|pron|poss|poss3|pakk|adj|nsatz|komp|order|cloze
 let fails = 0, warns = 0;
 const fail = (f, m) => { fails++; console.log("  FEHLER " + f + ": " + m); };
 const warn = (f, m) => { warns++; console.log("  Hinweis " + f + ": " + m); };
-const EXP = "{G:(typeof G!=='undefined'?G:{}),P:(typeof P!=='undefined'?P:{}),ITEMS,byId,cardData,label,STAGES,S:()=>S,setS:x=>{S=x},fresh,KEY,EXTRA_ROUNDS,CFG,MAX:()=>MAX_SESSION,startDaily,startSession,commitNext,today," +
+const EXP = "{typedOk:(typeof typedOk!=='undefined'?typedOk:null),G:(typeof G!=='undefined'?G:{}),P:(typeof P!=='undefined'?P:{}),ITEMS,byId,cardData,label,STAGES,S:()=>S,setS:x=>{S=x},fresh,KEY,EXTRA_ROUNDS,CFG,MAX:()=>MAX_SESSION,startDaily,startSession,commitNext,today," +
   "queue:()=>queue,current:()=>current,missSess:()=>missSess,setPending:p=>{pending=p},show,switchPlayer:(typeof switchPlayer==='function'?switchPlayer:null)," +
   "lbPickName:(typeof lbPickName==='function'?lbPickName:null),VERBS:(typeof VERBS!=='undefined'?VERBS:[]),wrongPart:(typeof wrongPart==='function'?wrongPart:null)," +
   "ZH_S:(typeof ZH_S!=='undefined'?ZH_S:{}),VBY,perfSents,pratSents,pratOpts,AUXF,capAt0,PBY,KBY,fullSent,nameSwap:(typeof nameSwap==='function'?nameSwap:null),relNeuOk:(typeof relNeuOk==='function'?relNeuOk:null),relKaertchen:(typeof relKaertchen==='function'?relKaertchen:null)}";
@@ -74,7 +74,9 @@ for (const rel of process.argv.slice(2)) {
     if (d.fills) { const nb = (d.prompt.match(/class="blank"/g) || []).length; if (d.fills.length !== nb) fail(name, it.id + ": Luecken " + nb + " / Fuellungen " + d.fills.length); }
     if (d.tiles) { const r = [d.tiles.fixed].concat(d.tiles.tiles).join(" ") + d.tiles.punct; if (r !== d.correct) fail(name, it.id + ": Satzbausteine ergeben nicht den richtigen Satz: " + r); }   // Kaertchen in richtiger Reihenfolge = Loesung
     if (d.typed) { const n = t => (t || "").toLowerCase().replace(/…|\.\.\./g, " ").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[.,!?]/g, " ").replace(/\s+/g, " ").trim();
-      if (!d.typed.some(x => n(x) === n(d.correct))) fail(name, it.id + ": beim Tippen wird die richtige Loesung nicht akzeptiert (" + d.correct + " / " + d.typed.join(", ") + ")"); }   // sichere Karten: Eingabe der richtigen Loesung muss zaehlen
+      if (!d.typed.some(x => n(x) === n(d.correct))) fail(name, it.id + ": beim Tippen wird die richtige Loesung nicht akzeptiert (" + d.correct + " / " + d.typed.join(", ") + ")");
+      if (d.exakt && X.typedOk) { const sw = d.correct[0] === d.correct[0].toUpperCase() ? d.correct[0].toLowerCase() + d.correct.slice(1) : d.correct[0].toUpperCase() + d.correct.slice(1);   // Groß/klein (Lois 63): falsche Schreibung darf beim Tippen nicht zaehlen
+        if (!X.typedOk(d, d.correct)) fail(name, it.id + ": exakt getippte Loesung nicht akzeptiert"); if (sw !== d.correct && X.typedOk(d, sw)) fail(name, it.id + ": falsche Groß-/Kleinschreibung wird akzeptiert (" + sw + ")"); } }   // sichere Karten: Eingabe der richtigen Loesung muss zaehlen
   }
   // 2) keine bisherige Karte darf verschwinden (Vergleich mit dem letzten Commit)
   try {
