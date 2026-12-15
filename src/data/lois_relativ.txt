@@ -1,0 +1,70 @@
+Ich brauche einen Stoff, {_} nicht so leicht knittert.||der|den|dem|Der Stoff knittert nicht (Nominativ, maskulin): der.
+Die Kundin, {_} das Kleid nicht gepasst hat, war enttäuscht.||der|die|den|Das Kleid hat der Kundin nicht gepasst (Dativ, feminin): der.|dem
+Der Bursche, {_} sich Hannah verliebt hat, geht in die Parallelklasse.||in den|in dem|den|sich verlieben in + Akkusativ: in den.|in die
+Zeig mir das Video, {_} du gestern gedreht hast!||das|dass|den|Du hast das Video gedreht (Akkusativ, neutral): das.
+Das ist das Café, {_} wir uns nach der Schule treffen.||wo|wohin|das|Wo treffen wir uns? (Ort): wo.||in dem
+Die Bluse, {_} ich auf dem Flohmarkt gekauft habe, war total billig.||die|der|den|Ich habe die Bluse gekauft (Akkusativ, feminin): die.
+Der Sessel, {_} du sitzt, wackelt ein bisschen.||auf dem|auf den|dem|Du sitzt auf dem Sessel (Dativ): auf dem.
+Die Burschen, {_} der Ball gehört, spielen jeden Tag im Park.||denen|die|den|Der Ball gehört den Burschen (Dativ Plural): denen.|der
+Meine Nachbarin, {_} Tochter Schneiderin ist, hilft mir beim Nähen.||deren|dessen|die|Die Nachbarin hat eine Tochter (feminin): deren.
+Im Sommer war ich in einem Dorf, {_} kaum jemand kennt.||das|wo|wohin|Kaum jemand kennt das Dorf (Akkusativ, neutral): das.
+Der Wettbewerb, {_} wir ein Kleid entwerfen, ist im Frühling.||für den|für dem|den|für + Akkusativ: für den.||bei dem;in dem
+Nichts, {_} Leonie anprobiert hat, hat ihr gepasst.||was|wer|dass|Nach nichts steht meistens was.||das
+Der Kaiserschmarrn ist das Beste, {_} es auf dieser Hütte gibt.||was|der|dem|Nach das Beste steht meistens was.||das
+Die Verkäuferin, {_} ich am Telefon gesprochen habe, hat mir alles erklärt.||mit der|mit die|mit dem|sprechen mit + Dativ: mit der.|mit denen
+Die Kolleginnen, {_} ich in der Schneiderei arbeite, sind alle sehr nett.||mit denen|mit den|mit die|mit + Dativ, im Plural: mit denen.
+Gibt es etwas, {_} du nicht isst?||was|wer|dass|Nach etwas steht meistens was.||das
+Der Hund, {_} sich Elias in den Ferien kümmert, gehört seiner Tante.||um den|um dem|den|sich kümmern um + Akkusativ: um den.
+Die Gäste, {_} die Modeschau gefallen hat, haben lange geklatscht.||denen|die|den|Die Modeschau hat den Gästen gefallen (Dativ Plural): denen.
+Meine Oma, {_} ich jede Woche eine Postkarte schreibe, hat kein Handy.||der|die|den|Ich schreibe der Oma eine Postkarte (Dativ, feminin): der.||an die
+Wie heißt der Film, {_} ihr am Samstag angeschaut habt?||den|der|dem|Ihr habt den Film angeschaut (Akkusativ, maskulin): den.
+Das Team, {_} wir beim Match zugejubelt haben, hat leider verloren.||dem|das|den|Wir haben dem Team zugejubelt (Dativ, neutral): dem.|denen
+Die Professorin, {_} Tasche noch im Klassenzimmer liegt, ist schon heimgegangen.||deren|dessen|die|Die Tasche gehört der Professorin (feminin): deren.
+Das Geschenk, {_} sich Valentina beim Auspacken gefreut hat, kam aus Wien.||über das|über dem|das|sich freuen über (es ist schon da) + Akkusativ: über das.
+Die Freundinnen, {_} ich alles erzähle, kenne ich seit der Volksschule.||denen|die|der|Ich erzähle den Freundinnen alles (Dativ Plural): denen.|den
+Die Touristen, {_} ich den Weg zum Uhrturm erklärt habe, waren aus Spanien.||denen|die|der|Ich habe den Touristen den Weg erklärt (Dativ Plural): denen.
+Die Hose, {_} du so gut aussiehst, war im Angebot.||in der|in die|die|in einer Hose (Dativ): in der.
+Das Kleid, {_} Reißverschluss kaputt ist, kann ich heute nicht anziehen.||dessen|deren|das|Der Reißverschluss gehört zum Kleid (neutral): dessen.
+Ich kenne ein Geschäft, {_} man günstige Stoffe bekommt.||wo|wohin|was|Wo bekommt man günstige Stoffe? (Ort): wo.||in dem;bei dem
+Das ist der Designer, {_} Kleider ich so mag.||dessen|deren|der|Der Designer macht die Kleider (maskulin): dessen.
+Die Praktikumsstelle, {_} sich Moritz beworben hat, ist in Klagenfurt.||um die|um der|die|sich bewerben um + Akkusativ: um die.||für die;auf die
+Das Muster, {_} wir in der Stunde gezeichnet haben, war schwierig.||das|dass|dem|Wir haben das Muster gezeichnet (Akkusativ, neutral): das.
+Das Praktikum, {_} Sophie schon lange träumt, ist bei einem Modelabel in Wien.||von dem|von das|dem|träumen von + Dativ: von dem.
+Die Stoffe, {_} wir für das Projekt bestellt haben, sind endlich da.||die|denen|den|Wir haben die Stoffe bestellt (Akkusativ Plural): die.
+Die Schülerinnen, {_} Entwürfe gewonnen haben, fahren nach Paris.||deren|dessen|denen|Die Schülerinnen haben die Entwürfe gemacht (Plural): deren.
+Das Kostüm, {_} ich zum Fasching gehe, habe ich selbst genäht.||in dem|in das|das|in einem Kostüm gehen (Dativ): in dem.||mit dem
+Die Influencerinnen, {_} ich auf Instagram folge, nähen ihr Gewand selbst.||denen|die|den|Ich folge den Influencerinnen (Dativ Plural): denen.|der
+Herr Gruber ist der Professor, {_} Unterricht nie langweilig ist.||dessen|deren|der|Der Professor gibt den Unterricht (maskulin): dessen.
+Der Rock, {_} ich gerade nähe, ist fast fertig.||den|der|dem|Ich nähe den Rock (Akkusativ, maskulin): den.
+Die Schularbeit, {_} sich alle beschwert haben, war wirklich schwer.||über die|über der|die|sich beschweren über + Akkusativ: über die.
+Wo ist der Schal, {_} ich von Hannah bekommen habe?||den|der|dem|Ich habe den Schal bekommen (Akkusativ, maskulin): den.
+Meine Cousinen, {_} ich meine alten Kleider gebe, freuen sich immer.||denen|die|den|Ich gebe den Cousinen meine Kleider (Dativ Plural): denen.||an die
+Meine Freundinnen, {_} in Wien wohnen, besuchen mich im Mai.||die|denen|den|Die Freundinnen wohnen in Wien (Nominativ Plural): die.|der
+Der Film, {_} alle in der Klasse sprechen, läuft jetzt im Kino.||über den|über dem|den|sprechen über + Akkusativ: über den.||von dem
+Wir haben eine neue Professorin, {_} aus Wien kommt.||die|der|den|Die Professorin kommt aus Wien (Nominativ, feminin): die.
+Mein Cousin, {_} ich zum Geburtstag gratuliert habe, hat nicht geantwortet.||dem|den|der|Ich habe dem Cousin gratuliert (Dativ, maskulin): dem.|denen
+Der Bus, {_} ich nachgelaufen bin, ist einfach weitergefahren.||dem|den|der|Ich bin dem Bus nachgelaufen (Dativ, maskulin): dem.
+Die Straßenbahn, {_} wir seit zwanzig Minuten warten, kommt einfach nicht.||auf die|auf der|die|warten auf + Akkusativ: auf die.
+Es gibt vieles, {_} ich an meiner Schule mag.||was|wer|dass|Nach vieles steht meistens was.||das
+Die Mitschülerinnen, {_} ich meine Skizzen zeige, sagen immer ehrlich ihre Meinung.||denen|die|der|Ich zeige den Mitschülerinnen meine Skizzen (Dativ Plural): denen.
+Das ist der Nachbar, {_} ich manchmal beim Einkaufen helfe.||dem|den|der|Ich helfe dem Nachbarn (Dativ, maskulin): dem.
+Das Kleid, {_} im Schaufenster hängt, ist von einer jungen Designerin.||das|dass|dem|Das Kleid hängt im Schaufenster (Nominativ, neutral): das.
+Alles, {_} wir für das Projekt brauchen, liegt im Kasten.||was|die|den|Nach alles steht meistens was.||das
+Der Sommer, {_} ich noch oft denke, war wunderschön.||an den|an dem|den|denken an + Akkusativ: an den.
+Wir fahren in ein Hotel, {_} es einen großen Pool gibt.||wo|wohin|woher|Wo gibt es einen großen Pool? (Ort): wo.||in dem
+Das ist alles, {_} ich heute geschafft habe.||was|dass|wer|Nach alles steht meistens was.||das
+Unsere Großeltern, {_} wir zu Weihnachten Kekse schicken, wohnen in Linz.||denen|die|den|Wir schicken den Großeltern Kekse (Dativ Plural): denen.|der|an die
+Der Test, {_} ich mich gerade vorbereite, ist am Freitag.||auf den|auf dem|den|sich vorbereiten auf + Akkusativ: auf den.||für den
+Graz ist die Stadt, {_} ich mich am wohlsten fühle.||wo|die|was|Wo fühle ich mich am wohlsten? (Ort): wo.||in der
+Unsere Nachbarn, {_} Hund jeden Morgen bellt, sind sehr nett.||deren|dessen|denen|Der Hund gehört den Nachbarn (Plural): deren.
+Die Gärtnerei, {_} Tobias sein Praktikum macht, liegt am Stadtrand.||wo|wohin|die|Wo macht Tobias sein Praktikum? (Ort): wo.||in der;bei der
+Die Kunden, {_} Elias in der Bäckerei Semmeln verkauft, sind sehr freundlich.||denen|die|den|Elias verkauft den Kunden Semmeln (Dativ Plural): denen.|der|an die
+Die Designerin, {_} ich dir erzählt habe, hat ein Geschäft in Graz.||von der|von die|die|erzählen von + Dativ: von der.||über die
+Das Lineal, {_} wir die Schnitte zeichnen, ist aus Metall.||mit dem|mit das|das|mit + Dativ: mit dem.
+Das Geschäft, {_} Schaufenster so schön dekoriert ist, gehört Frau Huber.||dessen|deren|wo|Das Geschäft hat ein Schaufenster (neutral): dessen.
+Das sind die Mädchen, {_} ich bei der Hausübung helfe.||denen|die|den|Ich helfe den Mädchen (Dativ Plural): denen.
+Die Schülerinnen, {_} im Atelier arbeiten, müssen eine Schürze tragen.||die|denen|der|Die Schülerinnen arbeiten im Atelier (Nominativ Plural): die.
+Der Ausflug, {_} ich mich schon so freue, ist im Juni.||auf den|auf dem|den|sich freuen auf (es kommt noch) + Akkusativ: auf den.
+Kennst du den Burschen, {_} neben Sophie im Bus sitzt?||der|den|dem|Der Bursche sitzt im Bus (Nominativ, maskulin): der.
+Ich wünsche mir eine Nähmaschine, {_} auch Leder nähen kann.||die|der|den|Die Nähmaschine kann Leder nähen (Nominativ, feminin): die.
+Die Verwandten, {_} wir jeden Sommer fahren, wohnen in Leoben.||zu denen|zu den|zu die|zu + Dativ, im Plural: zu denen.

@@ -568,7 +568,7 @@ const ADJ_LEAD={nom:["Das ist"], akk:["Ich sehe"], dat:["Hier ist ein Bild mit"]
 
 const PAKK_WHO=["Elinor"], PAKK_VERB=["sieht"];
 
-const CFG=Object.assign({},GROUP,{teacher:true, build:"2026-12-14-2"});
+const CFG=Object.assign({},GROUP,{teacher:true, build:"2026-12-15-1"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -2787,7 +2787,7 @@ Zwiebel|onion
 Zwilling|twin
 Zwinger|dog kennel
 Zylinder|cylinder, top hat`.split("\n").forEach(l=>{ const i=l.indexOf("|"); if(i>0) EN_N[l.slice(0,i).trim()]=l.slice(i+1).trim(); });   // englische Bedeutung der Nomen (nur Gruppen mit CFG.en)
-function enHtml(it,d){ if(/^(perf|prat|pres|modal|order|cloze|nsatz|komp)$/.test(it.kind)) return ""; const w=it.kind==="adj"?it.w:(it.kind==="case"?d.w:it.word), e=w&&EN_N[w];   // nach der Antwort: "der Tisch: table"
+function enHtml(it,d){ if(/^(perf|prat|pres|modal|order|cloze|nsatz|komp|fehler)$/.test(it.kind)) return ""; const w=it.kind==="adj"?it.w:(it.kind==="case"?d.w:it.word), e=w&&EN_N[w];   // nach der Antwort: "der Tisch: table"
   return e ? '<span class="why" lang="en" style="margin-top:4px;">'+(G[w]?G[w]+" ":"")+w+": "+esc(e)+"</span>" : ""; }
 function zhHtml(it,d){ if(CFG.en) return enHtml(it,d); if(!CFG.zh) return ""; let w=null, zh="";   // CFG.zh: liest diese Gruppe Chinesisch?
   if(/^(perf|prat|pres|modal)$/.test(it.kind)){ w=it.word; zh=(typeof ZH_V!=="undefined"&&ZH_V[w])||""; }
@@ -4183,7 +4183,568 @@ Das ist ein Knochen, {_} mein Hund vergraben hat.||den|der|die|der Knochen → d
 Im Garten liegt ein Ball, {_} ein Junge vergessen hat.||den|der|die|der Ball → den. Ein Junge hat den Ball vergessen.|das||A
 Das ist ein Regenwurm, {_} ein Vogel gefangen hat.||den|der|die|der Regenwurm → den. Ein Vogel hat den Regenwurm gefangen.|das||A
 Wir essen einen Salat, {_} unser Nachbar mitgebracht hat.||den|der|die|der Salat → den. Unser Nachbar hat den Salat mitgebracht.|das||A
-Das ist ein Sessel, {_} unser Kater zerkratzt hat.||den|der|die|der Sessel → den. Unser Kater hat den Sessel zerkratzt.|das||A`}];   // Kyana (Mike 2026-12-09): Relativsaetze Nominativ/Akkusativ, 9. Feld = Fall N/A, Hinweisfeld leer (sonst verraet es den Artikel)
+Das ist ein Sessel, {_} unser Kater zerkratzt hat.||den|der|die|der Sessel → den. Unser Kater hat den Sessel zerkratzt.|das||A`},
+ // Lois (Mike 2026-12-15): eigene Saetze, oesterreichisches Deutsch, nach ihrem Fehlerbild
+ {stage:51, kind:"cloze", hint:"Präposition und Fall", data:`Mein Onkel geht jeden Morgen {_} spazieren.|mit + Hunde, Pl.|mit seinen Hunden|mit seinen Hunde|mit seine Hunde|mit + Dativ, im Plural mit -n: mit seinen Hunden.||mit den Hunden
+Ich habe Fieber und muss heute {_} Arzt.|Arzt, m.|zum|zur|zu den|zu + Dativ, immer: zum Arzt.||zu dem
+Für die Modeschau haben wir {_} viel Lob bekommen.|von + Gäste, Pl.|von den Gästen|von den Gäste|von die Gäste|von + Dativ, im Plural mit -n: von den Gästen.||von Gästen
+Nächste Woche fährt unsere Klasse {_} Berge.|in + Berge, Pl.|in die|in den|in der|fahren mit Ziel: wohin? → Akkusativ Plural: in die Berge.
+Schieb die Mülltonne bitte {_} Haus, vorne ist kein Platz.|hinter + Haus, n.|hinter das|hinter dem|hinter den|schieben: wohin? → Akkusativ: hinter das Haus.||hinters
+Wann fliegt ihr {_} Italien?|Italien|nach|in|zu|Länder ohne Artikel: wohin? → nach Italien.
+Wirf die Stoffreste bitte nicht {_} Müll, wir brauchen sie noch.|in + Müll, m.|in den|im|in die|werfen: wohin? → Akkusativ: in den Müll.
+Hannah wohnt unter der Woche {_} Tante in Graz.|Tante, f.|bei ihrer|bei ihre|zu ihrer|wohnen bei + Dativ: bei ihrer Tante.||mit ihrer;bei der;mit der
+Der Fahrradständer ist {_} Turnsaal, man sieht ihn von vorne nicht.|hinter + Turnsaal, m.|hinter dem|hinter den|hinter die|sein: wo? → Dativ: hinter dem Turnsaal.||hinterm
+Leonie zeichnet {_} Pausen immer neue Kleider.|Pausen, Pl.|in den|in die|an den|Zeit: in den Pausen (Dativ Plural).||während der
+Kannst du die Schere bitte {_} Schublade legen?|in + Schublade, f.|in die|in der|im|legen: wohin? → Akkusativ: in die Schublade.||in eine
+Warum liegt dein Handy {_} Boden?|auf + Boden, m.|auf dem|auf den|auf die|liegen: wo? → Dativ: auf dem Boden.||am
+Was machst du {_} Wochenende?|Wochenende, n.|am|im|an|Zeit: am Wochenende.||übers
+Meine Cousine zieht im Herbst {_} Schweiz.|Schweiz, f.|in die|nach|in der|Länder mit Artikel: wohin? → in die Schweiz.
+Am Samstag spielen wir {_} Team aus Leoben.|gegen + Team, n.|gegen das|gegen dem|gegen den|gegen + Akkusativ: gegen das Team.
+Kommst du morgen {_} Geburtstagsfeier?|zu + Geburtstagsfeier, f.|zu meiner|zu meine|zu meinem|zu + Dativ: zu meiner Geburtstagsfeier.||zur;zu der
+Deine Winterjacke hängt noch {_} Kasten.|in + Kasten, m.|im|in den|ins|etwas hängt (wo?) → Dativ: im Kasten.||in dem
+Abends sitzen wir alle {_} Lagerfeuer und singen.|um + Lagerfeuer, n.|ums|um dem|um den|um + Akkusativ: ums Lagerfeuer.||um das
+Stell die Nähmaschine bitte {_} Tisch beim Fenster.|auf + Tisch, m.|auf den|auf dem|auf die|stellen: wohin? → Akkusativ: auf den Tisch.||auf einen
+Wir sind zu Fuß {_} Brücke gegangen.|über + Brücke, f.|über die|über der|über den|über + Akkusativ: über die Brücke.
+Meine Tante wohnt {_} Wohnung über uns.|in + Wohnung, f.|in der|in die|im|wohnen: wo? → Dativ: in der Wohnung.||in einer
+Unsere Trainerin ist {_} sehr beliebt.|bei + Kinder, Pl.|bei den Kindern|bei den Kinder|bei die Kinder|bei + Dativ, im Plural mit -n: bei den Kindern.||bei Kindern
+Letzten Sonntag haben wir {_} Wald Pilze gesucht.|in + Wald, m.|im|in den|ins|Pilze suchen: wo? → Dativ: im Wald.||in dem;in einem
+Wir sind am Abend {_} Altstadt von Graz spaziert.|durch + Altstadt, f.|durch die|durch der|durch den|durch + Akkusativ: durch die Altstadt.
+Nimm die Jause bitte {_} Kühlschrank.|aus + Kühlschrank, m.|aus dem|aus den|aus der|aus + Dativ: aus dem Kühlschrank.
+Am Samstag fahre ich zusammen {_} nach Wien.|mit + Freunde, Pl.|mit meinen Freunden|mit meinen Freunde|mit meine Freunde|mit + Dativ, im Plural mit -n: mit meinen Freunden.||mit den Freunden;mit Freunden
+Ich nähe gerade ein Kleid {_} Schwester.|für + Schwester, f.|für meine|für meiner|für meinem|für + Akkusativ: für meine Schwester.||für die
+Heute Nachmittag gehe ich {_}, wir lernen zusammen.|zu + Zwillinge, Pl.|zu den Zwillingen|zu den Zwillinge|zu die Zwillinge|zu + Dativ, im Plural mit -n: zu den Zwillingen.
+Meine Hausschuhe stehen {_} Bett.|unter + Bett, n.|unter dem|unter das|unter den|stehen: wo? → Dativ: unter dem Bett.||unterm
+Wir nähen kleine Taschen {_}.|aus + Stoffreste, Pl.|aus den Stoffresten|aus den Stoffreste|aus die Stoffreste|aus + Dativ, im Plural mit -n: aus den Stoffresten.||aus Stoffresten
+Hannah legt ihr Handy beim Essen immer {_} Teller.|neben + Teller, m.|neben den|neben dem|neben die|legen: wohin? → Akkusativ: neben den Teller.
+Meine Großeltern übersiedeln im Frühling von Graz {_} Land.|auf + Land, n.|aufs|auf dem|auf den|übersiedeln mit Ziel: wohin? → Akkusativ: aufs Land.||auf das
+Wir treffen uns um acht {_} Eingang der Schule.|vor + Eingang, m.|vor dem|vor den|vor die|sich treffen: wo? → Dativ: vor dem Eingang.||vorm
+Wir gehen jeden Morgen {_} Park zur Schule.|durch + Park, m.|durch den|durch dem|durch die|durch + Akkusativ: durch den Park.
+Jonas sitzt schon {_} Bus und wartet auf uns.|in + Bus, m.|im|in den|ins|sitzen: wo? → Dativ: im Bus.||in dem
+Wir essen unsere Jause immer {_} Pause.|Pause, f.|in der|in die|an der|Zeit: in der Pause (Dativ).||während der
+Am Samstag kauft meine Mutter Obst {_} Markt.|Markt, m.|auf dem|auf den|zum|wo? → Dativ: auf dem Markt.||am;vom
+Mir ist die Sonnenbrille {_} Meer gefallen.|in + Meer, n.|ins|im|in den|Wohin? Richtung → Akkusativ: ins Meer.||in das
+Die Schere liegt rechts {_} Nähmaschine.|neben + Nähmaschine, f.|neben der|neben die|neben dem|liegen: wo? → Dativ: neben der Nähmaschine.
+Heuer legen wir die Geschenke schon am Nachmittag {_} Christbaum.|unter + Christbaum, m.|unter den|unter dem|unter die|legen: wohin? → Akkusativ: unter den Christbaum.
+Valentina macht schon {_} Monat ein Praktikum in einem Atelier.|Monat, m.|seit einem|seit einen|vor einem|seit + Dativ: seit einem Monat.
+Moritz spielt jeden Freitag {_} Fußball.|mit + Nachbarskinder, Pl.|mit den Nachbarskindern|mit den Nachbarskinder|mit die Nachbarskinder|mit + Dativ, im Plural mit -n: mit den Nachbarskindern.||mit Nachbarskindern;mit seinen Nachbarskindern
+Das Café ist gleich {_} Ecke.|um + Ecke, f.|um die|um der|um den|um + Akkusativ: um die Ecke.
+Wir warten schon {_} Stunde auf den Bus.|Stunde, f.|seit einer|seit eine|vor einer|seit + Dativ: seit einer Stunde.
+Die Liste mit den Maßen hängt {_} Pinnwand.|an + Pinnwand, f.|an der|an die|am|etwas hängt (wo?) → Dativ: an der Pinnwand.
+Erst {_} Unterricht dürfen wir das Handy benutzen.|nach + Unterricht, m.|nach dem|nach den|nach der|nach + Dativ: nach dem Unterricht.
+Valentina steckt die Nadeln {_} Nadelkissen.|in + Nadelkissen, n.|ins|im|in den|stecken: wohin? → Akkusativ: ins Nadelkissen.||in das;in ein
+Häng das Poster bitte {_} Wand neben der Tür.|Wand, f.|an die|an der|auf der|jemand hängt etwas (wohin?) → Akkusativ: an die Wand.
+Ich war gestern den ganzen Nachmittag {_} Schwimmbad.|in + Schwimmbad, n.|im|ins|in den|sein: wo? → Dativ: im Schwimmbad.||in dem
+Ich habe {_} Schwester eine Nachricht bekommen.|von + Schwester, f.|von meiner|von meine|von meinem|von + Dativ: von meiner Schwester.||von der
+Gehen wir am Freitag {_} Kino?|in + Kino, n.|ins|im|in den|ins Kino gehen: wohin? → Akkusativ: ins Kino.||in das
+Am Sonntag bleiben wir meistens {_} Hause.||zu|nach|in|Wo? → zu Hause. Wohin? → nach Hause.
+Zum Geburtstag habe ich {_} einen Gutschein bekommen.|von + Mitschüler, Pl.|von meinen Mitschülern|von meinen Mitschüler|von meine Mitschüler|von + Dativ, im Plural mit -n: von meinen Mitschülern.||von den Mitschülern;von Mitschülern
+Wir kaufen noch Kuchen {_} Gäste.|für + Gäste, Pl.|für die|für den|für der|für + Akkusativ, Plural: für die Gäste.||für;für unsere
+Lena und ich gehen nach der Schule noch {_} Einkaufszentrum.|in + Einkaufszentrum, n.|ins|im|in den|gehen, in das Gebäude hinein: wohin? → Akkusativ: ins Einkaufszentrum.||in das
+Elias hängt seine Jacke {_} Haken hinter der Tür.|an + Haken, m.|an den|an der|an die|jemand hängt etwas (wohin?) → Akkusativ: an den Haken.
+Abends schläft die Katze immer {_} Sofa neben mir.|auf + Sofa, n.|auf dem|auf das|auf den|schlafen: wo? → Dativ: auf dem Sofa.||am
+Sophie stellt die Vase {_} Kerzen.|zwischen + Kerzen, Pl.|zwischen die|zwischen den|zwischen der|stellen: wohin? → Akkusativ Plural: zwischen die Kerzen.
+Nach dem Training fahre ich sofort {_} Hause.||nach|zu|in|Wohin? → nach Hause. Wo? → zu Hause.
+Ich gehe nie {_} Handy aus dem Haus.|ohne + Handy, n.|ohne mein|ohne meinen|ohne meine|ohne + Akkusativ: ohne mein Handy.||ohne das;ohne
+Morgen haben wir den ganzen Vormittag Unterricht {_} Atelier.|in + Atelier, n.|im|ins|in den|wo? → Dativ: im Atelier.||in dem
+Moritz setzt sich im Bus immer {_} Fenster.|an + Fenster, n.|ans|am|an den|sich setzen: wohin? → Akkusativ: ans Fenster.||an das
+Kommst du heute mit {_} Stadt?|in + Stadt, f.|in die|in der|im|mitkommen: wohin? → Akkusativ: in die Stadt.
+Heuer fahre ich {_} Eltern mit Freundinnen auf Urlaub.|ohne + Eltern, Pl.|ohne meine|ohne meinen|ohne meiner|ohne + Akkusativ: ohne meine Eltern.||ohne die;ohne
+Das Rad von Tobias steht direkt {_} Haustür, wir kommen nicht ins Haus.|vor + Haustür, f.|vor der|vor die|vor dem|stehen: wo? → Dativ: vor der Haustür.
+Elias ist im Dunkeln {_} Tür gelaufen.|gegen + Tür, f.|gegen die|gegen der|gegen den|gegen + Akkusativ: gegen die Tür.
+Die Lampe hängt direkt {_} Esstisch.|über + Esstisch, m.|über dem|über den|über die|etwas hängt (wo?) → Dativ: über dem Esstisch.||überm
+Dein Maßband liegt {_} Stoffrollen, genau in der Mitte.|zwischen + Stoffrollen, Pl.|zwischen den|zwischen die|zwischen der|liegen: wo? → Dativ Plural: zwischen den Stoffrollen.
+Vielen Dank {_} Hilfe beim Zuschneiden!|für + Hilfe, f.|für die|für der|für den|für + Akkusativ: für die Hilfe.||für deine;für eure
+Der Zug fährt lange {_} Tunnel.|durch + Tunnel, m.|durch den|durch dem|durch die|durch + Akkusativ: durch den Tunnel.`},
+ {stage:52, kind:"cloze", hint:"Relativsatz: Welches Wort passt?", data:`Ich brauche einen Stoff, {_} nicht so leicht knittert.||der|den|dem|Der Stoff knittert nicht (Nominativ, maskulin): der.
+Die Kundin, {_} das Kleid nicht gepasst hat, war enttäuscht.||der|die|den|Das Kleid hat der Kundin nicht gepasst (Dativ, feminin): der.|dem
+Der Bursche, {_} sich Hannah verliebt hat, geht in die Parallelklasse.||in den|in dem|den|sich verlieben in + Akkusativ: in den.|in die
+Zeig mir das Video, {_} du gestern gedreht hast!||das|dass|den|Du hast das Video gedreht (Akkusativ, neutral): das.
+Das ist das Café, {_} wir uns nach der Schule treffen.||wo|wohin|das|Wo treffen wir uns? (Ort): wo.||in dem
+Die Bluse, {_} ich auf dem Flohmarkt gekauft habe, war total billig.||die|der|den|Ich habe die Bluse gekauft (Akkusativ, feminin): die.
+Der Sessel, {_} du sitzt, wackelt ein bisschen.||auf dem|auf den|dem|Du sitzt auf dem Sessel (Dativ): auf dem.
+Die Burschen, {_} der Ball gehört, spielen jeden Tag im Park.||denen|die|den|Der Ball gehört den Burschen (Dativ Plural): denen.|der
+Meine Nachbarin, {_} Tochter Schneiderin ist, hilft mir beim Nähen.||deren|dessen|die|Die Nachbarin hat eine Tochter (feminin): deren.
+Im Sommer war ich in einem Dorf, {_} kaum jemand kennt.||das|wo|wohin|Kaum jemand kennt das Dorf (Akkusativ, neutral): das.
+Der Wettbewerb, {_} wir ein Kleid entwerfen, ist im Frühling.||für den|für dem|den|für + Akkusativ: für den.||bei dem;in dem
+Nichts, {_} Leonie anprobiert hat, hat ihr gepasst.||was|wer|dass|Nach nichts steht meistens was.||das
+Der Kaiserschmarrn ist das Beste, {_} es auf dieser Hütte gibt.||was|der|dem|Nach das Beste steht meistens was.||das
+Die Verkäuferin, {_} ich am Telefon gesprochen habe, hat mir alles erklärt.||mit der|mit die|mit dem|sprechen mit + Dativ: mit der.|mit denen
+Die Kolleginnen, {_} ich in der Schneiderei arbeite, sind alle sehr nett.||mit denen|mit den|mit die|mit + Dativ, im Plural: mit denen.
+Gibt es etwas, {_} du nicht isst?||was|wer|dass|Nach etwas steht meistens was.||das
+Der Hund, {_} sich Elias in den Ferien kümmert, gehört seiner Tante.||um den|um dem|den|sich kümmern um + Akkusativ: um den.
+Die Gäste, {_} die Modeschau gefallen hat, haben lange geklatscht.||denen|die|den|Die Modeschau hat den Gästen gefallen (Dativ Plural): denen.
+Meine Oma, {_} ich jede Woche eine Postkarte schreibe, hat kein Handy.||der|die|den|Ich schreibe der Oma eine Postkarte (Dativ, feminin): der.||an die
+Wie heißt der Film, {_} ihr am Samstag angeschaut habt?||den|der|dem|Ihr habt den Film angeschaut (Akkusativ, maskulin): den.
+Das Team, {_} wir beim Match zugejubelt haben, hat leider verloren.||dem|das|den|Wir haben dem Team zugejubelt (Dativ, neutral): dem.|denen
+Die Professorin, {_} Tasche noch im Klassenzimmer liegt, ist schon heimgegangen.||deren|dessen|die|Die Tasche gehört der Professorin (feminin): deren.
+Das Geschenk, {_} sich Valentina beim Auspacken gefreut hat, kam aus Wien.||über das|über dem|das|sich freuen über (es ist schon da) + Akkusativ: über das.
+Die Freundinnen, {_} ich alles erzähle, kenne ich seit der Volksschule.||denen|die|der|Ich erzähle den Freundinnen alles (Dativ Plural): denen.|den
+Die Touristen, {_} ich den Weg zum Uhrturm erklärt habe, waren aus Spanien.||denen|die|der|Ich habe den Touristen den Weg erklärt (Dativ Plural): denen.
+Die Hose, {_} du so gut aussiehst, war im Angebot.||in der|in die|die|in einer Hose (Dativ): in der.
+Das Kleid, {_} Reißverschluss kaputt ist, kann ich heute nicht anziehen.||dessen|deren|das|Der Reißverschluss gehört zum Kleid (neutral): dessen.
+Ich kenne ein Geschäft, {_} man günstige Stoffe bekommt.||wo|wohin|was|Wo bekommt man günstige Stoffe? (Ort): wo.||in dem;bei dem
+Das ist der Designer, {_} Kleider ich so mag.||dessen|deren|der|Der Designer macht die Kleider (maskulin): dessen.
+Die Praktikumsstelle, {_} sich Moritz beworben hat, ist in Klagenfurt.||um die|um der|die|sich bewerben um + Akkusativ: um die.||für die;auf die
+Das Muster, {_} wir in der Stunde gezeichnet haben, war schwierig.||das|dass|dem|Wir haben das Muster gezeichnet (Akkusativ, neutral): das.
+Das Praktikum, {_} Sophie schon lange träumt, ist bei einem Modelabel in Wien.||von dem|von das|dem|träumen von + Dativ: von dem.
+Die Stoffe, {_} wir für das Projekt bestellt haben, sind endlich da.||die|denen|den|Wir haben die Stoffe bestellt (Akkusativ Plural): die.
+Die Schülerinnen, {_} Entwürfe gewonnen haben, fahren nach Paris.||deren|dessen|denen|Die Schülerinnen haben die Entwürfe gemacht (Plural): deren.
+Das Kostüm, {_} ich zum Fasching gehe, habe ich selbst genäht.||in dem|in das|das|in einem Kostüm gehen (Dativ): in dem.||mit dem
+Die Influencerinnen, {_} ich auf Instagram folge, nähen ihr Gewand selbst.||denen|die|den|Ich folge den Influencerinnen (Dativ Plural): denen.|der
+Herr Gruber ist der Professor, {_} Unterricht nie langweilig ist.||dessen|deren|der|Der Professor gibt den Unterricht (maskulin): dessen.
+Der Rock, {_} ich gerade nähe, ist fast fertig.||den|der|dem|Ich nähe den Rock (Akkusativ, maskulin): den.
+Die Schularbeit, {_} sich alle beschwert haben, war wirklich schwer.||über die|über der|die|sich beschweren über + Akkusativ: über die.
+Wo ist der Schal, {_} ich von Hannah bekommen habe?||den|der|dem|Ich habe den Schal bekommen (Akkusativ, maskulin): den.
+Meine Cousinen, {_} ich meine alten Kleider gebe, freuen sich immer.||denen|die|den|Ich gebe den Cousinen meine Kleider (Dativ Plural): denen.||an die
+Meine Freundinnen, {_} in Wien wohnen, besuchen mich im Mai.||die|denen|den|Die Freundinnen wohnen in Wien (Nominativ Plural): die.|der
+Der Film, {_} alle in der Klasse sprechen, läuft jetzt im Kino.||über den|über dem|den|sprechen über + Akkusativ: über den.||von dem
+Wir haben eine neue Professorin, {_} aus Wien kommt.||die|der|den|Die Professorin kommt aus Wien (Nominativ, feminin): die.
+Mein Cousin, {_} ich zum Geburtstag gratuliert habe, hat nicht geantwortet.||dem|den|der|Ich habe dem Cousin gratuliert (Dativ, maskulin): dem.|denen
+Der Bus, {_} ich nachgelaufen bin, ist einfach weitergefahren.||dem|den|der|Ich bin dem Bus nachgelaufen (Dativ, maskulin): dem.
+Die Straßenbahn, {_} wir seit zwanzig Minuten warten, kommt einfach nicht.||auf die|auf der|die|warten auf + Akkusativ: auf die.
+Es gibt vieles, {_} ich an meiner Schule mag.||was|wer|dass|Nach vieles steht meistens was.||das
+Die Mitschülerinnen, {_} ich meine Skizzen zeige, sagen immer ehrlich ihre Meinung.||denen|die|der|Ich zeige den Mitschülerinnen meine Skizzen (Dativ Plural): denen.
+Das ist der Nachbar, {_} ich manchmal beim Einkaufen helfe.||dem|den|der|Ich helfe dem Nachbarn (Dativ, maskulin): dem.
+Das Kleid, {_} im Schaufenster hängt, ist von einer jungen Designerin.||das|dass|dem|Das Kleid hängt im Schaufenster (Nominativ, neutral): das.
+Alles, {_} wir für das Projekt brauchen, liegt im Kasten.||was|die|den|Nach alles steht meistens was.||das
+Der Sommer, {_} ich noch oft denke, war wunderschön.||an den|an dem|den|denken an + Akkusativ: an den.
+Wir fahren in ein Hotel, {_} es einen großen Pool gibt.||wo|wohin|woher|Wo gibt es einen großen Pool? (Ort): wo.||in dem
+Das ist alles, {_} ich heute geschafft habe.||was|dass|wer|Nach alles steht meistens was.||das
+Unsere Großeltern, {_} wir zu Weihnachten Kekse schicken, wohnen in Linz.||denen|die|den|Wir schicken den Großeltern Kekse (Dativ Plural): denen.|der|an die
+Der Test, {_} ich mich gerade vorbereite, ist am Freitag.||auf den|auf dem|den|sich vorbereiten auf + Akkusativ: auf den.||für den
+Graz ist die Stadt, {_} ich mich am wohlsten fühle.||wo|die|was|Wo fühle ich mich am wohlsten? (Ort): wo.||in der
+Unsere Nachbarn, {_} Hund jeden Morgen bellt, sind sehr nett.||deren|dessen|denen|Der Hund gehört den Nachbarn (Plural): deren.
+Die Gärtnerei, {_} Tobias sein Praktikum macht, liegt am Stadtrand.||wo|wohin|die|Wo macht Tobias sein Praktikum? (Ort): wo.||in der;bei der
+Die Kunden, {_} Elias in der Bäckerei Semmeln verkauft, sind sehr freundlich.||denen|die|den|Elias verkauft den Kunden Semmeln (Dativ Plural): denen.|der|an die
+Die Designerin, {_} ich dir erzählt habe, hat ein Geschäft in Graz.||von der|von die|die|erzählen von + Dativ: von der.||über die
+Das Lineal, {_} wir die Schnitte zeichnen, ist aus Metall.||mit dem|mit das|das|mit + Dativ: mit dem.
+Das Geschäft, {_} Schaufenster so schön dekoriert ist, gehört Frau Huber.||dessen|deren|wo|Das Geschäft hat ein Schaufenster (neutral): dessen.
+Das sind die Mädchen, {_} ich bei der Hausübung helfe.||denen|die|den|Ich helfe den Mädchen (Dativ Plural): denen.
+Die Schülerinnen, {_} im Atelier arbeiten, müssen eine Schürze tragen.||die|denen|der|Die Schülerinnen arbeiten im Atelier (Nominativ Plural): die.
+Der Ausflug, {_} ich mich schon so freue, ist im Juni.||auf den|auf dem|den|sich freuen auf (es kommt noch) + Akkusativ: auf den.
+Kennst du den Burschen, {_} neben Sophie im Bus sitzt?||der|den|dem|Der Bursche sitzt im Bus (Nominativ, maskulin): der.
+Ich wünsche mir eine Nähmaschine, {_} auch Leder nähen kann.||die|der|den|Die Nähmaschine kann Leder nähen (Nominativ, feminin): die.
+Die Verwandten, {_} wir jeden Sommer fahren, wohnen in Leoben.||zu denen|zu den|zu die|zu + Dativ, im Plural: zu denen.`},
+ {stage:53, kind:"cloze", hint:"Präteritum", data:`Gestern {_} Tobias seine Jause zu Hause.|vergessen|vergaß|vergesste|vergisst|vergessen ist unregelmäßig: Präteritum vergaß.|vergiss
+Beim Maturaball ihrer Schwester letzten Winter {_} Valentina ein selbst genähtes Kleid.|tragen|trug|tragte|trägt|tragen ist unregelmäßig: Präteritum trug.|trugen
+Die ganze letzte Woche {_} in Graz die Sonne.|scheinen|schien|scheinte|scheint|scheinen ist unregelmäßig: Präteritum schien.|schienen
+Vorgestern {_} Hannah mit ihrem Bruder ums Bad.|streiten|stritt|streitete|streitet|streiten ist unregelmäßig: Präteritum stritt.|stritten
+Als gestern ein Glas auf den Boden fiel, {_} ich furchtbar.|erschrecken|erschrak|erschrok|erschrecke|erschrecken (einen Schreck bekommen) ist unregelmäßig: Präteritum erschrak.|erschraken
+Letzte Woche {_} wir im Unterricht zwei Schnitte für eine Bluse.|vergleichen|verglichen|vergleichten|vergliechen|vergleichen ist unregelmäßig: Präteritum verglich, wir verglichen.|vergleichen
+Voriges Jahr {_} jemand am Hauptbahnhof das Rad von Moritz.|stehlen|stahl|stehlte|stiehlt|stehlen ist unregelmäßig: Präteritum stahl.|stahlen
+Vorigen Freitag {_} Laura die ganze Klasse zu ihrer Geburtstagsparty ein.|einladen|lud|ladte|lädt|einladen ist unregelmäßig: Präteritum lud … ein.|luden
+Im letzten Sommer {_} Elias fast zehn Zentimeter.|wachsen|wuchs|wachste|wächst|wachsen ist unregelmäßig: Präteritum wuchs.|wusch
+Gestern {_} Lena alle neuen Stoffe vor dem Nähen.|waschen|wusch|waschte|wäscht|waschen ist unregelmäßig: Präteritum wusch.|wuchs
+Beim Gewitter gestern {_} Wasser in unseren Keller.|fließen|floss|fließte|fließt|fließen ist unregelmäßig: Präteritum floss.|flossen
+Gestern {_} Sophie ihre Hüftweite für den neuen Rock.|messen|maß|messte|misst|messen ist unregelmäßig: Präteritum maß.|maßen
+Letzten Sonntag {_} wir die Sonne im Stadtpark.|genießen|genossen|genießten|genießen|genießen ist unregelmäßig: Präteritum genoss, wir genossen.|genoss
+Letzten Sommer {_} die Nachbarin jeden Tag unsere Blumen.|gießen|goss|gießte|gießt|gießen ist unregelmäßig: Präteritum goss.|gossen
+Gestern beim Schulkonzert {_} der Chor richtig gut.|klingen|klang|klingte|klingelte|klingen ist unregelmäßig: Präteritum klang.|klingt
+Gestern {_} meine Jacke die ganze Stunde auf dem Boden.|liegen|lag|legte|liegte|Wo? liegen ist unregelmäßig: lag. (legen, wohin?, ist regelmäßig: legte.)|liegt
+Vorigen Montag {_} Tobias Getränke für alle mit.|mitbringen|brachte|bringte|bringt|mitbringen ist unregelmäßig: Präteritum brachte … mit.|brachten
+Vorgestern {_} ich den ganzen Tag an die Schularbeit.|denken|dachte|denkte|denke|denken ist unregelmäßig: Präteritum dachte.|dankte
+Nach der Schule {_} wir gestern den Bus zum Jakominiplatz.|nehmen|nahmen|nehmten|nehmen|nehmen ist unregelmäßig: Präteritum nahm, wir nahmen.|nahm
+Vorige Woche {_} Hannah eine Mail an ihre Klassenvorständin.|schreiben|schrieb|schreibte|schreibt|schreiben ist unregelmäßig: Präteritum schrieb.|schrieben
+Vor zwei Wochen {_} ich wegen Fieber drei Tage im Bett.|bleiben|blieb|bleibte|bleibe|bleiben ist unregelmäßig: Präteritum blieb.|blieben
+Gestern Abend {_} Herr Gruber das Atelier als Letzter.|verlassen|verließ|verlasste|verlässt|verlassen ist unregelmäßig: Präteritum verließ.|verließen
+Voriges Jahr {_} die Schule auch am Samstag einen Nähkurs an.|anbieten|bot|bietete|bietet|anbieten ist unregelmäßig: Präteritum bot … an.|bat
+Gestern {_} Sophie im Unterricht neben mir.|sitzen|saß|setzte|sitzte|Wo? sitzen ist unregelmäßig: saß. (setzen, wohin?, ist regelmäßig: setzte.)|sitzt
+Letzten Samstag {_} wir eine Stunde lang vor dem Kino in der Schlange.|stehen|standen|stellten|stehten|Wo? stehen ist unregelmäßig: stand, wir standen. (stellen, wohin?, ist regelmäßig: stellte.)|stand
+Gestern {_} Moritz im Kasten endlich sein Turnsackerl.|finden|fand|findete|findet|finden ist unregelmäßig: Präteritum fand.|fanden
+Als ich gestern nicht abhob, {_} meine Mutter noch dreimal an.|anrufen|rief|rufte|ruft|anrufen ist unregelmäßig: Präteritum rief … an.|riefen
+Vorgestern {_} die Bäckerei neben der Schule schon um sechs.|schließen|schloss|schließte|schließt|schließen ist unregelmäßig: Präteritum schloss.|schlossen
+Letzte Woche {_} Valentina im Turnen den Ball am weitesten.|werfen|warf|werfte|wirft|werfen ist unregelmäßig: Präteritum warf.|warfen
+Vor drei Jahren {_} meine Cousine von Linz nach Wien.|ziehen|zog|ziehte|zieht|ziehen ist unregelmäßig: Präteritum zog.|zogen
+Gestern Abend {_} mir Jonas bei der Mathehausübung.|helfen|half|helfte|hilft|helfen ist unregelmäßig: Präteritum half.|halfen
+Neulich im Einkaufszentrum {_} ich meine alte Volksschullehrerin.|treffen|traf|treffte|treffe|treffen ist unregelmäßig: Präteritum traf.|trafen
+Letzten Winter {_} wir beim Warten auf die Straßenbahn furchtbar.|frieren|froren|frierten|frieren|frieren ist unregelmäßig: Präteritum fror, wir froren.|fror
+Gestern {_} Hannah den Stoff für ihren Rock zu.|zuschneiden|schnitt|schneidete|schneidet|zuschneiden ist unregelmäßig: Präteritum schnitt … zu.|schnitten
+Gestern {_} beim Anprobieren die Naht am Ärmel.|reißen|riss|reißte|reißt|reißen ist unregelmäßig: Präteritum riss.|reiste
+Gestern {_} Lena vor dem Turnen ihre Haare zu einem Zopf.|binden|band|bindete|bindet|binden ist unregelmäßig: Präteritum band.|banden
+Vorige Woche {_} ich mir von Laura eine Nähmaschine.|leihen|lieh|leihte|leihe|leihen ist unregelmäßig: Präteritum lieh.|liehen
+Gestern {_} Elias die ganze Stunde lang.|schweigen|schwieg|schweigte|schweigt|schweigen ist unregelmäßig: Präteritum schwieg.|schwiegen
+Letzten Sommer {_} Moritz zum ersten Mal vom Dreimeterbrett.|springen|sprang|springte|springt|springen ist unregelmäßig: Präteritum sprang.|sprangen
+Vorgestern {_} ich im Bus meine Monatskarte.|verlieren|verlor|verlierte|verliere|verlieren ist unregelmäßig: Präteritum verlor.|verloren
+Gestern Abend {_} ich mein Handy neben das Bett.|legen|legte|lag|liegte|legen braucht einen Akkusativ und ist regelmäßig: Präteritum legte.|lege
+Gestern {_} mein Wecker eine Stunde zu spät.|klingeln|klingelte|klang|klingte|klingeln ist regelmäßig: Präteritum klingelte.|klingelt
+Gestern {_} sich Jonas in der Pause neben mich.|setzen|setzte|saß|sitzte|sich setzen ist regelmäßig: Präteritum setzte.|setzt
+Vorgestern {_} Herr Gruber die neuen Puppen ins Schaufenster.|stellen|stellte|stand|stehte|stellen braucht einen Akkusativ und ist regelmäßig: Präteritum stellte.|stellt
+Nach der Modeschau voriges Jahr {_} die Direktorin allen Eltern für die Hilfe.|danken|dankte|dachte|dankt|danken ist regelmäßig: Präteritum dankte.|dankten
+Voriges Jahr {_} Anna mit ihren Eltern durch Italien.|reisen|reiste|riss|reist|reisen ist regelmäßig: Präteritum reiste.|reisten
+Letzten Sommer {_} Julia vier Wochen in einer Schneiderei.|arbeiten|arbeitete|arbeite|arbeitet|Verben wie arbeiten, reden, öffnen, rechnen bekommen -ete: arbeitete.|arbeiteten
+Gestern {_} wir lange über das Modeprojekt.|reden|redeten|redet|reden|Verben wie reden, baden, warten bekommen -ete: redete, wir redeten.|redten
+Vorgestern {_} Valentina eine halbe Stunde auf den Bus.|warten|wartete|wartet|warte|Verben wie warten, arbeiten, reden bekommen -ete: wartete.|warteten
+Bei der Prüfung gestern {_} Felix auf jede Frage richtig.|antworten|antwortete|antwortet|antworte|Verben wie antworten, warten, baden bekommen -ete: antwortete.|antworteten
+Gestern {_} ich das Paket mit den neuen Stoffen.|öffnen|öffnete|öffnte|öffne|Verben wie öffnen, rechnen, arbeiten bekommen -ete: öffnete.|öffnet
+Letzte Woche {_} wir den Stoffverbrauch für ein Kleid aus.|ausrechnen|rechneten|rechnten|rechnet|Verben wie rechnen, öffnen, reden bekommen -ete: rechnete, wir rechneten … aus.|rechnen
+Letzten Sommer {_} Tobias fast jeden Tag im Schwarzlsee.|baden|badete|badet|bade|Verben wie baden, reden, warten bekommen -ete: badete.|badeten
+Voriges Jahr {_} meine Tante in Wien.|heiraten|heiratete|heiratet|heirate|Verben wie heiraten, arbeiten, reden bekommen -ete: heiratete.|heirateten
+Letzte Woche {_} unsere ganze Klasse zu einer Modemesse nach Salzburg.|fahren|fuhr|fuhren|fährt|„Klasse“ ist ein Wort im Singular: fuhr.|fahrte
+Gestern {_} die Familie von Elias am Hauptbahnhof aus.|aussteigen|stieg|stiegen|steigt|„Familie“ ist ein Wort im Singular: stieg … aus.|steigte
+Gestern um acht {_} noch niemand im Atelier.|sein|war|waren|ist|„niemand“ steht immer im Singular: war.|wart
+Nach dem Spiel gestern {_} die Mannschaft in eine Pizzeria.|gehen|ging|gingen|geht|„Mannschaft“ ist ein Wort im Singular: ging.|gehte
+Vorigen Donnerstag {_} viele Eltern zum Elternsprechtag.|kommen|kamen|kam|kommen|„viele Eltern“ ist Plural: kamen.|kommt
+Bei der Schularbeit gestern {_} keiner die Antwort auf Frage drei.|wissen|wusste|wussten|weiß|„keiner“ steht immer im Singular: wusste.|wisste
+Gestern {_} alle aus unserer Gruppe den neuen Film.|sehen|sahen|sah|seht|„alle“ ist Plural: sahen.|sehten
+Gestern {_} in der Pause jeder seine eigene Jause.|essen|aß|aßen|isst|„jeder“ steht immer im Singular: aß.|esste
+Beim Schulfest voriges Jahr {_} die Schülerinnen der ersten Klasse ein Lied.|singen|sangen|sang|singen|„die Schülerinnen“ ist Plural: sangen.|singten
+Beim Stadtlauf letzten Sonntag {_} Lena und Sophie fünf Kilometer.|laufen|liefen|lief|laufen|„Lena und Sophie“ sind zwei Personen, also Plural: liefen.|laufte
+Letztes Jahr {_} unser Team das Volleyballturnier.|gewinnen|gewann|gewannen|gewinnt|„Team“ ist ein Wort im Singular: gewann.|gewinnte
+Auf der Skiwoche voriges Jahr {_} die Mädchen zu sechst in einem Zimmer.|schlafen|schliefen|schlief|schlafen|„die Mädchen“ ist Plural (das Mädchen, die Mädchen): schliefen.|schlafte
+Vorgestern {_} die ganze Schule nur über die Modeschau.|sprechen|sprach|sprachen|spricht|„Schule“ ist ein Wort im Singular: sprach.|sprechte
+Letzte Woche {_} die meisten in meiner Klasse dasselbe Buch.|lesen|lasen|las|lesen|„die meisten“ ist Plural: lasen.|lest
+Voriges Jahr {_} meine Großeltern zum ersten Mal nach Amerika.|fliegen|flogen|flog|fliegen|„meine Großeltern“ ist Plural: flogen.|fliegten
+Gestern {_} die Leute im Bus über meinen Hund.|lachen|lachten|lachte|lachen|„die Leute“ ist Plural: lachten.|lachtet`},
+ {stage:54, kind:"cloze", hint:"Perfekt: Partizip + haben oder sein?", data:`Lena erzählt, dass sie letzte Woche mit dem Zug nach Wien {_}.|fahren|gefahren ist|gefahren hat|gefährt hat|Ortswechsel ohne Akkusativ: Perfekt mit sein, gefahren ist.|gefahrt hat
+Ich weiß nicht, ob Tobias letzten Sommer nach Spanien {_}.|fliegen|geflogen ist|geflogen hat|gefliegt hat|Ortswechsel: Perfekt mit sein, geflogen ist.|geflogen sind
+Sophie ist ganz außer Atem, weil sie gerade zur Straßenbahn {_}.|laufen|gelaufen ist|gelaufen hat|geläuft hat|Ortswechsel: Perfekt mit sein, gelaufen ist.|gelauft hat
+Wir sehen Elias kaum noch, seit er im Sommer nach Linz {_}.|umziehen|umgezogen ist|umgezogen hat|geumzogen ist|Ortswechsel: Perfekt mit sein, umgezogen ist.|umgeziehen ist
+Frau Huber hat erzählt, dass ihr Sohn voriges Jahr nach Klagenfurt {_}.|übersiedeln|übersiedelt ist|übersiedelt hat|geübersiedelt ist|Ortswechsel: Perfekt mit sein, übersiedelt ist.||übergesiedelt ist
+Mein Vater lacht noch immer darüber, dass ich gestern beim Film {_}.|einschlafen|eingeschlafen bin|eingeschlafen habe|eingeschlaft bin|Veränderung: Perfekt mit sein, eingeschlafen bin.|eingeschlafen ist
+Ich habe die erste Stunde versäumt, weil ich erst um halb acht {_}.|aufwachen|aufgewacht bin|aufgewacht habe|aufgewachen habe|Veränderung: Perfekt mit sein, aufgewacht bin.|geaufwacht habe
+Wir können nicht eislaufen gehen, weil das Eis auf dem Teich gestern {_}.|schmelzen|geschmolzen ist|geschmolzen hat|geschmelzt hat|Veränderung: Perfekt mit sein, geschmolzen ist.|geschmilzt hat
+Tobias braucht neue Schuhe, weil seine Füße im Herbst stark {_}.|wachsen|gewachsen sind|gewachsen haben|gewachst haben|Veränderung: Perfekt mit sein, gewachsen sind.|gewachsen ist
+Alle gratulieren Sophie, weil sie gestern Klassensprecherin {_}.|werden|geworden ist|geworden hat|gewurden ist|Veränderung: Perfekt mit sein, geworden ist.|gewordet ist
+Ich bin müde, obwohl ich gestern den ganzen Abend zu Hause {_}.|bleiben|geblieben bin|geblieben habe|gebleibt bin|bleiben bildet das Perfekt mit sein: geblieben bin.|geblieben ist
+Kannst du mir sagen, was gestern in der Pause {_}?|passieren|passiert ist|passiert hat|gepassiert hat|passieren bildet das Perfekt mit sein: passiert ist.|passiert sind
+Frau Huber freut sich, dass mir der Schnitt letzte Woche so gut {_}.|gelingen|gelungen ist|gelungen hat|gegelungen hat|gelingen bildet das Perfekt mit sein: gelungen ist.|gelingt hat
+Ich finde es lustig, dass mir gestern ein fremder Hund bis zur Schule {_}.|folgen|gefolgt ist|gefolgt hat|gefolgen ist|Jemandem nachgehen ist ein Ortswechsel: Perfekt mit sein, gefolgt ist.|gefolgt sind
+Rate mal, wem ich gestern im Stadtpark {_}!|begegnen|begegnet bin|begegnet habe|gebegegnet bin|begegnen bildet das Perfekt mit sein: begegnet bin.|begegnet ist
+Lena hat gar nicht gegrüßt, obwohl sie mir gestern im Gang {_}.|entgegenkommen|entgegengekommen ist|entgegengekommen hat|entgegengekommt ist|Ortswechsel: Perfekt mit sein, entgegengekommen ist.|geentgegenkommen ist
+Weißt du, ob die Turnstunde gestern {_}?|ausfallen|ausgefallen ist|ausgefallen hat|ausgefällt ist|ausfallen bildet das Perfekt mit sein: ausgefallen ist.|ausgefallt ist
+Mir tut der Rücken weh, weil ich gestern stundenlang an der Nähmaschine {_}.|sitzen|gesessen bin|gesitzt bin|gesaßen bin|In Österreich bildet sitzen das Perfekt mit sein: gesessen bin.|gesessen ist
+Meine Füße tun weh, weil ich gestern ewig an der Kassa {_}.|stehen|gestanden bin|gesteht bin|gestand bin|In Österreich bildet stehen das Perfekt mit sein: gestanden bin.|gestanden ist
+Elias hat viel verpasst, weil er letzte Woche mit Grippe im Bett {_}.|liegen|gelegen ist|gelegt ist|geliegt ist|In Österreich bildet liegen das Perfekt mit sein: gelegen ist.|gelagen ist
+Mama hat geschimpft, weil ich gestern so spät nach Hause {_}.|kommen|gekommen bin|gekommen habe|gekommt bin|Ortswechsel: Perfekt mit sein, gekommen bin.|gekommen ist
+Papa fragt, ob ich gestern in den richtigen Zug {_}.|einsteigen|eingestiegen bin|eingestiegen habe|eingesteigt bin|Ortswechsel: Perfekt mit sein, eingestiegen bin.|eingestiegen ist
+Moritz hat das Frühstück verpasst, weil er gestern erst um zehn {_}.|aufstehen|aufgestanden ist|aufgestanden hat|aufgesteht ist|aufstehen bildet das Perfekt mit sein: aufgestanden ist.|aufgestehen ist
+Hannah hat einen blauen Fleck am Knie, weil sie gestern beim Turnen {_}.|hinfallen|hingefallen ist|hingefallen hat|hingefällt hat|Ortswechsel nach unten: Perfekt mit sein, hingefallen ist.|gehinfallen hat
+Keiner weiß, wie die große Schere gestern aus dem Atelier {_}.|verschwinden|verschwunden ist|verschwunden hat|verschwindet hat|verschwinden bildet das Perfekt mit sein: verschwunden ist.|geverschwunden hat
+Wir kennen den Termin, weil Frau Huber ihn uns gestern {_}.|mitteilen|mitgeteilt hat|mitgeteilt ist|gemitteilt hat|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, mitgeteilt hat.|mitgeteilen hat
+Ich darf mit auf die Skiwoche, weil Mama das Formular gestern {_}.|unterschreiben|unterschrieben hat|unterschrieben ist|untergeschrieben hat|Perfekt mit haben, und unterschreiben hat kein ge-: unterschrieben hat.|geunterschreiben hat
+Elias beschwert sich, dass ihn sein Trainer letzte Woche zum Laufen {_}.|zwingen|gezwungen hat|gezwongen hat|gezwungen ist|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, gezwungen hat.|gezwingt hat
+Tobias bemerkt erst jetzt, dass er gestern seinen Schülerausweis {_}.|verlieren|verloren hat|verloren ist|geverloren ist|Perfekt mit haben, und verlieren hat kein ge-: verloren hat.|verliert ist
+Valentina ist viel entspannter, seit sie letzten Samstag das Turnier {_}.|gewinnen|gewonnen hat|gewonnen ist|gewinnt hat|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, gewonnen hat.|gewinnen hat
+Jonas kommt wieder nicht, obwohl er es mir gestern fest {_}.|versprechen|versprochen hat|versprochen ist|geversprochen ist|Perfekt mit haben, und versprechen hat kein ge-: versprochen hat.|versprecht ist
+Die Hose passt nicht, weil ich die Hosenbeine letzte Woche zu kurz {_}.|schneiden|geschnitten habe|geschnitten bin|geschneidet bin|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, geschnitten habe.|geschnitten hat
+Alle loben das Kleid, weil Laura es letzte Woche ganz allein {_}.|nähen|genäht hat|genäht ist|genähen hat|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, genäht hat.|genäht haben
+Hannah ist stolz darauf, dass sie voriges Semester eine ganze Kollektion {_}.|entwerfen|entworfen hat|entworfen ist|entwurfen ist|Perfekt mit haben, und entwerfen hat kein ge-: entworfen hat.|geentworfen ist
+Ich verstehe den Schnitt erst, seit Herr Gruber ihn mir gestern {_}.|erklären|erklärt hat|erklärt ist|geerklärt ist|Perfekt mit haben, und erklären hat kein ge-: erklärt hat.|erklären ist
+Moritz kann heute nicht mitturnen, weil er sein Turnzeug {_}.|vergessen|vergessen hat|vergessen ist|gevergessen hat|Perfekt mit haben, und vergessen hat kein ge-: vergessen hat.|vergisst hat
+Die Professorin fragt, ob ich die Jacke schon {_}.|anprobieren|anprobiert habe|anprobiert bin|angeprobiert bin|Perfekt mit haben, und Verben auf -ieren haben kein ge-: anprobiert habe.|geanprobiert bin
+Ich warte auf das Paket, seit ich letzte Woche neue Sneakers {_}.|bestellen|bestellt habe|bestellt bin|gebestellt habe|Perfekt mit haben, und bestellen hat kein ge-: bestellt habe.|bestellen habe
+Oma freut sich, dass wir sie letzten Sonntag {_}.|besuchen|besucht haben|besucht sind|gebesucht sind|Perfekt mit haben, und besuchen hat kein ge-: besucht haben.|besucht hat
+Laura ist glücklich, weil sie gestern einen Praktikumsplatz {_}.|bekommen|bekommen hat|bekommen ist|gebekommen ist|Perfekt mit haben, und bekommen hat kein ge-: bekommen hat.|bekommt ist
+Jonas antwortet nicht, obwohl ich ihm gestern drei Nachrichten {_}.|schicken|geschickt habe|geschickt bin|geschickten habe|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, geschickt habe.|geschickt hat
+Frau Novak ist zufrieden, weil ich die Bücher gestern pünktlich {_}.|zurückbringen|zurückgebracht habe|zurückgebracht bin|zurückgebringt habe|Perfekt mit haben; trennbar: zurück + ge + bracht.|gezurückgebracht habe
+Ich weiß jetzt, was ich will, nachdem ich lange darüber {_}.|nachdenken|nachgedacht habe|nachgedacht bin|nachgedenkt bin|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, nachgedacht habe.|nachgedacht hat
+Die Professorin ist verärgert, weil Laura gestern einfach die Schere vom Lehrertisch {_}.|nehmen|genommen hat|genommen ist|genohmen hat|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, genommen hat.|genehmt hat
+Ich habe mich sehr gefreut, dass ich gestern zufällig Felix {_}.|treffen|getroffen habe|getroffen bin|getreffen bin|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, getroffen habe.|getrafen bin
+Frau Novak fragt, ob wir das Buch in den Ferien schon {_}.|lesen|gelesen haben|gelesen sind|gelest haben|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, gelesen haben.|gelesen hat
+Ich bin erleichtert, dass ich die Schularbeit gestern gut {_}.|schreiben|geschrieben habe|geschrieben bin|geschreiben bin|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, geschrieben habe.|geschriebt bin
+Mein Bruder ist sauer, weil ich gestern seine letzte Schokolade {_}.|essen|gegessen habe|gegessen bin|geesst habe|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, gegessen habe.|gegesst habe
+Ich bin Moritz dankbar, dass er mir gestern bei der Präsentation {_}.|helfen|geholfen hat|geholfen ist|gehelft ist|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, geholfen hat.|gehilft ist
+Ich bin so froh, dass Felix gestern mein Handy im Bus {_}.|finden|gefunden hat|gefunden ist|gefindet ist|Kein Ortswechsel, keine Veränderung: Perfekt mit haben, gefunden hat.|gefanden ist`},
+ {stage:55, kind:"cloze", hint:"Welche Endung?", data:`Valentina sucht einen {_} Knopf für ihre Jacke.|passend|passenden|passender|passende|Akkusativ maskulin nach einen: -en: einen passenden Knopf.
+Im Praktikum hilft Hannah dem {_} Schneider.|jung|jungen|junge|junger|Dativ nach dem: -en: dem jungen Schneider.
+Eine kaputte Naht ist kein {_} Problem.|groß|großes|große|großen|Neutral im Nominativ nach kein: -es: kein großes Problem.
+Die {_} Haube gehört meiner Schwester.|dunkel|dunkle|dunkele|dunklen|dunkel verliert vor der Endung das e: die dunkle Haube.
+Unsere Klasse hat eine {_} Professorin für Mathematik.|streng|strenge|strengen|strenger|Feminin im Akkusativ nach eine: -e: eine strenge Professorin.
+Meine Tasche ist aus {_} Leder.|echt|echtem|echtes|echten|Ohne Artikel nach aus (Dativ), neutral: -em: aus echtem Leder.
+Die Farbe des {_} Pullovers gefällt mir sehr.|weich|weichen|weiches|weicher|Genitiv nach des: -en: des weichen Pullovers.
+Meine {_} Freundinnen aus der Volksschule sehe ich selten.|alt|alten|alte|alter|Plural nach meine: immer -en: meine alten Freundinnen.
+Für Lena war das ein {_} Tag im Praktikum.|anstrengend|anstrengender|anstrengenden|anstrengende|Maskulin im Nominativ nach ein: -er: ein anstrengender Tag.
+Ich schenke meiner {_} Schwester einen Schal.|klein|kleinen|kleine|kleiner|Dativ nach meiner: -en: meiner kleinen Schwester.
+Im Geschäft gibt es {_} Stoffe aus Italien.|günstig|günstige|günstigen|günstiger|Ohne Artikel im Plural (Akkusativ): -e: günstige Stoffe.
+Mit dem {_} Zug um sieben bin ich pünktlich in der Schule.|früh|frühen|frühe|früher|Dativ nach dem: -en: mit dem frühen Zug.
+Wir zeigen den {_} Gästen unser Atelier.|neugierig|neugierigen|neugierige|neugieriger|Plural nach den (Dativ): -en: den neugierigen Gästen.
+Zur Jause gibt es {_} Brot mit Käse.|frisch|frisches|frischen|frischer|Ohne Artikel, Akkusativ neutral: -es: frisches Brot.
+Felix wohnt in Graz in einer {_} Wohnung.|winzig|winzigen|winzige|winziger|Dativ nach einer: -en: in einer winzigen Wohnung.
+Mit der {_} Schere schneidet man nur Stoff.|groß|großen|große|großer|Dativ nach der: -en: mit der großen Schere.
+Moritz trägt heute die {_} Jacke von seinem Bruder.|schwarz|schwarze|schwarzen|schwarzer|Akkusativ feminin nach die: -e: die schwarze Jacke.
+Kennst du ein {_} Café in der Innenstadt?|gut|gutes|guten|gute|Neutral im Akkusativ nach ein: -es: ein gutes Café.
+In den {_} Klassen im Altbau ist es im Sommer sehr heiß.|eng|engen|enge|enger|Plural nach den (Dativ): -en: in den engen Klassen.
+Sophies Praktikum hat {_} Arbeitszeiten.|flexibel|flexible|flexibele|flexiblen|flexibel verliert vor der Endung das e, Plural ohne Artikel: flexible Arbeitszeiten.
+Mein {_} Mantel ist zu dünn für den Winter.|alt|alter|alte|alten|Maskulin im Nominativ nach mein: -er: mein alter Mantel.
+Ich nehme den {_} Faden für die Naht.|rot|roten|rote|roter|Akkusativ maskulin nach den: -en: den roten Faden.
+Unser {_} Turnlehrer kommt aus Wien.|neu|neuer|neue|neuen|Maskulin im Nominativ nach unser: -er: unser neuer Turnlehrer.
+Im Atelier riecht es nach {_} Kaffee.|stark|starkem|starken|starker|Ohne Artikel, nach der Präposition nach (Dativ), maskulin: -em: nach starkem Kaffee.
+Für den Mantel brauchen wir {_} Stoff.|dick|dicken|dicker|dickes|Ohne Artikel, Akkusativ maskulin: -en: dicken Stoff.
+Ich leihe der {_} Mitschülerin meine Schere.|neu|neuen|neue|neuer|Dativ nach der: -en: der neuen Mitschülerin.
+Das Abendkleid ist aus {_} Seide.|rein|reiner|reine|reinen|Ohne Artikel nach aus (Dativ), feminin: -er: aus reiner Seide.
+Heute trage ich meine {_} Bluse aus Seide.|gelb|gelbe|gelben|gelbes|Feminin im Akkusativ nach meine: -e: meine gelbe Bluse.
+Lena näht die Knöpfe an die {_} Bluse.|weiß|weiße|weißen|weißer|Akkusativ feminin nach die: -e: an die weiße Bluse.
+Die {_} Knöpfe passen nicht zur Weste.|glänzend|glänzenden|glänzende|glänzender|Plural nach die: immer -en: die glänzenden Knöpfe.
+Ich habe meinem {_} Bruder beim Umzug geholfen.|groß|großen|großer|großes|Dativ nach meinem: -en: meinem großen Bruder.
+Ich habe kein {_} Papier mehr für die Skizzen.|weiß|weißes|weiße|weißen|Neutral im Akkusativ nach kein: -es: kein weißes Papier.
+Am Morgen trinkt Herr Gruber nur {_} Tee.|schwarz|schwarzen|schwarzer|schwarzes|Ohne Artikel, Akkusativ maskulin: -en: schwarzen Tee.
+Ich nähe den Rock aus {_} Stoff.|dunkel|dunklem|dunkelem|dunklen|dunkel verliert vor der Endung das e, ohne Artikel nach aus: aus dunklem Stoff.
+Ein {_} Kleid ist für die Modeschau zu langweilig.|einfach|einfaches|einfache|einfachen|Neutral im Nominativ nach ein: -es: ein einfaches Kleid.
+Sophie ist mit dem {_} Entwurf noch nicht zufrieden.|erst-|ersten|erste|erster|Dativ nach dem: -en: mit dem ersten Entwurf.
+Valentina wartet vor dem {_} Gebäude auf mich.|grau|grauen|graue|graues|Dativ nach dem: -en: vor dem grauen Gebäude.
+Sophie hat ein {_} Kleid für den Ball genäht.|elegant|elegantes|elegante|eleganten|Neutral im Akkusativ nach ein: -es: ein elegantes Kleid.
+Die Professorin gratuliert den {_} Siegerinnen des Wettbewerbs.|glücklich|glücklichen|glückliche|glücklicher|Plural nach den (Dativ): -en: den glücklichen Siegerinnen.
+Wir danken dem {_} Schulwart für seine Hilfe.|freundlich|freundlichen|freundliche|freundlicher|Dativ nach dem: -en: dem freundlichen Schulwart.
+Das ist wirklich ein {_} Entwurf, Tobias.|toll|toller|tolle|tollen|Maskulin im Nominativ nach ein: -er: ein toller Entwurf.
+Mit {_} Faden sieht man die Naht fast nicht.|fein|feinem|feinen|feiner|Ohne Artikel nach mit (Dativ), maskulin: -em: mit feinem Faden.
+Die {_} Hausübungen in Mathe dauern ewig.|lang|langen|lange|langer|Plural nach die: immer -en: die langen Hausübungen.
+Ich brauche einen {_} Gürtel zu diesem Kleid.|schmal|schmalen|schmaler|schmales|Akkusativ maskulin nach einen: -en: einen schmalen Gürtel.
+Der {_} Mantel im Schaufenster kostet 300 Euro.|lang|lange|langen|langer|Nach der im Nominativ endet das Adjektiv auf -e: der lange Mantel.
+Die {_} Tücher liegen im Kasten.|bunt|bunten|bunte|bunter|Plural nach die: immer -en: die bunten Tücher.
+Die Klassenvorständin findet unsere {_} Ideen spannend.|verrückt|verrückten|verrückte|verrückter|Plural nach unsere: immer -en: unsere verrückten Ideen.
+Bei {_} Wetter fahren wir mit dem Rad zur Schule.|schön|schönem|schönen|schönes|Ohne Artikel nach bei (Dativ), neutral: -em: bei schönem Wetter.
+Hast du einen {_} Bleistift für mich?|spitz|spitzen|spitzer|spitzes|Akkusativ maskulin nach einen: -en: einen spitzen Bleistift.
+Im Atelier steht ein {_} Kasten für die Stoffe.|hoch|hoher|hocher|hohen|hoch wird vor der Endung zu hoh-, maskulin nach ein: ein hoher Kasten.
+Bei dem {_} Wetter gehen wir nicht spazieren.|miserabel|miserablen|miserabelen|miserable|miserabel verliert vor der Endung das e, Dativ nach dem: bei dem miserablen Wetter.
+Die {_} Naht muss ich noch einmal nähen.|schief|schiefe|schiefen|schiefer|Akkusativ feminin nach die: -e: die schiefe Naht.
+Der {_} Schal passt super zu deinem Mantel.|warm|warme|warmen|warmer|Nach der im Nominativ endet das Adjektiv auf -e: der warme Schal.
+Wer sind die {_} Leute neben Frau Huber?|fremd|fremden|fremde|fremder|Plural nach die: immer -en: die fremden Leute.
+Elias kommt mit seinem {_} Fahrrad zur Schule.|rot|roten|rotes|roter|Dativ nach seinem: -en: mit seinem roten Fahrrad.
+Das {_} Kleid hängt schon im Kasten.|grün|grüne|grünes|grünen|Nach das im Nominativ endet das Adjektiv auf -e: das grüne Kleid.
+Elias hat das {_} Handy schon am ersten Tag in der Straßenbahn vergessen.|neu|neue|neues|neuen|Akkusativ neutral nach das: -e: das neue Handy.
+Ich habe keine {_} Nadeln mehr.|fein|feinen|feine|feiner|Plural nach keine: immer -en: keine feinen Nadeln.
+Wir nähen heute mit {_} Baumwolle.|dünn|dünner|dünne|dünnen|Ohne Artikel nach mit (Dativ), feminin: -er: mit dünner Baumwolle.
+Hast du die {_} Entwürfe von Jonas gesehen?|witzig|witzigen|witzige|witziger|Plural nach die: immer -en: die witzigen Entwürfe.
+Mit meiner {_} Nähmaschine kann ich auch Leder nähen.|billig|billigen|billige|billiger|Dativ nach meiner: -en: mit meiner billigen Nähmaschine.
+Die {_} Nähmaschine im Atelier ist leider kaputt.|alt|alte|alten|alter|Nach die im Nominativ Singular endet das Adjektiv auf -e: die alte Nähmaschine.
+Die Schuhe mit den {_} Absätzen tun mir weh.|hoch|hohen|hochen|hohe|hoch wird vor der Endung zu hoh-, Dativ Plural: -en: mit den hohen Absätzen.
+In unserem {_} Atelier gibt es zwölf Nähmaschinen.|hell|hellen|helles|heller|Dativ nach unserem: -en: in unserem hellen Atelier.
+Für {_} Haut ist Wolle nicht ideal.|sensibel|sensible|sensibele|sensiblen|sensibel verliert vor der Endung das e, ohne Artikel nach für: für sensible Haut.
+Ich schicke meinen {_} Cousinen in Wien ein Foto vom Kleid.|klein|kleinen|kleine|kleiner|Plural nach meinen (Dativ): -en: meinen kleinen Cousinen.
+Die Professorin erklärt den {_} Schnitt zweimal.|schwierig|schwierigen|schwierige|schwieriger|Akkusativ maskulin nach den: -en: den schwierigen Schnitt.
+Hast du das {_} Garn schon gekauft?|blau|blaue|blaues|blauen|Akkusativ neutral nach das: -e: das blaue Garn.
+Seide ist ein {_} Stoff.|edel|edler|edeler|edlen|edel verliert vor der Endung das e: ein edler Stoff.
+Wegen der {_} Schularbeit lerne ich am Wochenende.|schwer|schweren|schwere|schwerer|Genitiv nach wegen der: -en: wegen der schweren Schularbeit.
+Lena spart schon lange für die {_} Stiefel aus dem Schaufenster.|teuer|teuren|teure|teurer|teuer verliert vor der Endung meistens das e, Plural nach die: -en: die teuren Stiefel.||teueren
+Zum Geburtstag wünscht sich Hannah {_} Kopfhörer.|teuer|teure|teuren|teurer|teuer verliert vor der Endung meistens das e, Plural ohne Artikel: -e: teure Kopfhörer.||teuere`},
+ {stage:56, kind:"cloze", hint:"Dativ oder Akkusativ?", data:`Warum hast du {_} angelogen?|der Klassenvorstand|den Klassenvorstand|dem Klassenvorstand|der Klassenvorstand|anlügen + Akkusativ: den Klassenvorstand.
+Der Rock ist zu lang. Kannst du {_} kürzen?||ihn|ihm|er|kürzen + Akkusativ, der Rock: ihn.
+Hast du {_} verziehen?|dein Freund|deinem Freund|deinen Freund|dein Freund|verzeihen + Dativ: deinem Freund.
+Wir schauen {_} beim Training zu.|Mannschaft, f.|der Mannschaft|die Mannschaft|den Mannschaft|zuschauen + Dativ: der Mannschaft.||meiner Mannschaft;unserer Mannschaft;ihrer Mannschaft;seiner Mannschaft;deiner Mannschaft
+Frag doch {_}, er weiß das sicher.|der Schulwart|den Schulwart|dem Schulwart|der Schulwart|fragen + Akkusativ: den Schulwart.
+Du bist krank? Ich bringe {_} morgen die Unterlagen.||dir|dich|du|bringen: die Person steht im Dativ: dir.
+Sophie vertraut {_} völlig.|Schwester, f.|ihrer Schwester|ihre Schwester|ihren Schwester|vertrauen + Dativ: ihrer Schwester.||der Schwester;meiner Schwester;unserer Schwester;seiner Schwester;deiner Schwester
+Kennst du {_} von Hannah?|der Freund|den Freund|dem Freund|der Freund|kennen + Akkusativ: den Freund.
+Am Wochenende besuchen wir {_} in Wien.|Tante, f.|unsere Tante|unserer Tante|unseren Tante|besuchen + Akkusativ: unsere Tante.||die Tante;meine Tante;ihre Tante;seine Tante;deine Tante
+Ich habe morgen Schularbeit. Kannst du {_} um sieben wecken?||mich|mir|ich|wecken + Akkusativ: mich.
+Gehört der Ball {_}?|Kinder, Pl.|den Kindern|den Kinder|die Kinder|gehören + Dativ, Plural mit -n: den Kindern.||meinen Kindern;unseren Kindern;ihren Kindern;seinen Kindern;deinen Kindern
+Die Meisterin berät {_} bei jedem Schnitt.|der Lehrling|den Lehrling|dem Lehrling|der Lehrling|beraten + Akkusativ: den Lehrling.
+Gestern bin ich {_} in der Straßenbahn begegnet.|Nachbarin, f.|unserer Nachbarin|unsere Nachbarin|unseren Nachbarin|begegnen + Dativ: unserer Nachbarin.||der Nachbarin;meiner Nachbarin;ihrer Nachbarin;seiner Nachbarin;deiner Nachbarin
+Ich habe {_} gleich auf ihre Nachricht geantwortet.|Tante, f.|meiner Tante|meine Tante|meinen Tante|antworten + Dativ: meiner Tante.||der Tante;unserer Tante;ihrer Tante;seiner Tante;deiner Tante
+Ich verstehe das nicht. Kannst du {_} die Aufgabe noch einmal erklären?||mir|mich|ich|erklären: die Person steht im Dativ: mir.
+Da muss ich {_} zustimmen.|der Direktor|dem Direktor|den Direktor|der Direktor|zustimmen + Dativ: dem Direktor.
+Ich begleite {_} noch zur Straßenbahn.|unser Gast|unseren Gast|unserem Gast|unser Gast|begleiten + Akkusativ: unseren Gast.
+Wir danken {_} für die Unterstützung.|Trainer, Pl.|unseren Trainern|unseren Trainer|unsere Trainer|danken + Dativ, Plural mit -n: unseren Trainern.||den Trainern;meinen Trainern;ihren Trainern;seinen Trainern;deinen Trainern
+Ich habe {_} alles von der Party erzählt.|Brüder, Pl.|meinen Brüdern|meinen Brüder|meine Brüder|erzählen: die Person steht im Dativ, Plural mit -n: meinen Brüdern.||den Brüdern;unseren Brüdern;ihren Brüdern;seinen Brüdern;deinen Brüdern
+Ich rate {_} zu einem Praktikum in Wien.|Cousine, f.|meiner Cousine|meine Cousine|meinen Cousine|raten + Dativ: meiner Cousine.||der Cousine;unserer Cousine;ihrer Cousine;seiner Cousine;deiner Cousine
+Jonas ist neu in der Klasse. Kennst du {_} schon?||ihn|ihm|er|kennen + Akkusativ: ihn.
+Folgt einfach {_}, er kennt den Weg.|mein Vater|meinem Vater|meinen Vater|mein Vater|folgen + Dativ: meinem Vater.
+Meine Großeltern kommen am Sonntag. Ich hole {_} vom Bahnhof ab.||sie|ihnen|ihn|abholen + Akkusativ, Plural: sie.
+Seit dem Umzug fehlen {_} seine Freunde.|mein Bruder|meinem Bruder|meinen Bruder|mein Bruder|fehlen + Dativ: meinem Bruder.
+Sophie ähnelt {_} sehr.|ihr Vater|ihrem Vater|ihren Vater|ihr Vater|ähneln + Dativ: ihrem Vater.
+Hast du {_} schon unterschrieben?|der Praktikumsvertrag|den Praktikumsvertrag|dem Praktikumsvertrag|der Praktikumsvertrag|unterschreiben + Akkusativ: den Praktikumsvertrag.
+Wir laden {_} zu unserer Modeschau ein.|der Bürgermeister|den Bürgermeister|dem Bürgermeister|der Bürgermeister|einladen + Akkusativ: den Bürgermeister.
+Hat der Film {_} gefallen?|dein Vater|deinem Vater|deinen Vater|dein Vater|gefallen + Dativ: deinem Vater.
+Der Bus ist schon weg. Ich habe {_} knapp verpasst.||ihn|ihm|er|verpassen + Akkusativ, der Bus: ihn.
+Meine Oma wohnt allein. Wir besuchen {_} jeden Sonntag.||sie|ihr|ihn|besuchen + Akkusativ: sie.
+Ich vermisse {_} sehr.|mein Opa|meinen Opa|meinem Opa|mein Opa|vermissen + Akkusativ: meinen Opa.
+Wir müssen {_} gut zuhören.|Trainerin, f.|der Trainerin|die Trainerin|den Trainerin|zuhören + Dativ: der Trainerin.||meiner Trainerin;unserer Trainerin;ihrer Trainerin;seiner Trainerin;deiner Trainerin
+Ich brauche {_} für die Jacke.|ein Reißverschluss|einen Reißverschluss|einem Reißverschluss|ein Reißverschluss|brauchen + Akkusativ: einen Reißverschluss.
+Meine Cousinen kommen auf Besuch. Ich zeige {_} Graz.||ihnen|sie|ihn|zeigen: die Person steht im Dativ, Plural: ihnen.
+Elias sucht {_} im ganzen Park.|Katze, f.|seine Katze|seiner Katze|seinen Katze|suchen + Akkusativ: seine Katze.||die Katze;meine Katze;unsere Katze;ihre Katze;deine Katze
+Ich habe {_} im Bus vergessen.|Handy, n.|mein Handy|meinem Handy|meinen Handy|vergessen + Akkusativ: mein Handy.||das Handy;unser Handy;ihr Handy;sein Handy;dein Handy
+Hol bitte {_}, das Essen ist fertig.|der Opa|den Opa|dem Opa|der Opa|holen + Akkusativ: den Opa.
+Valentina war krank. Ich schicke {_} meine Notizen.||ihr|sie|ihm|schicken: die Person steht im Dativ: ihr.
+Die Nachbarin gibt {_} jeden Tag Wasser.|Hunde, Pl.|den Hunden|den Hunde|die Hunde|geben: die Person oder das Tier steht im Dativ, Plural mit -n: den Hunden.||meinen Hunden;unseren Hunden;ihren Hunden;seinen Hunden;deinen Hunden
+Wo ist Herr Gruber? Ich habe {_} gerade im Gang gesehen.||ihn|ihm|er|sehen + Akkusativ: ihn.
+Stör {_} nicht, er telefoniert gerade.|der Papa|den Papa|dem Papa|der Papa|stören + Akkusativ: den Papa.
+Nach dem Match tut {_} das Knie weh.|unser Tormann|unserem Tormann|unseren Tormann|unser Tormann|wehtun + Dativ: unserem Tormann.
+Die Suppe schmeckt {_} nicht.|mein Freund|meinem Freund|meinen Freund|mein Freund|schmecken + Dativ: meinem Freund.
+Die Kinder schlafen noch. Weck {_} bitte nicht auf.||sie|ihnen|ihn|aufwecken + Akkusativ, Plural: sie.
+Lena und Jonas ziehen morgen um. Wir helfen {_} beim Tragen.||ihnen|sie|ihn|helfen + Dativ, Plural: ihnen.
+Bitte informier {_} über den neuen Termin.|der Klassensprecher|den Klassensprecher|dem Klassensprecher|der Klassensprecher|informieren + Akkusativ: den Klassensprecher.
+Ich danke {_} für die tolle Zusammenarbeit.|Team, n.|dem Team|das Team|den Team|danken + Dativ: dem Team.||meinem Team;unserem Team;ihrem Team;seinem Team;deinem Team
+Kannst du morgen {_} vom Flughafen abholen?|unser Austauschschüler|unseren Austauschschüler|unserem Austauschschüler|unser Austauschschüler|abholen + Akkusativ: unseren Austauschschüler.
+Du gehst ein Jahr nach Kanada? Ich werde {_} total vermissen.||dich|dir|du|vermissen + Akkusativ: dich.
+Herr Gruber antwortet {_} immer schnell.|Schüler, Pl.|den Schülern|den Schüler|die Schüler|antworten + Dativ, Plural mit -n: den Schülern.||meinen Schülern;unseren Schülern;ihren Schülern;seinen Schülern;deinen Schülern
+Der Trainer gratuliert {_} zum Sieg.|Spieler, Pl.|den Spielern|den Spieler|die Spieler|gratulieren + Dativ, Plural mit -n: den Spielern.||meinen Spielern;unseren Spielern;ihren Spielern;seinen Spielern;deinen Spielern
+Ich kann {_} seit gestern nicht erreichen.|mein Trainer|meinen Trainer|meinem Trainer|mein Trainer|erreichen + Akkusativ: meinen Trainer.
+Gehört die Tasche {_} dort?|der Mann|dem Mann|den Mann|der Mann|gehören + Dativ: dem Mann.
+Du bist nervös? Keine Sorge, wir unterstützen {_} bei der Präsentation.||dich|dir|du|unterstützen + Akkusativ: dich.
+Die Hose passt {_} nicht mehr.|Schwester, f.|meiner Schwester|meine Schwester|meinen Schwester|passen + Dativ: meiner Schwester.||der Schwester;unserer Schwester;ihrer Schwester;seiner Schwester;deiner Schwester
+Ich unterstütze {_} beim Lernen für die Schularbeit.|Mitschülerin, f.|meine Mitschülerin|meiner Mitschülerin|meinen Mitschülerin|unterstützen + Akkusativ: meine Mitschülerin.||die Mitschülerin;unsere Mitschülerin;ihre Mitschülerin;seine Mitschülerin;deine Mitschülerin
+Ich helfe {_} oft bei der Hausübung.|Geschwister, Pl.|meinen Geschwistern|meinen Geschwister|meine Geschwister|helfen + Dativ, Plural mit -n: meinen Geschwistern.||den Geschwistern;unseren Geschwistern;ihren Geschwistern;seinen Geschwistern;deinen Geschwistern
+Tobias hat heute Geburtstag. Hast du {_} schon gratuliert?||ihm|ihn|er|gratulieren + Dativ: ihm.
+Am Tag der offenen Tür zeigen wir {_} unsere Kollektion.|Besucher, Pl.|den Besuchern|den Besucher|die Besucher|zeigen: die Person steht im Dativ, Plural mit -n: den Besuchern.||meinen Besuchern;unseren Besuchern;ihren Besuchern;seinen Besuchern;deinen Besuchern
+Morgen treffe ich {_} im Café.|Freundinnen, Pl.|meine Freundinnen|meinen Freundinnen|meiner Freundinnen|treffen + Akkusativ, Plural: meine Freundinnen.||die Freundinnen;unsere Freundinnen;ihre Freundinnen;seine Freundinnen;deine Freundinnen
+Die Modeschau hat {_} sehr gefallen.|Zuschauer, Pl.|den Zuschauern|den Zuschauer|die Zuschauer|gefallen + Dativ, Plural mit -n: den Zuschauern.||meinen Zuschauern;unseren Zuschauern;ihren Zuschauern;seinen Zuschauern;deinen Zuschauern
+Frau Huber ist sehr streng. Ich finde {_} trotzdem nett.||sie|ihr|ihn|finden + Akkusativ: sie.
+Mein kleiner Bruder ärgert {_} ständig. Ich halte das nicht mehr aus.||mich|mir|ich|ärgern + Akkusativ: mich.||uns
+Das Essen hat {_} gut geschmeckt.|Gäste, Pl.|den Gästen|den Gäste|die Gäste|schmecken + Dativ, Plural mit -n: den Gästen.||meinen Gästen;unseren Gästen;ihren Gästen;seinen Gästen;deinen Gästen
+Meine Oma liebt {_} über alles.|Enkelkinder, Pl.|ihre Enkelkinder|ihren Enkelkindern|ihrer Enkelkinder|lieben + Akkusativ, Plural: ihre Enkelkinder.||die Enkelkinder;meine Enkelkinder;unsere Enkelkinder;seine Enkelkinder;deine Enkelkinder
+Mein Onkel ist sehr lustig. Ich mag {_} total gern.||ihn|ihm|er|mögen + Akkusativ: ihn.
+Im Urlaub schreibe ich {_} immer eine Karte.|Freunde, Pl.|meinen Freunden|meinen Freunde|meine Freunde|schreiben: die Person steht im Dativ, Plural mit -n: meinen Freunden.||den Freunden;unseren Freunden;ihren Freunden;seinen Freunden;deinen Freunden
+Ich glaube {_} kein Wort.|der Verkäufer|dem Verkäufer|den Verkäufer|der Verkäufer|jemandem glauben + Dativ: dem Verkäufer.
+Ich bitte {_} um mehr Zeit für das Projekt.|Professorin, f.|die Professorin|der Professorin|den Professorin|bitten + Akkusativ: die Professorin.||meine Professorin;unsere Professorin;ihre Professorin;seine Professorin;deine Professorin
+Mit deinem Entwurf hast du {_} überzeugt.|der Designer|den Designer|dem Designer|der Designer|überzeugen + Akkusativ: den Designer.`},
+ {stage:57, kind:"cloze", hint:"als, wenn, wann oder ob?", data:`{_} ich nervös bin, esse ich viel zu viel Schokolade.||Wenn|Als|Wann|Gegenwart, jedes Mal: Wenn.
+{_} warst du zum letzten Mal beim Friseur?||Wann|Als|Wenn|Frage nach der Zeit: Wann.
+Moritz fragt, {_} du zufällig ein Ladekabel dabeihast.||ob|wenn|wann|Ja/Nein-Frage (hast du eins dabei?): ob.
+{_} wir letzten Sommer in Wien waren, haben wir den Prater besucht.||Als|Wenn|Wann|Einmal in der Vergangenheit (letzten Sommer): Als.
+Lena hat sich sehr gefreut, {_} sie vorgestern die Schularbeit zurückbekommen hat.||als|wenn|wann|Einmal in der Vergangenheit (vorgestern): als.
+Ich rufe dich an, {_} ich in Salzburg angekommen bin.||wenn|als|ob|Zukunft: wenn.||sobald
+Weißt du, {_} der Zug nach Wien abfährt? Ich brauche die Uhrzeit.||wann|ob|wenn|Frage nach der Zeit (die Uhrzeit): wann.
+Frau Huber hat noch nicht gesagt, {_} die Abgabe ist. Hoffentlich erst im Juni.||wann|wenn|als|Frage nach der Zeit (erst im Juni): wann.
+Ich überlege noch, {_} ich am Samstag zur Party gehe. Eher nicht.||ob|wenn|wann|Ja/Nein-Frage (gehe ich hin?): ob.
+Ich habe vergessen, {_} die Schularbeit ist. Am Montag oder am Dienstag?||wann|ob|wenn|Frage nach der Zeit (Montag oder Dienstag?): wann.
+Es ist noch unklar, {_} die Modeschau draußen stattfinden kann oder nicht.||ob|wenn|wann|Ja/Nein-Frage (draußen oder nicht?): ob.
+{_} ich klein war, wollte ich Tierärztin werden.||Als|Wenn|Wann|Eine Zeit in der Vergangenheit, die nur einmal war (klein sein): Als.
+{_} ich mit der Schule fertig bin, möchte ich Modedesign studieren.||Wenn|Als|Wann|Zukunft: Wenn.||Sobald
+Die Professorin ärgert sich, {_} wir in der Stunde am Handy sind.||wenn|als|wann|Gegenwart, jedes Mal: wenn.
+{_} ich gestern in die Straßenbahn eingestiegen bin, habe ich Moritz getroffen.||Als|Wenn|Wann|Einmal in der Vergangenheit (gestern): Als.
+Frag nach, {_} das Atelier am Samstag offen hat. Falls ja, komme ich mit.||ob|wenn|wann|Ja/Nein-Frage (hat es offen?): ob.
+{_} Hannah letzten Freitag auf die Bühne gegangen ist, ist ihr Rock gerissen.||Als|Wenn|Wann|Einmal in der Vergangenheit (letzten Freitag): Als.
+{_} hast du eigentlich Geburtstag?||Wann|Wenn|Als|Frage nach der Zeit: Wann.
+Valentina fragt, {_} das Hallenbad morgen aufsperrt. Dass es morgen offen hat, weiß sie schon.||wann|wenn|als|Frage nach der Zeit (um wie viel Uhr?): wann.
+Wo warst du gestern Abend, {_} der Strom ausgefallen ist?||als|wenn|wann|Einmal in der Vergangenheit (gestern Abend): als.
+Bis {_} müssen wir die Hausübung abgeben?||wann|wenn|als|Frage nach der Zeit (bis wann?): wann.
+Steht schon fest, {_} die Probe beginnt? Um vier oder um fünf?||wann|ob|wenn|Frage nach der Zeit (um vier oder um fünf?): wann.
+Ich habe gefragt, {_} es den Stoff auch in Rot gibt. Leider nein.||ob|wenn|wann|Ja/Nein-Frage (gibt es ihn in Rot?): ob.
+Früher hat mein Bruder immer geweint, {_} er zum Zahnarzt musste.||wenn|als|ob|Vergangenheit, jedes Mal: wenn.
+Die Professorin will wissen, {_} wir die Hausübung gemacht haben oder nicht.||ob|wenn|wann|Ja/Nein-Frage (gemacht oder nicht?): ob.
+Ich weiß nicht, {_} Lena heute mitkommt. Ich glaube nicht.||ob|wenn|wann|Ja/Nein-Frage (kommt sie mit?): ob.
+Mein Vater wird immer laut, {_} er Fußball schaut.||wenn|als|wann|Gegenwart, immer: wenn.
+Ich war total nervös, {_} ich zum ersten Mal an der Nähmaschine gesessen bin.||als|wenn|wann|Einmal in der Vergangenheit (zum ersten Mal): als.
+Ich bin nicht sicher, {_} mir die Hose noch passt.||ob|wenn|wann|Ja/Nein-Frage (passt sie noch?): ob.
+Kannst du nachschauen, {_} noch Milch im Kühlschrank ist?||ob|wenn|wann|Ja/Nein-Frage (ist noch Milch da?): ob.
+Mein Opa hat mir das Schifahren beigebracht, {_} ich sechs Jahre alt war.||als|wenn|wann|Eine Zeit in der Vergangenheit, die nur einmal war (sechs Jahre alt sein): als.
+{_} meine Eltern jung waren, gab es noch keine Handys.||Als|Wenn|Wann|Eine Zeit in der Vergangenheit, die nur einmal war (jung sein): Als.
+Immer {_} ich bei meiner Oma war, hat sie Palatschinken gemacht.||wenn|als|ob|Vergangenheit, jedes Mal: wenn.
+Seit {_} nähst du schon?||wann|wenn|als|Frage nach der Zeit (seit wann?): wann.
+Es hat stark geregnet, {_} wir letzten Samstag aus dem Kino gekommen sind.||als|wenn|wann|Einmal in der Vergangenheit (letzten Samstag): als.
+{_} du morgen Zeit hast, können wir zusammen in die Stadt fahren.||Wenn|Als|Wann|Zukunft und Bedingung (morgen): Wenn.||Falls
+Hast du eine Ahnung, {_} das Match beginnt? Um zwei oder um drei?||wann|ob|wenn|Frage nach der Zeit (um zwei oder um drei?): wann.
+{_} das Wetter am Wochenende schön ist, gehen wir wandern.||Wenn|Als|Wann|Zukunft und Bedingung (am Wochenende): Wenn.||Falls
+{_} Elias in der Volksschule war, hat er sich den Arm gebrochen.||Als|Wenn|Wann|Eine Zeit in der Vergangenheit, die nur einmal war (in der Volksschule sein): Als.||Während
+{_} Hannah voriges Jahr den Mopedführerschein bekommen hat, hat sie eine Party gemacht.||Als|Wenn|Wann|Einmal in der Vergangenheit (voriges Jahr): Als.
+{_} die Naht schief ist, musst du sie noch einmal nähen.||Wenn|Als|Wann|Bedingung in der Gegenwart: Wenn.||Falls
+{_} wir vorigen Montag zum Atelier gekommen sind, war die Tür zugesperrt.||Als|Wenn|Wann|Einmal in der Vergangenheit (vorigen Montag): Als.
+Ich frage mich, {_} der Regenmantel wirklich wasserdicht ist. Hoffentlich ja.||ob|wenn|wann|Ja/Nein-Frage (ist er wasserdicht?): ob.
+{_} du den Stoff vorher wäschst, geht er später nicht mehr ein.||Wenn|Als|Wann|Bedingung: Wenn.||Falls
+Früher sind wir jedes Mal rodeln gegangen, {_} es geschneit hat.||wenn|als|wann|Vergangenheit, jedes Mal: wenn.
+Weißt du, {_} Turnen morgen ausfällt? Ich hoffe es!||ob|wenn|wann|Ja/Nein-Frage (fällt Turnen aus?): ob.
+{_} Jonas damals in unsere Klasse gekommen ist, hat er niemanden gekannt.||Als|Wenn|Wann|Einmal in der Vergangenheit (damals): Als.
+Jedes Mal, {_} Elias zu spät kommt, hat er eine neue Ausrede.||wenn|als|ob|Jedes Mal: wenn.
+{_} fängt morgen die Schule an?||Wann|Wenn|Als|Frage nach der Zeit: Wann.
+Meine Mutter hat immer gesungen, {_} sie gekocht hat.||wenn|als|wann|Vergangenheit, jedes Mal: wenn.`},
+ {stage:58, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Letzten Sommer [hat] Tobias mit dem Rad nach Salzburg gefahren.|ist|hatte|habe|fahren (von A nach B): Perfekt mit sein, ist gefahren.|
+Gestern [schaute] alle Leute im Bus auf mein Kleid.|schauten|schaut|schautet|„alle Leute“ ist Plural: schauten.|
+Herr Gruber hat uns gefragt, wann wir fertig sind.|-|||Der Satz ist richtig. Frage nach der Zeit: wann.
+Warum habt ihr [eure] Trainerin nicht geglaubt?|eurer|euren|eurem|jemandem glauben → Dativ: eurer Trainerin.|
+Damals [denkte] ich, dass Nähen ganz leicht war.|dachte|dachtete|denkete|denken im Präteritum: dachte.|
+Ich habe meiner Oma zum Geburtstag gratuliert.|-|||Der Satz ist richtig. Nach gratulieren steht der Dativ: meiner Oma.
+Hast du Moritz heute schon [geseht]?|gesehen|gesieht|gesahen|Partizip von sehen: gesehen.|
+Nach der Jause sind wir noch in den Stadtpark gegangen.|-|||Der Satz ist richtig. Wohin? → Akkusativ: in den Stadtpark.
+Die Bluse mit dem [hochen] Kragen gefällt mir.|hohen|hoche|hohe|hoch verliert vor der Endung das c: mit dem hohen Kragen.|
+Alle Schülerinnen [hat] ihre Entwürfe abgegeben.|haben|hatte|habt|„alle Schülerinnen“ ist Plural: haben.|hatten
+Letzte Woche [vergiss] ich meine Schere im Atelier.|vergaß|vergisste|vergesste|vergessen im Präteritum: vergaß.|
+Weißt du, bis [wenn] die Bibliothek heute offen hat?|wann|als|dann|Frage nach der Zeit: bis wann.|
+Die Freundinnen, mit denen ich am Wochenende ausgehe, wohnen alle in Graz.|-|||Der Satz ist richtig. Nach mit steht der Dativ, im Plural: mit denen.
+Deine Schere liegt doch auf [den] Tisch!|dem|der|die|liegen (wo?) → Dativ: auf dem Tisch.|
+Früher fuhren meine Großeltern jeden Sommer nach Kärnten.|-|||Der Satz ist richtig. Präteritum von fahren im Plural: fuhren.
+Jedes Kind in meiner Klasse [haben] einen eigenen Nähkasten.|hat|habt|hätten|„jedes Kind“ ist Singular: hat.|hatte;hätte
+Gestern [hat] mein Bruder um sechs Uhr aufgestanden.|ist|hatte|habe|aufstehen → Perfekt mit sein: ist aufgestanden.|
+In der [dunkelen] Hose fallen die Flecken nicht auf.|dunklen|dunkle|dunkler|dunkel verliert vor der Endung das e: in der dunklen Hose.|
+Ich habe vergessen, seit [wenn] Moritz in Graz wohnt.|wann|als|dann|Frage nach der Zeit: seit wann.|
+Ich antworte [die] Klassenvorständin heute noch auf ihre Mail.|der|den|dem|antworten + Dativ: der Klassenvorständin.|
+Der Rock, den du genäht hast, steht dir super.|-|||Der Satz ist richtig. Du hast den Rock genäht, also Akkusativ: den.
+Frau Huber zeigt [ihre] Praktikantin den Schnitt.|ihrer|ihren|ihrem|zeigen: die Person steht im Dativ: ihrer Praktikantin.|
+Gestern sind wir zwei Stunden im Wartezimmer gesessen.|-|||Der Satz ist richtig. In Österreich heißt es „sind gesessen“.
+Voriges Jahr [schreibte] meine Cousine ein Buch über Mode.|schrieb|schriebte|schrieben|schreiben im Präteritum: schrieb.|
+Meine Eltern [kommt] am Samstag zur Modeschau.|kommen|kommst|kam|„meine Eltern“ ist Plural: kommen.|kamen
+Deine Jacke hängt noch in der Garderobe.|-|||Der Satz ist richtig. Wo? → Dativ: in der Garderobe.
+Lena hat [ihrer] Cousine aus Linz zur Modeschau eingeladen.|ihre|ihren|ihrem|einladen + Akkusativ: ihre Cousine.|
+Wirf die Verpackung bitte in [dem] Mistkübel!|den|der|das|werfen (wohin?) → Akkusativ: in den Mistkübel.|
+Die Professorin, [die] wir unseren Entwurf gezeigt haben, war zufrieden.|der|dem|den|Wir haben der Professorin den Entwurf gezeigt (Dativ): der.|
+Ich habe mir einen [schöner] Mantel gekauft.|schönen|schöne|schönes|Akkusativ maskulin nach einen: -en: einen schönen Mantel.|
+Die Professorin hat uns gestern [gezwongen], alles neu zu nähen.|gezwungen|gezwingt|gezwangen|Partizip von zwingen: gezwungen.|
+Sophie legt den Stoff vorsichtig auf [dem] großen Tisch.|den|der|das|legen (wohin?) → Akkusativ: auf den großen Tisch.|
+Wenn ich Zeit habe, nähe ich am Wochenende Taschen.|-|||Der Satz ist richtig. Gegenwart oder immer wieder: wenn.
+Die neuen Nähmaschinen stehen schon im Atelier.|-|||Der Satz ist richtig. Nach die im Plural endet das Adjektiv immer auf -en: die neuen Nähmaschinen.
+Die Kinder, [die] ich Nachhilfe gebe, sind sehr lieb.|denen|der|den|Ich gebe den Kindern Nachhilfe (Dativ Plural): denen.|
+Voriges Jahr [machten] unsere ganze Klasse einen Ausflug nach Hallstatt.|machte|machen|machtet|„unsere ganze Klasse“ ist Singular: machte.|
+Letzten Montag [rufte] Frau Huber meine Eltern an.|rief|riefte|rufete|rufen im Präteritum: rief (an).|
+Valentina setzt sich im Kino neben [ihrer] Freundin.|ihre|ihren|ihrem|sich setzen (wohin?) → Akkusativ: neben ihre Freundin.|
+[Wann] ich zwölf war, habe ich mein erstes Kleid genäht.|Als|Wenn|Ob|Einmal in der Vergangenheit: als.|
+Die Jacke gefällt mir, aber sie passt mir nicht.|-|||Der Satz ist richtig. Nach gefallen und passen steht der Dativ: mir.
+Letztes Wochenende [ist] Sophie den ganzen Rock allein genäht.|hat|war|wird|etwas nähen: Perfekt mit haben, hat genäht.|hatte
+Wie heißt das Atelier, in [das] Elias sein Praktikum macht?|dem|der|den|Wo? → Dativ: in dem Atelier, also in dem.|
+Im Geschäft gab es keine [dünne] Stoffe.|dünnen|dünner|dünnes|Plural nach keine: immer -en: keine dünnen Stoffe.|
+Gestern Abend [bleibte] Elias lange im Atelier.|blieb|bliebte|bleibete|bleiben im Präteritum: blieb.|
+Der Schal gehört [meinen] Bruder Elias.|meinem|meiner|meines|gehören + Dativ: meinem Bruder.|
+Die ganze Klasse hat beim Projekt mitgemacht.|-|||Der Satz ist richtig. „die ganze Klasse“ ist Singular: hat.
+Das sind die Kundinnen, [die] Sophie im Praktikum Kaffee gebracht hat.|denen|der|den|Sophie hat den Kundinnen Kaffee gebracht (Dativ Plural): denen.|
+[Als] ich morgen nach Wien fahre, treffe ich Hannah.|Wenn|Wann|Ob|Gegenwart oder Zukunft: wenn.|Falls;Sobald;Bevor;Weil;Da;Während
+Letzte Woche ist Moritz mit seinen Freunden nach Linz gefahren.|-|||Der Satz ist richtig. fahren (von A nach B): Perfekt mit sein, ist gefahren.
+Die [neue] Kleider für die Modeschau sind noch nicht fertig.|neuen|neues|neuer|Plural nach die: immer -en: die neuen Kleider.|
+Am Wandertag bringt uns der Bus [im] Tiergarten.|in den|ins|in der|Wohin? (Richtung) → Akkusativ: in den Tiergarten.|zum;zu dem
+Der Stoff, [der] ich gekauft habe, ist zu dünn.|den|dem|das|Ich habe den Stoff gekauft (Akkusativ): den.|
+Valentina näht mit einem [dicke] Faden.|dicken|dicker|dickes|Dativ nach einem: -en: mit einem dicken Faden.|
+Valentina fragt [ihrer] Oma, ob die Oma am Sonntag mitkommt.|ihre|ihren|ihrem|fragen + Akkusativ: ihre Oma.|
+Der Freund, mit [den] ich nach Wien fahre, heißt Jonas.|dem|der|denen|mit + Dativ, maskulin Singular: mit dem.|
+Als ich in Wien war, habe ich viele Fotos gemacht.|-|||Der Satz ist richtig. Einmal in der Vergangenheit: als.
+Beim Konzert sind wir ganz vorne gestanden.|-|||Der Satz ist richtig. In Österreich heißt es „sind gestanden“.
+Gestern [tragte] Lena ihr neues Kleid.|trug|trägte|trugte|tragen ist unregelmäßig, Präteritum: trug.|
+Meine Tante arbeitet in [die] Boutique am Hauptplatz.|der|den|dem|arbeiten (wo?) → Dativ: in der Boutique.|
+[Wenn] ich gestern nach Hause kam, war niemand da.|Als|Wann|Ob|Einmal in der Vergangenheit: als.|`},
+ {stage:59, kind:"order", hint:"Welcher Satz ist richtig?", data:`Meine beste Freundin ist nach Innsbruck umgezogen.|Meine beste Freundin hat nach Innsbruck umgezogen.|Meine beste Freundin ist nach Innsbruck umgezieht.|Ortswechsel: Perfekt mit sein. Das Partizip heißt umgezogen: ist umgezogen.
+Gestern bin ich im Bus eingeschlafen.|Gestern habe ich im Bus eingeschlafen.|Gestern bin ich im Bus eingeschlaft.|Veränderung: Perfekt mit sein. Das Partizip heißt eingeschlafen: bin eingeschlafen.
+Sophie hat den Stoff falsch zugeschnitten.|Sophie ist den Stoff falsch zugeschnitten.|Sophie hat den Stoff falsch zugeschneidet.|Kein Ortswechsel, keine Veränderung: Perfekt mit haben. Das Partizip heißt zugeschnitten: hat zugeschnitten.
+Im Kino bin ich neben Lena gesessen.|Im Kino bin ich neben Lena gesitzt.|Im Kino bin ich neben Lena gesitzen.|Das Partizip von sitzen ist gesessen; in Österreich mit sein: bin gesessen.
+Unsere Professorin hat uns das Schnittmuster erklärt.|Unsere Professorin ist uns das Schnittmuster erklärt.|Unsere Professorin hat uns das Schnittmuster geerklärt.|Perfekt mit haben, und erklären hat kein ge-: hat erklärt.
+Meine große Schwester ist Friseurin geworden.|Meine große Schwester hat Friseurin geworden.|Meine große Schwester ist Friseurin gewordet.|Veränderung: Perfekt mit sein. Das Partizip heißt geworden: ist geworden.
+Mein kleiner Bruder hat seinen Schlüssel verloren.|Mein kleiner Bruder ist seinen Schlüssel verloren.|Mein kleiner Bruder hat seinen Schlüssel geverloren.|Perfekt mit haben, und verlieren hat kein ge-: hat verloren.
+Elias ist mit dem Rad nach Hause gefahren.|Elias hat mit dem Rad nach Hause gefahren.|Elias ist mit dem Rad nach Hause gefährt.|Ortswechsel: Perfekt mit sein. Das Partizip heißt gefahren: ist gefahren.
+Moritz hat mir sein Ladekabel geliehen.|Moritz ist mir sein Ladekabel geliehen.|Moritz hat mir sein Ladekabel geleiht.|Kein Ortswechsel, keine Veränderung: Perfekt mit haben. Das Partizip heißt geliehen: hat geliehen.
+Mein Handy ist ins Wasser gefallen.|Mein Handy hat ins Wasser gefallen.|Mein Handy ist ins Wasser gefällt.|Ortswechsel nach unten: Perfekt mit sein. Das Partizip heißt gefallen: ist gefallen.
+Die halbe Klasse fehlte wegen der Grippe.|Die halbe Klasse fehlten wegen der Grippe.|Die halbe Klasse fehlete wegen der Grippe.|„Klasse“ ist ein Wort im Singular. Das Präteritum von fehlen hat nur -te: fehlte.
+Niemand kannte den Weg zur Hütte.|Niemand kannten den Weg zur Hütte.|Niemand kennete den Weg zur Hütte.|„niemand“ steht immer im Singular. Das Präteritum von kennen ist unregelmäßig: kannte.
+Jede von uns brachte einen Kuchen mit.|Jede von uns brachten einen Kuchen mit.|Jede von uns bringte einen Kuchen mit.|„jede“ steht immer im Singular. Das Präteritum von mitbringen ist unregelmäßig: brachte … mit.
+Meine Eltern kamen zur Abschlussfeier.|Meine Eltern kam zur Abschlussfeier.|Meine Eltern kommten zur Abschlussfeier.|„meine Eltern“ ist Plural. Das Präteritum von kommen ist unregelmäßig: kam, sie kamen.
+Die Gruppe ging zusammen ins Kino.|Die Gruppe gingen zusammen ins Kino.|Die Gruppe gehte zusammen ins Kino.|„Gruppe“ ist ein Wort im Singular. Das Präteritum von gehen ist unregelmäßig: ging.
+Beim Abschlussfest trugen alle Schülerinnen Schwarz.|Beim Abschlussfest trug alle Schülerinnen Schwarz.|Beim Abschlussfest tragten alle Schülerinnen Schwarz.|„alle Schülerinnen“ ist Plural. Das Präteritum von tragen ist unregelmäßig: trug, sie trugen.
+Meine Großeltern wohnten in einem alten Bauernhaus.|Meine Großeltern wohnte in einem alten Bauernhaus.|Meine Großeltern wohneten in einem alten Bauernhaus.|„meine Großeltern“ ist Plural. Das Präteritum von wohnen hat nur -te: wohnte, sie wohnten.
+Alle meine Freundinnen lachten über den Witz.|Alle meine Freundinnen lachte über den Witz.|Alle meine Freundinnen lachtet über den Witz.|„alle meine Freundinnen“ ist Plural, also wie „sie“: lachten.
+Lena sagt, dass sie Fieber hat.|Lena sagt, dass sie hat Fieber.|Lena sagt, dass hat sie Fieber.|Nach dass steht das Verb am Ende: dass sie Fieber hat.
+Als ich klein war, hatten wir einen Hund.|Als ich war klein, hatten wir einen Hund.|Als ich klein war, wir hatten einen Hund.|Nach „als“ steht das Verb am Ende. Nach dem Komma kommt sofort das nächste Verb: hatten wir.
+Wenn es regnet, fahre ich mit dem Bus.|Wenn regnet es, fahre ich mit dem Bus.|Wenn es regnet, ich fahre mit dem Bus.|Nach „wenn“ steht das Verb am Ende. Nach dem Komma kommt sofort das nächste Verb: fahre ich.
+Sophie sagt, dass der Rock zu eng ist.|Sophie sagt, dass der Rock ist zu eng.|Sophie sagt, dass ist der Rock zu eng.|Nach „dass“ steht das Verb am Ende: dass der Rock zu eng ist.
+Weil der Bus Verspätung hatte, gingen wir zu Fuß.|Weil der Bus hatte Verspätung, gingen wir zu Fuß.|Weil der Bus Verspätung hatte, wir gingen zu Fuß.|Nach „weil“ steht das Verb am Ende. Nach dem Komma kommt sofort das nächste Verb: gingen wir.
+Ruf mich an, wenn du in Graz bist.|Ruf mich an, wenn du bist in Graz.|Ruf mich an, wenn bist du in Graz.|Nach „wenn“ steht das Verb am Ende: wenn du in Graz bist.
+Als die Stunde vorbei war, packten wir zusammen.|Als die Stunde war vorbei, packten wir zusammen.|Als die Stunde vorbei war, wir packten zusammen.|Nach „als“ steht das Verb am Ende. Nach dem Komma kommt sofort das nächste Verb: packten wir.
+Ich glaube, dass die Professorin krank ist.|Ich glaube, dass die Professorin ist krank.|Ich glaube, dass ist die Professorin krank.|Nach „dass“ steht das Verb am Ende: dass die Professorin krank ist.
+Mama freut sich, dass ich mein Zimmer aufgeräumt habe.|Mama freut sich, dass ich habe mein Zimmer aufgeräumt.|Mama freut sich, dass ich mein Zimmer habe aufgeräumt.|Nach dass steht das Verb am Ende, zuerst das Partizip, dann habe: aufgeräumt habe.
+Wenn die Schule aus ist, gehen wir schwimmen.|Wenn die Schule ist aus, gehen wir schwimmen.|Wenn die Schule aus ist, wir gehen schwimmen.|Nach „wenn“ steht das Verb am Ende. Nach dem Komma kommt sofort das nächste Verb: gehen wir.
+Meine Eltern unterstützen mich bei der Ausbildung.|Meine Eltern unterstützen mir bei der Ausbildung.|Meine Eltern unterstützt mich bei der Ausbildung.|unterstützen braucht den Akkusativ: mich. „Meine Eltern“ ist Plural: unterstützen.
+Wir gratulieren ihr zum Geburtstag.|Wir gratulieren sie zum Geburtstag.|Wir gratulieren ihn zum Geburtstag.|gratulieren braucht den Dativ: ihr.
+Kannst du mir dein Maßband geben?|Kannst du mich dein Maßband geben?|Kannst du mir deinem Maßband geben?|Wem gibst du etwas? Dativ: mir. Was gibst du? Akkusativ: dein Maßband.
+Ich rufe dich nach der Schule an.|Ich rufe dir nach der Schule an.|Ich rufe dich nach die Schule an.|anrufen braucht den Akkusativ: dich. Nach „nach“ steht der Dativ.
+Jonas hat ihnen beim Aufräumen geholfen.|Jonas hat sie beim Aufräumen geholfen.|Jonas hat ihn beim Aufräumen geholfen.|helfen braucht den Dativ: ihnen.
+Unsere Professorin hat ihn vor allen gelobt.|Unsere Professorin hat ihm vor allen gelobt.|Unsere Professorin hat ihnen vor allen gelobt.|loben braucht den Akkusativ: ihn.
+Hannah kommt in den Turnsaal.|Hannah kommt in dem Turnsaal.|Hannah kommt in die Turnsaal.|Wohin? Das ist eine Richtung, also Akkusativ: in den Turnsaal.
+Das Geschenk ist für meinen Bruder.|Das Geschenk ist für meinem Bruder.|Das Geschenk ist für mein Bruder.|„für“ steht immer mit Akkusativ: für meinen Bruder.
+Valentina kommt gerade aus der Schule.|Valentina kommt gerade aus die Schule.|Valentina kommt gerade aus den Schule.|„aus“ steht immer mit Dativ: aus der Schule.
+Ohne meine Brille sehe ich nichts.|Ohne meiner Brille sehe ich nichts.|Ohne mein Brille sehe ich nichts.|„ohne“ steht immer mit Akkusativ: ohne meine Brille.
+Nach dem Training gehe ich heim.|Nach das Training gehe ich heim.|Nach den Training gehe ich heim.|„nach“ steht immer mit Dativ: nach dem Training.
+Lena steigt in die Straßenbahn ein.|Lena steigt in der Straßenbahn ein.|Lena steigt in den Straßenbahn ein.|Wohin? Das ist eine Richtung, also Akkusativ: in die Straßenbahn.`}];
+// Fehlerjagd (kind "fehler", Lois 2026-12-15): Zeile "Satz mit [falschem Wort]|Korrektur|falsch2|falsch3|Erklaerung|weitere richtige Korrekturen a;b"
+// oder richtiger Satz "Satz ohne Klammern|-|||Erklaerung". Schritt 1: falsches Wort antippen oder "Der Satz ist richtig". Schritt 2: verbessern (Auswahl, ab Box 3 tippen).
+const FEHLER_OK="Der Satz ist richtig.";
+function fehlerParse(f){ const toks=f[0].trim().split(/\s+/); let bad=-1;
+  const words=toks.map((t,i)=>{ const m=/^([^\[]*)\[([^\]]+)\](.*)$/.exec(t); if(m){ bad=i; return m[1]+m[2]+m[3]; } return t; });
+  const fix=f[1]&&f[1]!=="-"?f[1]:null;
+  const satz=bad<0?words.join(" "):toks.map((t,i)=>i===bad?t.replace(/\[[^\]]+\]/,fix):t).join(" ");
+  return {words, bad, fix, satz}; }   // Kyana (Mike 2026-12-09): Relativsaetze Nominativ/Akkusativ, 9. Feld = Fall N/A, Hinweisfeld leer (sonst verraet es den Artikel)
 // Relativsaetze Kyana (Stufe 27): Freischaltung nach Uebungstagen mit diesem Thema (CFG.relativPlan: ab = erster Tag, akkTage, kaertchenTage)
 function relTage(){ return Object.keys(S.relTage||{}).length; }
 function relNeuOk(it){ const R=CFG.relativPlan; if(!R||it.stage!==27) return true;   // darf diese Karte neu dazukommen?
@@ -4208,12 +4769,23 @@ function tileBlocks(target, variants){ const P=/[.?!]$/.exec(target), punct=P?P[
   const vs=variants.map(v=>v.replace(/[.?!]$/,"").split(" ").map(lc));
   const blocks=[[t[0]]]; for(let i=1;i<t.length;i++){ const a=lc(t[i-1]), b=lc(t[i]); if(vs.every(v=>{ const j=v.indexOf(a); return j>=0&&v[j+1]===b; })) blocks[blocks.length-1].push(t[i]); else blocks.push([t[i]]); }
   const B=blocks.map(x=>x.join(" ")); if(B.length<3) return null;
-  if(B.length>=5) B.splice(2,2,B[2]+" "+B[3]);   // Subjekt + naechster Teil zusammen, sonst waeren Umstellungen wie "hat selbst Mia" moeglich
-  return {fixed:B[0], tiles:B.slice(1), punct}; }
+  if(B.length>=5&&!(typeof CFG!=="undefined"&&CFG.kaertchenEinzeln)) B.splice(2,2,B[2]+" "+B[3]);   // Subjekt + naechster Teil zusammen, sonst waeren Umstellungen wie "hat selbst Mia" moeglich
+  if(typeof CFG!=="undefined"&&CFG.minKaertchen&&B.length-1<CFG.minKaertchen) return null;   // zu wenige bewegliche Kaertchen: Auswahl statt Wortsalat (Lois)
+  let extra=null;
+  if(typeof CFG!=="undefined"&&CFG.falscheKaertchen){   // Woerter aus den falschen Saetzen als zusaetzliche Kaertchen (Lois): die Form muss gewaehlt werden
+    const tw=new Set(t.map(lc)), seen=new Set(); extra=[];
+    variants.forEach(v=>v.replace(/[.?!]$/,"").split(" ").forEach(w=>{ const k=lc(w); if(!tw.has(k)&&!seen.has(k)&&!B.includes(w)){ seen.add(k); extra.push(w); } }));
+    extra=extra.slice(0,2); if(!extra.length) extra=null; }
+  return {fixed:B[0], tiles:B.slice(1), punct, extra}; }
 function relKaertchen(f){ const i=f[0].indexOf("{_}"), m=/[.?!]$/.exec(f[0]), punct=m?m[0]:"";   // fester Anfang bis zum Komma, dann das richtige Wort, die Woerter danach und die drei anderen als Kaertchen
   const rest=f[0].slice(i+3).replace(/[.?!]$/,"").trim().split(" "); const extra=[f[3],f[4],f[6]].filter(Boolean);
   return {fixed:f[0].slice(0,i).trim(), tiles:[f[2]].concat(rest), extra, punct, hint:"Bau den Satz zu Ende. Das Verb kommt ans Ende. Bei zwei Verben steht habe, hast, hat, ist, kann, kannst oder will ganz hinten."}; }
 function topicCard(it){
+  if(it.kind==="fehler"){ const f=TITEM[it.id], ts=TSET[it.stage], F=fehlerParse(f);
+    const prompt='<div class="hint">'+ts.hint+' Ist alles richtig, tippe auf „Der Satz ist richtig“.</div>';
+    if(F.bad<0) return {prompt, options:[FEHLER_OK], correct:FEHLER_OK, explain:f[4]||"", speak:F.satz, satz:F.satz, fehler:F};
+    return {prompt, options:shuffle([F.fix,f[2],f[3]].filter(Boolean)), correct:F.fix, auch:f[5]?f[5].split(";"):null, explain:f[4]||"", speak:F.satz, satz:F.satz, fehler:F,
+      typed:[F.fix].concat(f[5]?f[5].split(";"):[]), typedHint:"richtiges Wort"}; }
   if(it.kind==="order"||it.kind==="cloze"){ const f=TITEM[it.id], ts=TSET[it.stage];
     if(it.kind==="order"){ const q=/\?$/.test(f[0]), w=q&&/^(\S+ )?(wann|was|wo|wohin|woher|warum|wie|wer|wen|wem|welche[rsnm]?)\b/i.test(f[0]);
       const yn=q&&!w, tb=yn?null:tileBlocks(f[0],[f[1],f[2]]);
@@ -4367,7 +4939,7 @@ function cardData0(it){
   if(it.kind==="perf"||it.kind==="prat") return verbCard(it);
   if(it.kind==="nomakk") return nomakkCard(it);
   if(CFG.teenPron && /^(pron|poss|poss3|pakk)$/.test(it.kind)) return pronCard(it);   // Stufe 7-10: Alltagsnomen, wechselnde Saetze
-  if(/^(pres|modal|nsatz|komp|order|cloze)$/.test(it.kind)) return topicCard(it);   // Stufe 17-20
+  if(/^(pres|modal|nsatz|komp|order|cloze|fehler)$/.test(it.kind)) return topicCard(it);   // Stufe 17-20
   if(it.kind==="genus"){
     return {prompt:'<div class="hint">Welcher Artikel?'+(CFG.uiZh?'<br><small>哪一個冠詞？</small>':'')+'</div>'+(IMGS[it.word]?'<img class="wordimg" src="'+IMGS[it.word]+'" alt="" loading="lazy">':'')+'<div class="word">'+it.word+spk(it.word)+'</div>',
       options:shuffle(["der","die","das"]), correct:G[it.word], auch:G2[it.word]?[G2[it.word]]:null, scaffold:genusHint(it.word),
@@ -4458,6 +5030,7 @@ function label(it){ if(it.kind==="bed") return it.x.art+" "+it.x.w+" ("+it.x.zh+
   if(it.kind==="pres"||it.kind==="modal"){const v=PBY[it.kind+":"+it.word]; return "du "+v.forms["2s"]+", er "+v.forms["3s"]+" ("+v.inf+")";}
   if(it.kind==="nsatz") return NSATZ[it.idx][1];
   if(it.kind==="order") return TITEM[it.id][0];
+  if(it.kind==="fehler") return fehlerParse(TITEM[it.id]).satz;
   if(it.kind==="cloze"){ const f=TITEM[it.id]; return f[0].replace("{_}",f[2]); }
   if(it.kind==="komp"){const k=KBY[it.word]; return it.form==="K"?k.k:k.s;}
   if(it.kind==="plural") return "die "+P[it.word]; if(it.kind==="genus") return G[it.word]+" "+it.word;
@@ -5292,7 +5865,8 @@ function renderCurrent(){
   const bx=(S.cards[it.id]&&S.cards[it.id].box)||0;
   const recall=bx>=3;                                       // sicheres Wort -> Abruf statt Ankreuzen
   // Tipps (scaffold) ausgeblendet: keine Vorab-Hinweise mehr
-  if(recall && it.kind==="genus"){                          // Stufe 1: Artikel selbst tippen
+  if(it.kind==="fehler"){ renderFehler(d,it,recall); }    // Fehlerjagd (Lois): Wort antippen, dann verbessern
+  else if(recall && it.kind==="genus"){                          // Stufe 1: Artikel selbst tippen
     const row=document.createElement("div"); row.style.cssText="display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap;";
     const inp=document.createElement("input"); inp.type="text"; inp.maxLength=5; inp.placeholder="der / die / das"; inp.setAttribute("autocapitalize","off"); inp.setAttribute("autocomplete","off");
     inp.style.cssText="border:2px solid var(--der); border-radius:14px; padding:12px; font-family:inherit; font-size:22px; text-align:center; width:190px;";
@@ -5302,7 +5876,7 @@ function renderCurrent(){
     row.appendChild(inp); row.appendChild(b); opts.appendChild(row);
     setTimeout(()=>{ try{inp.focus();}catch(e){} },60);
   } else if(recall && d.tiles && CFG.typedRecall){                          // sichere Satzbau-Karte: Satz aus Kaertchen bauen
-    if(it.kind==="order") box.innerHTML='<div class="hint">Bau den Satz: tippe die Teile in der richtigen Reihenfolge.</div>';
+    if(it.kind==="order") box.innerHTML='<div class="hint">Bau den Satz: tippe die Teile in der richtigen Reihenfolge.'+(d.tiles.extra?' Nicht alle Teile passen.':'')+'</div>';
     if(d.tiles.hint) box.innerHTML='<div class="hint">'+d.tiles.hint+'</div>';
     const T=d.tiles.tiles.concat(d.tiles.extra||[]), N=d.tiles.tiles.length, built=[], pool=shuffle(T.map((x,i)=>i)); if(pool.every((x,i)=>x===i)) pool.reverse();
     const line=document.createElement("div"); line.style.cssText="font-size:clamp(18px,5vw,24px); font-weight:700; text-align:center; min-height:44px; margin:0 0 10px;";
@@ -5341,6 +5915,35 @@ function renderCurrent(){
   setMascot("playMascot","idle");
 }
 let rateSperre=0, karteNr=0, freiAb=0;   // Raten bremsen: schnell + falsch -> naechste 3 Karten 3 s warten
+// Fehlerjagd (Lois 2026-12-15): Schritt 1 Woerter als Knoepfe plus "Der Satz ist richtig"; Schritt 2 Korrektur auswaehlen (ab Box 3 tippen)
+function renderFehler(d,it,recall){ const opts=document.getElementById("opts"), F=d.fehler, token=++karteNr; let frei=false;
+  const line=document.createElement("div"); line.style.cssText="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:0 0 14px;";
+  const chips=F.words.map((w,i)=>{ const c=document.createElement("button"); c.className="ctlbtn"; c.textContent=w; c.style.cssText="font-size:clamp(17px,4.6vw,21px); padding:8px 10px; opacity:.4;";
+    c.onclick=()=>pick(i); line.appendChild(c); return c; });
+  const ok=document.createElement("button"); ok.className="btn opt"; ok.textContent=FEHLER_OK; ok.style.opacity=".4"; ok.onclick=()=>pick(-1);
+  opts.appendChild(line); opts.appendChild(ok);
+  const warte=rateSperre>0?3000:1000; if(rateSperre>0) rateSperre--;
+  setTimeout(()=>{ if(token!==karteNr) return; frei=true; chips.concat([ok]).forEach(b=>b.style.opacity=""); freiAb=Date.now(); shownAt=Date.now(); }, warte);
+  function pick(i){ if(!frei) return; frei=false; if(!answeredAt) answeredAt=Date.now();
+    if(i!==F.bad){ if(freiAb&&Date.now()-freiAb<1500) rateSperre=3; letzteEingabe="";
+      const was=i<0?"Der Satz hat einen Fehler. ":"Du hast „"+esc(F.words[i])+"“ angetippt, das Wort ist richtig. ";
+      finishRecall(false, Object.assign({},d,{explain:was+(d.explain||"")}), it); return; }
+    if(i<0){ zeige(); finishRecall(true,d,it); return; }
+    chips[i].style.textDecoration="line-through"; chips[i].style.color="#c0392b"; chips.forEach(c=>c.disabled=true); ok.remove();
+    const q=document.createElement("div"); q.className="hint"; q.style.marginBottom="10px"; q.textContent="Gefunden. Wie heißt das Wort richtig?"; opts.appendChild(q);
+    if(recall&&CFG.typedRecall){ const row=document.createElement("div"); row.style.cssText="display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap;";
+      const inp=document.createElement("input"); inp.type="text"; inp.placeholder=d.typedHint||"Antwort"; ["autocapitalize","autocomplete","autocorrect"].forEach(a=>inp.setAttribute(a,"off")); inp.setAttribute("spellcheck","false");
+      inp.style.cssText="border:2px solid var(--der); border-radius:14px; padding:12px; font-family:inherit; font-size:20px; text-align:center; width:min(100%,300px);";
+      const b=document.createElement("button"); b.className="ctlbtn weiter"; b.style.padding="12px 18px"; b.textContent="Prüfen";
+      const go=()=>{ if(!inp.value.trim()) return; letzteEingabe=inp.value.trim(); const r=d.typed.some(x=>normAns(x)===normAns(inp.value)); if(r) zeige(); finishRecall(r, d, it); };
+      b.onclick=go; inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
+      const um=document.createElement("div"); um.style.cssText="display:flex; gap:6px; justify-content:center; width:100%; margin-top:8px;";
+      ["ä","ö","ü","ß"].forEach(ch=>{ const k=document.createElement("button"); k.className="ctlbtn"; k.textContent=ch;
+        k.onclick=()=>{ const a=inp.selectionStart!=null?inp.selectionStart:inp.value.length, z=inp.selectionEnd!=null?inp.selectionEnd:a; inp.value=inp.value.slice(0,a)+ch+inp.value.slice(z); inp.focus(); try{inp.setSelectionRange(a+1,a+1);}catch(e){} }; um.appendChild(k); });
+      row.appendChild(inp); row.appendChild(b); opts.appendChild(row); opts.appendChild(um); setTimeout(()=>{ try{inp.focus();}catch(e){} },60); }
+    else d.options.forEach(o=>{ const b=document.createElement("button"); b.className="btn opt"; b.textContent=o;
+      b.onclick=()=>{ letzteEingabe=""; const r=o===d.correct||(d.auch||[]).includes(o); if(r) zeige(); finishRecall(r, d, it); }; opts.appendChild(b); }); }
+  function zeige(){ document.getElementById("promptBox").innerHTML='<div class="sentence">'+esc(d.satz)+'</div>'; } }
 function answer(btn,chosen,d,it){
   if(!answeredAt) answeredAt=Date.now();
   const fb=document.getElementById("fb");
@@ -5371,7 +5974,7 @@ let letzteEingabe="";   // getippte Antwort, wird bei Fehler angezeigt
 function finishRecall(right,d,it){ if(!answeredAt) answeredAt=Date.now();                          // Tipp-Modus: Ergebnis + Weiter (wie answer, aber ohne Knopf-Markierung)
   const fb=document.getElementById("fb"); document.getElementById("opts").innerHTML=""; if(d.blankFill) fillBlanks(d);
   if(right){ fb.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]; fb.className="feedback ok"; beep(true); setMascot("playMascot","happy",true); }
-  else { fb.innerHTML=GENTLE[Math.floor(Math.random()*GENTLE.length)]+" Richtig ist: "+(d.tiles&&d.satz?"„"+esc(d.satz)+"“":d.correct)+(d.auch?" (auch: "+d.auch.join(", ")+")":"")+(letzteEingabe?'<span class="why">Du hast geschrieben: „'+esc(letzteEingabe)+'“</span>':'')+'<span class="why">'+d.explain+'</span>'; fb.className="feedback bad"; beep(false); setMascot("playMascot","oops"); }
+  else { fb.innerHTML=GENTLE[Math.floor(Math.random()*GENTLE.length)]+" Richtig ist: "+((d.tiles||d.fehler)&&d.satz?"„"+esc(d.satz)+"“":d.correct)+(d.auch?" (auch: "+d.auch.join(", ")+")":"")+(letzteEingabe?'<span class="why">Du hast geschrieben: „'+esc(letzteEingabe)+'“</span>':'')+'<span class="why">'+d.explain+'</span>'; fb.className="feedback bad"; beep(false); setMascot("playMascot","oops"); }
   pending={d,it,right}; say(d.speak); fb.insertAdjacentHTML("beforeend", zhHtml(it,d)); letzteEingabe="";
   const ctl=document.createElement("div"); ctl.className="ctl";
   const nb=document.createElement("button"); nb.className="ctlbtn weiter"; nb.textContent="Weiter ›"; nb.onclick=commitNext; ctl.appendChild(nb);
@@ -5496,7 +6099,7 @@ function renderHome(){
   const STEP=20, within=sicher%STEP;                       // kleine Etappen statt erschreckendem "/1395"
   document.getElementById("progFill").style.width=(100*within/STEP)+"%";
   document.getElementById("progPct").textContent=sicher+" sicher";
-  document.getElementById("progLabel").textContent="Noch "+(STEP-within)+((STEP-within)===1?" Wort":" Wörter")+", dann sind "+(sicher-within+STEP)+" sicher";
+  document.getElementById("progLabel").textContent="Noch "+(STEP-within)+((STEP-within)===1?" "+(CFG.zielWort||["Wort"])[0]:" "+(CFG.zielWort||["","Wörter"])[1])   /* Lois: Karte/Karten (2026-12-15) */+", dann sind "+(sicher-within+STEP)+" sicher";
   const t=today();
   const due=ITEMS.filter(it=>S.cards[it.id]&&S.cards[it.id].due<=t).length;
   const newToday=Object.keys(S.cards).filter(id=>S.cards[id].born===t).length;

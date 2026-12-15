@@ -4,7 +4,7 @@ const fs = require("fs"), path = require("path"), { execSync } = require("child_
 const { load } = require("./harness");
 const REPO = path.resolve(__dirname, "..", "..");
 const EMO = /\p{Extended_Pictographic}/u;
-const DET = /^(genus|plural|case|pron|poss|poss3|pakk|adj|nsatz|komp|order|cloze)$/;   // Karten mit fester richtiger Loesung
+const DET = /^(genus|plural|case|pron|poss|poss3|pakk|adj|nsatz|komp|order|cloze|fehler)$/;   // Karten mit fester richtiger Loesung
 let fails = 0, warns = 0;
 const fail = (f, m) => { fails++; console.log("  FEHLER " + f + ": " + m); };
 const warn = (f, m) => { warns++; console.log("  Hinweis " + f + ": " + m); };
@@ -19,7 +19,7 @@ function allSentences(X) { const out = new Set();
     else if (it.kind === "prat") { const v = X.VBY[it.word]; for (const s of X.pratSents(v)) out.add(s.t.replace("{V}", X.capAt0(s.t, X.pratOpts(v, s.p)[0])).trim()); }
     else if (it.kind === "pres" || it.kind === "modal") { const v = X.PBY[it.kind + ":" + it.word]; for (const s of v.sents) out.add(s.t.replace("{V}", v.forms[s.p]).trim()); }
     else if (it.kind === "komp") { const k = X.KBY[it.word]; out.add((it.form === "K" ? k.tk : k.ts).replace(/\{[KS]\}/, it.form === "K" ? k.k : k.s).trim()); }
-    else if (/^(nsatz|order|cloze)$/.test(it.kind)) out.add(X.cardData(it).speak.trim()); }
+    else if (/^(nsatz|order|cloze|fehler)$/.test(it.kind)) out.add(X.cardData(it).speak.trim()); }
   return [...out]; }
 
 for (const rel of process.argv.slice(2)) {

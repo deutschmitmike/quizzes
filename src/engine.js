@@ -545,7 +545,7 @@ const SATZ2={"Wo wohnt Olivia jetzt?":["Wo wohnt jetzt Olivia?"],"dass der Film 
   "In Deutschland essen viele Leute Brot zum Frühstück.":["In Deutschland essen Brot zum Frühstück viele Leute."],"ob das Spiel um vier beginnt.":["ob um vier das Spiel beginnt."]};
 function satzOk(d,s){ if(s===d.correct) return true; let a=SATZ2[(d._orig||d).correct]||[]; if(d._sw) a=a.map(x=>x.replace(nameAlt(d._sw),n=>d._sw[n])); return a.includes(s); }
 const EN_N={}; `%%DATA:en_nomen%%`.split("\n").forEach(l=>{ const i=l.indexOf("|"); if(i>0) EN_N[l.slice(0,i).trim()]=l.slice(i+1).trim(); });   // englische Bedeutung der Nomen (nur Gruppen mit CFG.en)
-function enHtml(it,d){ if(/^(perf|prat|pres|modal|order|cloze|nsatz|komp)$/.test(it.kind)) return ""; const w=it.kind==="adj"?it.w:(it.kind==="case"?d.w:it.word), e=w&&EN_N[w];   // nach der Antwort: "der Tisch: table"
+function enHtml(it,d){ if(/^(perf|prat|pres|modal|order|cloze|nsatz|komp|fehler)$/.test(it.kind)) return ""; const w=it.kind==="adj"?it.w:(it.kind==="case"?d.w:it.word), e=w&&EN_N[w];   // nach der Antwort: "der Tisch: table"
   return e ? '<span class="why" lang="en" style="margin-top:4px;">'+(G[w]?G[w]+" ":"")+w+": "+esc(e)+"</span>" : ""; }
 function zhHtml(it,d){ if(CFG.en) return enHtml(it,d); if(!CFG.zh) return ""; let w=null, zh="";   // CFG.zh: liest diese Gruppe Chinesisch?
   if(/^(perf|prat|pres|modal)$/.test(it.kind)){ w=it.word; zh=(typeof ZH_V!=="undefined"&&ZH_V[w])||""; }
@@ -733,7 +733,25 @@ const TOPIC_SETS=[
  {stage:23, kind:"cloze", hint:"Welches Reflexivpronomen?", data:`%%DATA:reflexiv%%`},
  {stage:24, kind:"cloze", hint:"Konjunktiv II", data:`%%DATA:konjunktiv2%%`},
  {stage:25, kind:"cloze", hint:"Welches Relativpronomen?", data:`%%DATA:relativ%%`},
- {stage:27, kind:"cloze", hint:"Welches Wort passt?", data:`%%DATA:relativ_kyana%%`}];   // Kyana (Mike 2026-12-09): Relativsaetze Nominativ/Akkusativ, 9. Feld = Fall N/A, Hinweisfeld leer (sonst verraet es den Artikel)
+ {stage:27, kind:"cloze", hint:"Welches Wort passt?", data:`%%DATA:relativ_kyana%%`},
+ // Lois (Mike 2026-12-15): eigene Saetze, oesterreichisches Deutsch, nach ihrem Fehlerbild
+ {stage:51, kind:"cloze", hint:"Präposition und Fall", data:`%%DATA:lois_praep%%`},
+ {stage:52, kind:"cloze", hint:"Relativsatz: Welches Wort passt?", data:`%%DATA:lois_relativ%%`},
+ {stage:53, kind:"cloze", hint:"Präteritum", data:`%%DATA:lois_praet%%`},
+ {stage:54, kind:"cloze", hint:"Perfekt: Partizip + haben oder sein?", data:`%%DATA:lois_perfekt%%`},
+ {stage:55, kind:"cloze", hint:"Welche Endung?", data:`%%DATA:lois_adj%%`},
+ {stage:56, kind:"cloze", hint:"Dativ oder Akkusativ?", data:`%%DATA:lois_datakk%%`},
+ {stage:57, kind:"cloze", hint:"als, wenn, wann oder ob?", data:`%%DATA:lois_alswenn%%`},
+ {stage:58, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:lois_fehler%%`},
+ {stage:59, kind:"order", hint:"Welcher Satz ist richtig?", data:`%%DATA:lois_saetze%%`}];
+// Fehlerjagd (kind "fehler", Lois 2026-12-15): Zeile "Satz mit [falschem Wort]|Korrektur|falsch2|falsch3|Erklaerung|weitere richtige Korrekturen a;b"
+// oder richtiger Satz "Satz ohne Klammern|-|||Erklaerung". Schritt 1: falsches Wort antippen oder "Der Satz ist richtig". Schritt 2: verbessern (Auswahl, ab Box 3 tippen).
+const FEHLER_OK="Der Satz ist richtig.";
+function fehlerParse(f){ const toks=f[0].trim().split(/\s+/); let bad=-1;
+  const words=toks.map((t,i)=>{ const m=/^([^\[]*)\[([^\]]+)\](.*)$/.exec(t); if(m){ bad=i; return m[1]+m[2]+m[3]; } return t; });
+  const fix=f[1]&&f[1]!=="-"?f[1]:null;
+  const satz=bad<0?words.join(" "):toks.map((t,i)=>i===bad?t.replace(/\[[^\]]+\]/,fix):t).join(" ");
+  return {words, bad, fix, satz}; }   // Kyana (Mike 2026-12-09): Relativsaetze Nominativ/Akkusativ, 9. Feld = Fall N/A, Hinweisfeld leer (sonst verraet es den Artikel)
 // Relativsaetze Kyana (Stufe 27): Freischaltung nach Uebungstagen mit diesem Thema (CFG.relativPlan: ab = erster Tag, akkTage, kaertchenTage)
 function relTage(){ return Object.keys(S.relTage||{}).length; }
 function relNeuOk(it){ const R=CFG.relativPlan; if(!R||it.stage!==27) return true;   // darf diese Karte neu dazukommen?
@@ -758,12 +776,23 @@ function tileBlocks(target, variants){ const P=/[.?!]$/.exec(target), punct=P?P[
   const vs=variants.map(v=>v.replace(/[.?!]$/,"").split(" ").map(lc));
   const blocks=[[t[0]]]; for(let i=1;i<t.length;i++){ const a=lc(t[i-1]), b=lc(t[i]); if(vs.every(v=>{ const j=v.indexOf(a); return j>=0&&v[j+1]===b; })) blocks[blocks.length-1].push(t[i]); else blocks.push([t[i]]); }
   const B=blocks.map(x=>x.join(" ")); if(B.length<3) return null;
-  if(B.length>=5) B.splice(2,2,B[2]+" "+B[3]);   // Subjekt + naechster Teil zusammen, sonst waeren Umstellungen wie "hat selbst Mia" moeglich
-  return {fixed:B[0], tiles:B.slice(1), punct}; }
+  if(B.length>=5&&!(typeof CFG!=="undefined"&&CFG.kaertchenEinzeln)) B.splice(2,2,B[2]+" "+B[3]);   // Subjekt + naechster Teil zusammen, sonst waeren Umstellungen wie "hat selbst Mia" moeglich
+  if(typeof CFG!=="undefined"&&CFG.minKaertchen&&B.length-1<CFG.minKaertchen) return null;   // zu wenige bewegliche Kaertchen: Auswahl statt Wortsalat (Lois)
+  let extra=null;
+  if(typeof CFG!=="undefined"&&CFG.falscheKaertchen){   // Woerter aus den falschen Saetzen als zusaetzliche Kaertchen (Lois): die Form muss gewaehlt werden
+    const tw=new Set(t.map(lc)), seen=new Set(); extra=[];
+    variants.forEach(v=>v.replace(/[.?!]$/,"").split(" ").forEach(w=>{ const k=lc(w); if(!tw.has(k)&&!seen.has(k)&&!B.includes(w)){ seen.add(k); extra.push(w); } }));
+    extra=extra.slice(0,2); if(!extra.length) extra=null; }
+  return {fixed:B[0], tiles:B.slice(1), punct, extra}; }
 function relKaertchen(f){ const i=f[0].indexOf("{_}"), m=/[.?!]$/.exec(f[0]), punct=m?m[0]:"";   // fester Anfang bis zum Komma, dann das richtige Wort, die Woerter danach und die drei anderen als Kaertchen
   const rest=f[0].slice(i+3).replace(/[.?!]$/,"").trim().split(" "); const extra=[f[3],f[4],f[6]].filter(Boolean);
   return {fixed:f[0].slice(0,i).trim(), tiles:[f[2]].concat(rest), extra, punct, hint:"Bau den Satz zu Ende. Das Verb kommt ans Ende. Bei zwei Verben steht habe, hast, hat, ist, kann, kannst oder will ganz hinten."}; }
 function topicCard(it){
+  if(it.kind==="fehler"){ const f=TITEM[it.id], ts=TSET[it.stage], F=fehlerParse(f);
+    const prompt='<div class="hint">'+ts.hint+' Ist alles richtig, tippe auf „Der Satz ist richtig“.</div>';
+    if(F.bad<0) return {prompt, options:[FEHLER_OK], correct:FEHLER_OK, explain:f[4]||"", speak:F.satz, satz:F.satz, fehler:F};
+    return {prompt, options:shuffle([F.fix,f[2],f[3]].filter(Boolean)), correct:F.fix, auch:f[5]?f[5].split(";"):null, explain:f[4]||"", speak:F.satz, satz:F.satz, fehler:F,
+      typed:[F.fix].concat(f[5]?f[5].split(";"):[]), typedHint:"richtiges Wort"}; }
   if(it.kind==="order"||it.kind==="cloze"){ const f=TITEM[it.id], ts=TSET[it.stage];
     if(it.kind==="order"){ const q=/\?$/.test(f[0]), w=q&&/^(\S+ )?(wann|was|wo|wohin|woher|warum|wie|wer|wen|wem|welche[rsnm]?)\b/i.test(f[0]);
       const yn=q&&!w, tb=yn?null:tileBlocks(f[0],[f[1],f[2]]);
@@ -917,7 +946,7 @@ function cardData0(it){
   if(it.kind==="perf"||it.kind==="prat") return verbCard(it);
   if(it.kind==="nomakk") return nomakkCard(it);
   if(CFG.teenPron && /^(pron|poss|poss3|pakk)$/.test(it.kind)) return pronCard(it);   // Stufe 7-10: Alltagsnomen, wechselnde Saetze
-  if(/^(pres|modal|nsatz|komp|order|cloze)$/.test(it.kind)) return topicCard(it);   // Stufe 17-20
+  if(/^(pres|modal|nsatz|komp|order|cloze|fehler)$/.test(it.kind)) return topicCard(it);   // Stufe 17-20
   if(it.kind==="genus"){
     return {prompt:'<div class="hint">Welcher Artikel?'+(CFG.uiZh?'<br><small>哪一個冠詞？</small>':'')+'</div>'+(IMGS[it.word]?'<img class="wordimg" src="'+IMGS[it.word]+'" alt="" loading="lazy">':'')+'<div class="word">'+it.word+spk(it.word)+'</div>',
       options:shuffle(["der","die","das"]), correct:G[it.word], auch:G2[it.word]?[G2[it.word]]:null, scaffold:genusHint(it.word),
@@ -1008,6 +1037,7 @@ function label(it){ if(it.kind==="bed") return it.x.art+" "+it.x.w+" ("+it.x.zh+
   if(it.kind==="pres"||it.kind==="modal"){const v=PBY[it.kind+":"+it.word]; return "du "+v.forms["2s"]+", er "+v.forms["3s"]+" ("+v.inf+")";}
   if(it.kind==="nsatz") return NSATZ[it.idx][1];
   if(it.kind==="order") return TITEM[it.id][0];
+  if(it.kind==="fehler") return fehlerParse(TITEM[it.id]).satz;
   if(it.kind==="cloze"){ const f=TITEM[it.id]; return f[0].replace("{_}",f[2]); }
   if(it.kind==="komp"){const k=KBY[it.word]; return it.form==="K"?k.k:k.s;}
   if(it.kind==="plural") return "die "+P[it.word]; if(it.kind==="genus") return G[it.word]+" "+it.word;
@@ -1842,7 +1872,8 @@ function renderCurrent(){
   const bx=(S.cards[it.id]&&S.cards[it.id].box)||0;
   const recall=bx>=3;                                       // sicheres Wort -> Abruf statt Ankreuzen
   // Tipps (scaffold) ausgeblendet: keine Vorab-Hinweise mehr
-  if(recall && it.kind==="genus"){                          // Stufe 1: Artikel selbst tippen
+  if(it.kind==="fehler"){ renderFehler(d,it,recall); }    // Fehlerjagd (Lois): Wort antippen, dann verbessern
+  else if(recall && it.kind==="genus"){                          // Stufe 1: Artikel selbst tippen
     const row=document.createElement("div"); row.style.cssText="display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap;";
     const inp=document.createElement("input"); inp.type="text"; inp.maxLength=5; inp.placeholder="der / die / das"; inp.setAttribute("autocapitalize","off"); inp.setAttribute("autocomplete","off");
     inp.style.cssText="border:2px solid var(--der); border-radius:14px; padding:12px; font-family:inherit; font-size:22px; text-align:center; width:190px;";
@@ -1852,7 +1883,7 @@ function renderCurrent(){
     row.appendChild(inp); row.appendChild(b); opts.appendChild(row);
     setTimeout(()=>{ try{inp.focus();}catch(e){} },60);
   } else if(recall && d.tiles && CFG.typedRecall){                          // sichere Satzbau-Karte: Satz aus Kaertchen bauen
-    if(it.kind==="order") box.innerHTML='<div class="hint">Bau den Satz: tippe die Teile in der richtigen Reihenfolge.</div>';
+    if(it.kind==="order") box.innerHTML='<div class="hint">Bau den Satz: tippe die Teile in der richtigen Reihenfolge.'+(d.tiles.extra?' Nicht alle Teile passen.':'')+'</div>';
     if(d.tiles.hint) box.innerHTML='<div class="hint">'+d.tiles.hint+'</div>';
     const T=d.tiles.tiles.concat(d.tiles.extra||[]), N=d.tiles.tiles.length, built=[], pool=shuffle(T.map((x,i)=>i)); if(pool.every((x,i)=>x===i)) pool.reverse();
     const line=document.createElement("div"); line.style.cssText="font-size:clamp(18px,5vw,24px); font-weight:700; text-align:center; min-height:44px; margin:0 0 10px;";
@@ -1891,6 +1922,35 @@ function renderCurrent(){
   setMascot("playMascot","idle");
 }
 let rateSperre=0, karteNr=0, freiAb=0;   // Raten bremsen: schnell + falsch -> naechste 3 Karten 3 s warten
+// Fehlerjagd (Lois 2026-12-15): Schritt 1 Woerter als Knoepfe plus "Der Satz ist richtig"; Schritt 2 Korrektur auswaehlen (ab Box 3 tippen)
+function renderFehler(d,it,recall){ const opts=document.getElementById("opts"), F=d.fehler, token=++karteNr; let frei=false;
+  const line=document.createElement("div"); line.style.cssText="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:0 0 14px;";
+  const chips=F.words.map((w,i)=>{ const c=document.createElement("button"); c.className="ctlbtn"; c.textContent=w; c.style.cssText="font-size:clamp(17px,4.6vw,21px); padding:8px 10px; opacity:.4;";
+    c.onclick=()=>pick(i); line.appendChild(c); return c; });
+  const ok=document.createElement("button"); ok.className="btn opt"; ok.textContent=FEHLER_OK; ok.style.opacity=".4"; ok.onclick=()=>pick(-1);
+  opts.appendChild(line); opts.appendChild(ok);
+  const warte=rateSperre>0?3000:1000; if(rateSperre>0) rateSperre--;
+  setTimeout(()=>{ if(token!==karteNr) return; frei=true; chips.concat([ok]).forEach(b=>b.style.opacity=""); freiAb=Date.now(); shownAt=Date.now(); }, warte);
+  function pick(i){ if(!frei) return; frei=false; if(!answeredAt) answeredAt=Date.now();
+    if(i!==F.bad){ if(freiAb&&Date.now()-freiAb<1500) rateSperre=3; letzteEingabe="";
+      const was=i<0?"Der Satz hat einen Fehler. ":"Du hast „"+esc(F.words[i])+"“ angetippt, das Wort ist richtig. ";
+      finishRecall(false, Object.assign({},d,{explain:was+(d.explain||"")}), it); return; }
+    if(i<0){ zeige(); finishRecall(true,d,it); return; }
+    chips[i].style.textDecoration="line-through"; chips[i].style.color="#c0392b"; chips.forEach(c=>c.disabled=true); ok.remove();
+    const q=document.createElement("div"); q.className="hint"; q.style.marginBottom="10px"; q.textContent="Gefunden. Wie heißt das Wort richtig?"; opts.appendChild(q);
+    if(recall&&CFG.typedRecall){ const row=document.createElement("div"); row.style.cssText="display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap;";
+      const inp=document.createElement("input"); inp.type="text"; inp.placeholder=d.typedHint||"Antwort"; ["autocapitalize","autocomplete","autocorrect"].forEach(a=>inp.setAttribute(a,"off")); inp.setAttribute("spellcheck","false");
+      inp.style.cssText="border:2px solid var(--der); border-radius:14px; padding:12px; font-family:inherit; font-size:20px; text-align:center; width:min(100%,300px);";
+      const b=document.createElement("button"); b.className="ctlbtn weiter"; b.style.padding="12px 18px"; b.textContent="Prüfen";
+      const go=()=>{ if(!inp.value.trim()) return; letzteEingabe=inp.value.trim(); const r=d.typed.some(x=>normAns(x)===normAns(inp.value)); if(r) zeige(); finishRecall(r, d, it); };
+      b.onclick=go; inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
+      const um=document.createElement("div"); um.style.cssText="display:flex; gap:6px; justify-content:center; width:100%; margin-top:8px;";
+      ["ä","ö","ü","ß"].forEach(ch=>{ const k=document.createElement("button"); k.className="ctlbtn"; k.textContent=ch;
+        k.onclick=()=>{ const a=inp.selectionStart!=null?inp.selectionStart:inp.value.length, z=inp.selectionEnd!=null?inp.selectionEnd:a; inp.value=inp.value.slice(0,a)+ch+inp.value.slice(z); inp.focus(); try{inp.setSelectionRange(a+1,a+1);}catch(e){} }; um.appendChild(k); });
+      row.appendChild(inp); row.appendChild(b); opts.appendChild(row); opts.appendChild(um); setTimeout(()=>{ try{inp.focus();}catch(e){} },60); }
+    else d.options.forEach(o=>{ const b=document.createElement("button"); b.className="btn opt"; b.textContent=o;
+      b.onclick=()=>{ letzteEingabe=""; const r=o===d.correct||(d.auch||[]).includes(o); if(r) zeige(); finishRecall(r, d, it); }; opts.appendChild(b); }); }
+  function zeige(){ document.getElementById("promptBox").innerHTML='<div class="sentence">'+esc(d.satz)+'</div>'; } }
 function answer(btn,chosen,d,it){
   if(!answeredAt) answeredAt=Date.now();
   const fb=document.getElementById("fb");
@@ -1921,7 +1981,7 @@ let letzteEingabe="";   // getippte Antwort, wird bei Fehler angezeigt
 function finishRecall(right,d,it){ if(!answeredAt) answeredAt=Date.now();                          // Tipp-Modus: Ergebnis + Weiter (wie answer, aber ohne Knopf-Markierung)
   const fb=document.getElementById("fb"); document.getElementById("opts").innerHTML=""; if(d.blankFill) fillBlanks(d);
   if(right){ fb.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)]; fb.className="feedback ok"; beep(true); setMascot("playMascot","happy",true); }
-  else { fb.innerHTML=GENTLE[Math.floor(Math.random()*GENTLE.length)]+" Richtig ist: "+(d.tiles&&d.satz?"„"+esc(d.satz)+"“":d.correct)+(d.auch?" (auch: "+d.auch.join(", ")+")":"")+(letzteEingabe?'<span class="why">Du hast geschrieben: „'+esc(letzteEingabe)+'“</span>':'')+'<span class="why">'+d.explain+'</span>'; fb.className="feedback bad"; beep(false); setMascot("playMascot","oops"); }
+  else { fb.innerHTML=GENTLE[Math.floor(Math.random()*GENTLE.length)]+" Richtig ist: "+((d.tiles||d.fehler)&&d.satz?"„"+esc(d.satz)+"“":d.correct)+(d.auch?" (auch: "+d.auch.join(", ")+")":"")+(letzteEingabe?'<span class="why">Du hast geschrieben: „'+esc(letzteEingabe)+'“</span>':'')+'<span class="why">'+d.explain+'</span>'; fb.className="feedback bad"; beep(false); setMascot("playMascot","oops"); }
   pending={d,it,right}; say(d.speak); fb.insertAdjacentHTML("beforeend", zhHtml(it,d)); letzteEingabe="";
   const ctl=document.createElement("div"); ctl.className="ctl";
   const nb=document.createElement("button"); nb.className="ctlbtn weiter"; nb.textContent="Weiter ›"; nb.onclick=commitNext; ctl.appendChild(nb);
@@ -2046,7 +2106,7 @@ function renderHome(){
   const STEP=20, within=sicher%STEP;                       // kleine Etappen statt erschreckendem "/1395"
   document.getElementById("progFill").style.width=(100*within/STEP)+"%";
   document.getElementById("progPct").textContent=sicher+" sicher";
-  document.getElementById("progLabel").textContent="Noch "+(STEP-within)+((STEP-within)===1?" Wort":" Wörter")+", dann sind "+(sicher-within+STEP)+" sicher";
+  document.getElementById("progLabel").textContent="Noch "+(STEP-within)+((STEP-within)===1?" "+(CFG.zielWort||["Wort"])[0]:" "+(CFG.zielWort||["","Wörter"])[1])   /* Lois: Karte/Karten (2026-12-15) */+", dann sind "+(sicher-within+STEP)+" sicher";
   const t=today();
   const due=ITEMS.filter(it=>S.cards[it.id]&&S.cards[it.id].due<=t).length;
   const newToday=Object.keys(S.cards).filter(id=>S.cards[id].born===t).length;

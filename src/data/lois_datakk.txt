@@ -1,0 +1,70 @@
+Warum hast du {_} angelogen?|der Klassenvorstand|den Klassenvorstand|dem Klassenvorstand|der Klassenvorstand|anlügen + Akkusativ: den Klassenvorstand.
+Der Rock ist zu lang. Kannst du {_} kürzen?||ihn|ihm|er|kürzen + Akkusativ, der Rock: ihn.
+Hast du {_} verziehen?|dein Freund|deinem Freund|deinen Freund|dein Freund|verzeihen + Dativ: deinem Freund.
+Wir schauen {_} beim Training zu.|Mannschaft, f.|der Mannschaft|die Mannschaft|den Mannschaft|zuschauen + Dativ: der Mannschaft.||meiner Mannschaft;unserer Mannschaft;ihrer Mannschaft;seiner Mannschaft;deiner Mannschaft
+Frag doch {_}, er weiß das sicher.|der Schulwart|den Schulwart|dem Schulwart|der Schulwart|fragen + Akkusativ: den Schulwart.
+Du bist krank? Ich bringe {_} morgen die Unterlagen.||dir|dich|du|bringen: die Person steht im Dativ: dir.
+Sophie vertraut {_} völlig.|Schwester, f.|ihrer Schwester|ihre Schwester|ihren Schwester|vertrauen + Dativ: ihrer Schwester.||der Schwester;meiner Schwester;unserer Schwester;seiner Schwester;deiner Schwester
+Kennst du {_} von Hannah?|der Freund|den Freund|dem Freund|der Freund|kennen + Akkusativ: den Freund.
+Am Wochenende besuchen wir {_} in Wien.|Tante, f.|unsere Tante|unserer Tante|unseren Tante|besuchen + Akkusativ: unsere Tante.||die Tante;meine Tante;ihre Tante;seine Tante;deine Tante
+Ich habe morgen Schularbeit. Kannst du {_} um sieben wecken?||mich|mir|ich|wecken + Akkusativ: mich.
+Gehört der Ball {_}?|Kinder, Pl.|den Kindern|den Kinder|die Kinder|gehören + Dativ, Plural mit -n: den Kindern.||meinen Kindern;unseren Kindern;ihren Kindern;seinen Kindern;deinen Kindern
+Die Meisterin berät {_} bei jedem Schnitt.|der Lehrling|den Lehrling|dem Lehrling|der Lehrling|beraten + Akkusativ: den Lehrling.
+Gestern bin ich {_} in der Straßenbahn begegnet.|Nachbarin, f.|unserer Nachbarin|unsere Nachbarin|unseren Nachbarin|begegnen + Dativ: unserer Nachbarin.||der Nachbarin;meiner Nachbarin;ihrer Nachbarin;seiner Nachbarin;deiner Nachbarin
+Ich habe {_} gleich auf ihre Nachricht geantwortet.|Tante, f.|meiner Tante|meine Tante|meinen Tante|antworten + Dativ: meiner Tante.||der Tante;unserer Tante;ihrer Tante;seiner Tante;deiner Tante
+Ich verstehe das nicht. Kannst du {_} die Aufgabe noch einmal erklären?||mir|mich|ich|erklären: die Person steht im Dativ: mir.
+Da muss ich {_} zustimmen.|der Direktor|dem Direktor|den Direktor|der Direktor|zustimmen + Dativ: dem Direktor.
+Ich begleite {_} noch zur Straßenbahn.|unser Gast|unseren Gast|unserem Gast|unser Gast|begleiten + Akkusativ: unseren Gast.
+Wir danken {_} für die Unterstützung.|Trainer, Pl.|unseren Trainern|unseren Trainer|unsere Trainer|danken + Dativ, Plural mit -n: unseren Trainern.||den Trainern;meinen Trainern;ihren Trainern;seinen Trainern;deinen Trainern
+Ich habe {_} alles von der Party erzählt.|Brüder, Pl.|meinen Brüdern|meinen Brüder|meine Brüder|erzählen: die Person steht im Dativ, Plural mit -n: meinen Brüdern.||den Brüdern;unseren Brüdern;ihren Brüdern;seinen Brüdern;deinen Brüdern
+Ich rate {_} zu einem Praktikum in Wien.|Cousine, f.|meiner Cousine|meine Cousine|meinen Cousine|raten + Dativ: meiner Cousine.||der Cousine;unserer Cousine;ihrer Cousine;seiner Cousine;deiner Cousine
+Jonas ist neu in der Klasse. Kennst du {_} schon?||ihn|ihm|er|kennen + Akkusativ: ihn.
+Folgt einfach {_}, er kennt den Weg.|mein Vater|meinem Vater|meinen Vater|mein Vater|folgen + Dativ: meinem Vater.
+Meine Großeltern kommen am Sonntag. Ich hole {_} vom Bahnhof ab.||sie|ihnen|ihn|abholen + Akkusativ, Plural: sie.
+Seit dem Umzug fehlen {_} seine Freunde.|mein Bruder|meinem Bruder|meinen Bruder|mein Bruder|fehlen + Dativ: meinem Bruder.
+Sophie ähnelt {_} sehr.|ihr Vater|ihrem Vater|ihren Vater|ihr Vater|ähneln + Dativ: ihrem Vater.
+Hast du {_} schon unterschrieben?|der Praktikumsvertrag|den Praktikumsvertrag|dem Praktikumsvertrag|der Praktikumsvertrag|unterschreiben + Akkusativ: den Praktikumsvertrag.
+Wir laden {_} zu unserer Modeschau ein.|der Bürgermeister|den Bürgermeister|dem Bürgermeister|der Bürgermeister|einladen + Akkusativ: den Bürgermeister.
+Hat der Film {_} gefallen?|dein Vater|deinem Vater|deinen Vater|dein Vater|gefallen + Dativ: deinem Vater.
+Der Bus ist schon weg. Ich habe {_} knapp verpasst.||ihn|ihm|er|verpassen + Akkusativ, der Bus: ihn.
+Meine Oma wohnt allein. Wir besuchen {_} jeden Sonntag.||sie|ihr|ihn|besuchen + Akkusativ: sie.
+Ich vermisse {_} sehr.|mein Opa|meinen Opa|meinem Opa|mein Opa|vermissen + Akkusativ: meinen Opa.
+Wir müssen {_} gut zuhören.|Trainerin, f.|der Trainerin|die Trainerin|den Trainerin|zuhören + Dativ: der Trainerin.||meiner Trainerin;unserer Trainerin;ihrer Trainerin;seiner Trainerin;deiner Trainerin
+Ich brauche {_} für die Jacke.|ein Reißverschluss|einen Reißverschluss|einem Reißverschluss|ein Reißverschluss|brauchen + Akkusativ: einen Reißverschluss.
+Meine Cousinen kommen auf Besuch. Ich zeige {_} Graz.||ihnen|sie|ihn|zeigen: die Person steht im Dativ, Plural: ihnen.
+Elias sucht {_} im ganzen Park.|Katze, f.|seine Katze|seiner Katze|seinen Katze|suchen + Akkusativ: seine Katze.||die Katze;meine Katze;unsere Katze;ihre Katze;deine Katze
+Ich habe {_} im Bus vergessen.|Handy, n.|mein Handy|meinem Handy|meinen Handy|vergessen + Akkusativ: mein Handy.||das Handy;unser Handy;ihr Handy;sein Handy;dein Handy
+Hol bitte {_}, das Essen ist fertig.|der Opa|den Opa|dem Opa|der Opa|holen + Akkusativ: den Opa.
+Valentina war krank. Ich schicke {_} meine Notizen.||ihr|sie|ihm|schicken: die Person steht im Dativ: ihr.
+Die Nachbarin gibt {_} jeden Tag Wasser.|Hunde, Pl.|den Hunden|den Hunde|die Hunde|geben: die Person oder das Tier steht im Dativ, Plural mit -n: den Hunden.||meinen Hunden;unseren Hunden;ihren Hunden;seinen Hunden;deinen Hunden
+Wo ist Herr Gruber? Ich habe {_} gerade im Gang gesehen.||ihn|ihm|er|sehen + Akkusativ: ihn.
+Stör {_} nicht, er telefoniert gerade.|der Papa|den Papa|dem Papa|der Papa|stören + Akkusativ: den Papa.
+Nach dem Match tut {_} das Knie weh.|unser Tormann|unserem Tormann|unseren Tormann|unser Tormann|wehtun + Dativ: unserem Tormann.
+Die Suppe schmeckt {_} nicht.|mein Freund|meinem Freund|meinen Freund|mein Freund|schmecken + Dativ: meinem Freund.
+Die Kinder schlafen noch. Weck {_} bitte nicht auf.||sie|ihnen|ihn|aufwecken + Akkusativ, Plural: sie.
+Lena und Jonas ziehen morgen um. Wir helfen {_} beim Tragen.||ihnen|sie|ihn|helfen + Dativ, Plural: ihnen.
+Bitte informier {_} über den neuen Termin.|der Klassensprecher|den Klassensprecher|dem Klassensprecher|der Klassensprecher|informieren + Akkusativ: den Klassensprecher.
+Ich danke {_} für die tolle Zusammenarbeit.|Team, n.|dem Team|das Team|den Team|danken + Dativ: dem Team.||meinem Team;unserem Team;ihrem Team;seinem Team;deinem Team
+Kannst du morgen {_} vom Flughafen abholen?|unser Austauschschüler|unseren Austauschschüler|unserem Austauschschüler|unser Austauschschüler|abholen + Akkusativ: unseren Austauschschüler.
+Du gehst ein Jahr nach Kanada? Ich werde {_} total vermissen.||dich|dir|du|vermissen + Akkusativ: dich.
+Herr Gruber antwortet {_} immer schnell.|Schüler, Pl.|den Schülern|den Schüler|die Schüler|antworten + Dativ, Plural mit -n: den Schülern.||meinen Schülern;unseren Schülern;ihren Schülern;seinen Schülern;deinen Schülern
+Der Trainer gratuliert {_} zum Sieg.|Spieler, Pl.|den Spielern|den Spieler|die Spieler|gratulieren + Dativ, Plural mit -n: den Spielern.||meinen Spielern;unseren Spielern;ihren Spielern;seinen Spielern;deinen Spielern
+Ich kann {_} seit gestern nicht erreichen.|mein Trainer|meinen Trainer|meinem Trainer|mein Trainer|erreichen + Akkusativ: meinen Trainer.
+Gehört die Tasche {_} dort?|der Mann|dem Mann|den Mann|der Mann|gehören + Dativ: dem Mann.
+Du bist nervös? Keine Sorge, wir unterstützen {_} bei der Präsentation.||dich|dir|du|unterstützen + Akkusativ: dich.
+Die Hose passt {_} nicht mehr.|Schwester, f.|meiner Schwester|meine Schwester|meinen Schwester|passen + Dativ: meiner Schwester.||der Schwester;unserer Schwester;ihrer Schwester;seiner Schwester;deiner Schwester
+Ich unterstütze {_} beim Lernen für die Schularbeit.|Mitschülerin, f.|meine Mitschülerin|meiner Mitschülerin|meinen Mitschülerin|unterstützen + Akkusativ: meine Mitschülerin.||die Mitschülerin;unsere Mitschülerin;ihre Mitschülerin;seine Mitschülerin;deine Mitschülerin
+Ich helfe {_} oft bei der Hausübung.|Geschwister, Pl.|meinen Geschwistern|meinen Geschwister|meine Geschwister|helfen + Dativ, Plural mit -n: meinen Geschwistern.||den Geschwistern;unseren Geschwistern;ihren Geschwistern;seinen Geschwistern;deinen Geschwistern
+Tobias hat heute Geburtstag. Hast du {_} schon gratuliert?||ihm|ihn|er|gratulieren + Dativ: ihm.
+Am Tag der offenen Tür zeigen wir {_} unsere Kollektion.|Besucher, Pl.|den Besuchern|den Besucher|die Besucher|zeigen: die Person steht im Dativ, Plural mit -n: den Besuchern.||meinen Besuchern;unseren Besuchern;ihren Besuchern;seinen Besuchern;deinen Besuchern
+Morgen treffe ich {_} im Café.|Freundinnen, Pl.|meine Freundinnen|meinen Freundinnen|meiner Freundinnen|treffen + Akkusativ, Plural: meine Freundinnen.||die Freundinnen;unsere Freundinnen;ihre Freundinnen;seine Freundinnen;deine Freundinnen
+Die Modeschau hat {_} sehr gefallen.|Zuschauer, Pl.|den Zuschauern|den Zuschauer|die Zuschauer|gefallen + Dativ, Plural mit -n: den Zuschauern.||meinen Zuschauern;unseren Zuschauern;ihren Zuschauern;seinen Zuschauern;deinen Zuschauern
+Frau Huber ist sehr streng. Ich finde {_} trotzdem nett.||sie|ihr|ihn|finden + Akkusativ: sie.
+Mein kleiner Bruder ärgert {_} ständig. Ich halte das nicht mehr aus.||mich|mir|ich|ärgern + Akkusativ: mich.||uns
+Das Essen hat {_} gut geschmeckt.|Gäste, Pl.|den Gästen|den Gäste|die Gäste|schmecken + Dativ, Plural mit -n: den Gästen.||meinen Gästen;unseren Gästen;ihren Gästen;seinen Gästen;deinen Gästen
+Meine Oma liebt {_} über alles.|Enkelkinder, Pl.|ihre Enkelkinder|ihren Enkelkindern|ihrer Enkelkinder|lieben + Akkusativ, Plural: ihre Enkelkinder.||die Enkelkinder;meine Enkelkinder;unsere Enkelkinder;seine Enkelkinder;deine Enkelkinder
+Mein Onkel ist sehr lustig. Ich mag {_} total gern.||ihn|ihm|er|mögen + Akkusativ: ihn.
+Im Urlaub schreibe ich {_} immer eine Karte.|Freunde, Pl.|meinen Freunden|meinen Freunde|meine Freunde|schreiben: die Person steht im Dativ, Plural mit -n: meinen Freunden.||den Freunden;unseren Freunden;ihren Freunden;seinen Freunden;deinen Freunden
+Ich glaube {_} kein Wort.|der Verkäufer|dem Verkäufer|den Verkäufer|der Verkäufer|jemandem glauben + Dativ: dem Verkäufer.
+Ich bitte {_} um mehr Zeit für das Projekt.|Professorin, f.|die Professorin|der Professorin|den Professorin|bitten + Akkusativ: die Professorin.||meine Professorin;unsere Professorin;ihre Professorin;seine Professorin;deine Professorin
+Mit deinem Entwurf hast du {_} überzeugt.|der Designer|den Designer|dem Designer|der Designer|überzeugen + Akkusativ: den Designer.

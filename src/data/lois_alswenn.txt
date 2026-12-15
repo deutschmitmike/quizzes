@@ -1,0 +1,50 @@
+{_} ich nervös bin, esse ich viel zu viel Schokolade.||Wenn|Als|Wann|Gegenwart, jedes Mal: Wenn.
+{_} warst du zum letzten Mal beim Friseur?||Wann|Als|Wenn|Frage nach der Zeit: Wann.
+Moritz fragt, {_} du zufällig ein Ladekabel dabeihast.||ob|wenn|wann|Ja/Nein-Frage (hast du eins dabei?): ob.
+{_} wir letzten Sommer in Wien waren, haben wir den Prater besucht.||Als|Wenn|Wann|Einmal in der Vergangenheit (letzten Sommer): Als.
+Lena hat sich sehr gefreut, {_} sie vorgestern die Schularbeit zurückbekommen hat.||als|wenn|wann|Einmal in der Vergangenheit (vorgestern): als.
+Ich rufe dich an, {_} ich in Salzburg angekommen bin.||wenn|als|ob|Zukunft: wenn.||sobald
+Weißt du, {_} der Zug nach Wien abfährt? Ich brauche die Uhrzeit.||wann|ob|wenn|Frage nach der Zeit (die Uhrzeit): wann.
+Frau Huber hat noch nicht gesagt, {_} die Abgabe ist. Hoffentlich erst im Juni.||wann|wenn|als|Frage nach der Zeit (erst im Juni): wann.
+Ich überlege noch, {_} ich am Samstag zur Party gehe. Eher nicht.||ob|wenn|wann|Ja/Nein-Frage (gehe ich hin?): ob.
+Ich habe vergessen, {_} die Schularbeit ist. Am Montag oder am Dienstag?||wann|ob|wenn|Frage nach der Zeit (Montag oder Dienstag?): wann.
+Es ist noch unklar, {_} die Modeschau draußen stattfinden kann oder nicht.||ob|wenn|wann|Ja/Nein-Frage (draußen oder nicht?): ob.
+{_} ich klein war, wollte ich Tierärztin werden.||Als|Wenn|Wann|Eine Zeit in der Vergangenheit, die nur einmal war (klein sein): Als.
+{_} ich mit der Schule fertig bin, möchte ich Modedesign studieren.||Wenn|Als|Wann|Zukunft: Wenn.||Sobald
+Die Professorin ärgert sich, {_} wir in der Stunde am Handy sind.||wenn|als|wann|Gegenwart, jedes Mal: wenn.
+{_} ich gestern in die Straßenbahn eingestiegen bin, habe ich Moritz getroffen.||Als|Wenn|Wann|Einmal in der Vergangenheit (gestern): Als.
+Frag nach, {_} das Atelier am Samstag offen hat. Falls ja, komme ich mit.||ob|wenn|wann|Ja/Nein-Frage (hat es offen?): ob.
+{_} Hannah letzten Freitag auf die Bühne gegangen ist, ist ihr Rock gerissen.||Als|Wenn|Wann|Einmal in der Vergangenheit (letzten Freitag): Als.
+{_} hast du eigentlich Geburtstag?||Wann|Wenn|Als|Frage nach der Zeit: Wann.
+Valentina fragt, {_} das Hallenbad morgen aufsperrt. Dass es morgen offen hat, weiß sie schon.||wann|wenn|als|Frage nach der Zeit (um wie viel Uhr?): wann.
+Wo warst du gestern Abend, {_} der Strom ausgefallen ist?||als|wenn|wann|Einmal in der Vergangenheit (gestern Abend): als.
+Bis {_} müssen wir die Hausübung abgeben?||wann|wenn|als|Frage nach der Zeit (bis wann?): wann.
+Steht schon fest, {_} die Probe beginnt? Um vier oder um fünf?||wann|ob|wenn|Frage nach der Zeit (um vier oder um fünf?): wann.
+Ich habe gefragt, {_} es den Stoff auch in Rot gibt. Leider nein.||ob|wenn|wann|Ja/Nein-Frage (gibt es ihn in Rot?): ob.
+Früher hat mein Bruder immer geweint, {_} er zum Zahnarzt musste.||wenn|als|ob|Vergangenheit, jedes Mal: wenn.
+Die Professorin will wissen, {_} wir die Hausübung gemacht haben oder nicht.||ob|wenn|wann|Ja/Nein-Frage (gemacht oder nicht?): ob.
+Ich weiß nicht, {_} Lena heute mitkommt. Ich glaube nicht.||ob|wenn|wann|Ja/Nein-Frage (kommt sie mit?): ob.
+Mein Vater wird immer laut, {_} er Fußball schaut.||wenn|als|wann|Gegenwart, immer: wenn.
+Ich war total nervös, {_} ich zum ersten Mal an der Nähmaschine gesessen bin.||als|wenn|wann|Einmal in der Vergangenheit (zum ersten Mal): als.
+Ich bin nicht sicher, {_} mir die Hose noch passt.||ob|wenn|wann|Ja/Nein-Frage (passt sie noch?): ob.
+Kannst du nachschauen, {_} noch Milch im Kühlschrank ist?||ob|wenn|wann|Ja/Nein-Frage (ist noch Milch da?): ob.
+Mein Opa hat mir das Schifahren beigebracht, {_} ich sechs Jahre alt war.||als|wenn|wann|Eine Zeit in der Vergangenheit, die nur einmal war (sechs Jahre alt sein): als.
+{_} meine Eltern jung waren, gab es noch keine Handys.||Als|Wenn|Wann|Eine Zeit in der Vergangenheit, die nur einmal war (jung sein): Als.
+Immer {_} ich bei meiner Oma war, hat sie Palatschinken gemacht.||wenn|als|ob|Vergangenheit, jedes Mal: wenn.
+Seit {_} nähst du schon?||wann|wenn|als|Frage nach der Zeit (seit wann?): wann.
+Es hat stark geregnet, {_} wir letzten Samstag aus dem Kino gekommen sind.||als|wenn|wann|Einmal in der Vergangenheit (letzten Samstag): als.
+{_} du morgen Zeit hast, können wir zusammen in die Stadt fahren.||Wenn|Als|Wann|Zukunft und Bedingung (morgen): Wenn.||Falls
+Hast du eine Ahnung, {_} das Match beginnt? Um zwei oder um drei?||wann|ob|wenn|Frage nach der Zeit (um zwei oder um drei?): wann.
+{_} das Wetter am Wochenende schön ist, gehen wir wandern.||Wenn|Als|Wann|Zukunft und Bedingung (am Wochenende): Wenn.||Falls
+{_} Elias in der Volksschule war, hat er sich den Arm gebrochen.||Als|Wenn|Wann|Eine Zeit in der Vergangenheit, die nur einmal war (in der Volksschule sein): Als.||Während
+{_} Hannah voriges Jahr den Mopedführerschein bekommen hat, hat sie eine Party gemacht.||Als|Wenn|Wann|Einmal in der Vergangenheit (voriges Jahr): Als.
+{_} die Naht schief ist, musst du sie noch einmal nähen.||Wenn|Als|Wann|Bedingung in der Gegenwart: Wenn.||Falls
+{_} wir vorigen Montag zum Atelier gekommen sind, war die Tür zugesperrt.||Als|Wenn|Wann|Einmal in der Vergangenheit (vorigen Montag): Als.
+Ich frage mich, {_} der Regenmantel wirklich wasserdicht ist. Hoffentlich ja.||ob|wenn|wann|Ja/Nein-Frage (ist er wasserdicht?): ob.
+{_} du den Stoff vorher wäschst, geht er später nicht mehr ein.||Wenn|Als|Wann|Bedingung: Wenn.||Falls
+Früher sind wir jedes Mal rodeln gegangen, {_} es geschneit hat.||wenn|als|wann|Vergangenheit, jedes Mal: wenn.
+Weißt du, {_} Turnen morgen ausfällt? Ich hoffe es!||ob|wenn|wann|Ja/Nein-Frage (fällt Turnen aus?): ob.
+{_} Jonas damals in unsere Klasse gekommen ist, hat er niemanden gekannt.||Als|Wenn|Wann|Einmal in der Vergangenheit (damals): Als.
+Jedes Mal, {_} Elias zu spät kommt, hat er eine neue Ausrede.||wenn|als|ob|Jedes Mal: wenn.
+{_} fängt morgen die Schule an?||Wann|Wenn|Als|Frage nach der Zeit: Wann.
+Meine Mutter hat immer gesungen, {_} sie gekocht hat.||wenn|als|wann|Vergangenheit, jedes Mal: wenn.

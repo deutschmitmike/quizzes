@@ -1,0 +1,72 @@
+Valentina sucht einen {_} Knopf für ihre Jacke.|passend|passenden|passender|passende|Akkusativ maskulin nach einen: -en: einen passenden Knopf.
+Im Praktikum hilft Hannah dem {_} Schneider.|jung|jungen|junge|junger|Dativ nach dem: -en: dem jungen Schneider.
+Eine kaputte Naht ist kein {_} Problem.|groß|großes|große|großen|Neutral im Nominativ nach kein: -es: kein großes Problem.
+Die {_} Haube gehört meiner Schwester.|dunkel|dunkle|dunkele|dunklen|dunkel verliert vor der Endung das e: die dunkle Haube.
+Unsere Klasse hat eine {_} Professorin für Mathematik.|streng|strenge|strengen|strenger|Feminin im Akkusativ nach eine: -e: eine strenge Professorin.
+Meine Tasche ist aus {_} Leder.|echt|echtem|echtes|echten|Ohne Artikel nach aus (Dativ), neutral: -em: aus echtem Leder.
+Die Farbe des {_} Pullovers gefällt mir sehr.|weich|weichen|weiches|weicher|Genitiv nach des: -en: des weichen Pullovers.
+Meine {_} Freundinnen aus der Volksschule sehe ich selten.|alt|alten|alte|alter|Plural nach meine: immer -en: meine alten Freundinnen.
+Für Lena war das ein {_} Tag im Praktikum.|anstrengend|anstrengender|anstrengenden|anstrengende|Maskulin im Nominativ nach ein: -er: ein anstrengender Tag.
+Ich schenke meiner {_} Schwester einen Schal.|klein|kleinen|kleine|kleiner|Dativ nach meiner: -en: meiner kleinen Schwester.
+Im Geschäft gibt es {_} Stoffe aus Italien.|günstig|günstige|günstigen|günstiger|Ohne Artikel im Plural (Akkusativ): -e: günstige Stoffe.
+Mit dem {_} Zug um sieben bin ich pünktlich in der Schule.|früh|frühen|frühe|früher|Dativ nach dem: -en: mit dem frühen Zug.
+Wir zeigen den {_} Gästen unser Atelier.|neugierig|neugierigen|neugierige|neugieriger|Plural nach den (Dativ): -en: den neugierigen Gästen.
+Zur Jause gibt es {_} Brot mit Käse.|frisch|frisches|frischen|frischer|Ohne Artikel, Akkusativ neutral: -es: frisches Brot.
+Felix wohnt in Graz in einer {_} Wohnung.|winzig|winzigen|winzige|winziger|Dativ nach einer: -en: in einer winzigen Wohnung.
+Mit der {_} Schere schneidet man nur Stoff.|groß|großen|große|großer|Dativ nach der: -en: mit der großen Schere.
+Moritz trägt heute die {_} Jacke von seinem Bruder.|schwarz|schwarze|schwarzen|schwarzer|Akkusativ feminin nach die: -e: die schwarze Jacke.
+Kennst du ein {_} Café in der Innenstadt?|gut|gutes|guten|gute|Neutral im Akkusativ nach ein: -es: ein gutes Café.
+In den {_} Klassen im Altbau ist es im Sommer sehr heiß.|eng|engen|enge|enger|Plural nach den (Dativ): -en: in den engen Klassen.
+Sophies Praktikum hat {_} Arbeitszeiten.|flexibel|flexible|flexibele|flexiblen|flexibel verliert vor der Endung das e, Plural ohne Artikel: flexible Arbeitszeiten.
+Mein {_} Mantel ist zu dünn für den Winter.|alt|alter|alte|alten|Maskulin im Nominativ nach mein: -er: mein alter Mantel.
+Ich nehme den {_} Faden für die Naht.|rot|roten|rote|roter|Akkusativ maskulin nach den: -en: den roten Faden.
+Unser {_} Turnlehrer kommt aus Wien.|neu|neuer|neue|neuen|Maskulin im Nominativ nach unser: -er: unser neuer Turnlehrer.
+Im Atelier riecht es nach {_} Kaffee.|stark|starkem|starken|starker|Ohne Artikel, nach der Präposition nach (Dativ), maskulin: -em: nach starkem Kaffee.
+Für den Mantel brauchen wir {_} Stoff.|dick|dicken|dicker|dickes|Ohne Artikel, Akkusativ maskulin: -en: dicken Stoff.
+Ich leihe der {_} Mitschülerin meine Schere.|neu|neuen|neue|neuer|Dativ nach der: -en: der neuen Mitschülerin.
+Das Abendkleid ist aus {_} Seide.|rein|reiner|reine|reinen|Ohne Artikel nach aus (Dativ), feminin: -er: aus reiner Seide.
+Heute trage ich meine {_} Bluse aus Seide.|gelb|gelbe|gelben|gelbes|Feminin im Akkusativ nach meine: -e: meine gelbe Bluse.
+Lena näht die Knöpfe an die {_} Bluse.|weiß|weiße|weißen|weißer|Akkusativ feminin nach die: -e: an die weiße Bluse.
+Die {_} Knöpfe passen nicht zur Weste.|glänzend|glänzenden|glänzende|glänzender|Plural nach die: immer -en: die glänzenden Knöpfe.
+Ich habe meinem {_} Bruder beim Umzug geholfen.|groß|großen|großer|großes|Dativ nach meinem: -en: meinem großen Bruder.
+Ich habe kein {_} Papier mehr für die Skizzen.|weiß|weißes|weiße|weißen|Neutral im Akkusativ nach kein: -es: kein weißes Papier.
+Am Morgen trinkt Herr Gruber nur {_} Tee.|schwarz|schwarzen|schwarzer|schwarzes|Ohne Artikel, Akkusativ maskulin: -en: schwarzen Tee.
+Ich nähe den Rock aus {_} Stoff.|dunkel|dunklem|dunkelem|dunklen|dunkel verliert vor der Endung das e, ohne Artikel nach aus: aus dunklem Stoff.
+Ein {_} Kleid ist für die Modeschau zu langweilig.|einfach|einfaches|einfache|einfachen|Neutral im Nominativ nach ein: -es: ein einfaches Kleid.
+Sophie ist mit dem {_} Entwurf noch nicht zufrieden.|erst-|ersten|erste|erster|Dativ nach dem: -en: mit dem ersten Entwurf.
+Valentina wartet vor dem {_} Gebäude auf mich.|grau|grauen|graue|graues|Dativ nach dem: -en: vor dem grauen Gebäude.
+Sophie hat ein {_} Kleid für den Ball genäht.|elegant|elegantes|elegante|eleganten|Neutral im Akkusativ nach ein: -es: ein elegantes Kleid.
+Die Professorin gratuliert den {_} Siegerinnen des Wettbewerbs.|glücklich|glücklichen|glückliche|glücklicher|Plural nach den (Dativ): -en: den glücklichen Siegerinnen.
+Wir danken dem {_} Schulwart für seine Hilfe.|freundlich|freundlichen|freundliche|freundlicher|Dativ nach dem: -en: dem freundlichen Schulwart.
+Das ist wirklich ein {_} Entwurf, Tobias.|toll|toller|tolle|tollen|Maskulin im Nominativ nach ein: -er: ein toller Entwurf.
+Mit {_} Faden sieht man die Naht fast nicht.|fein|feinem|feinen|feiner|Ohne Artikel nach mit (Dativ), maskulin: -em: mit feinem Faden.
+Die {_} Hausübungen in Mathe dauern ewig.|lang|langen|lange|langer|Plural nach die: immer -en: die langen Hausübungen.
+Ich brauche einen {_} Gürtel zu diesem Kleid.|schmal|schmalen|schmaler|schmales|Akkusativ maskulin nach einen: -en: einen schmalen Gürtel.
+Der {_} Mantel im Schaufenster kostet 300 Euro.|lang|lange|langen|langer|Nach der im Nominativ endet das Adjektiv auf -e: der lange Mantel.
+Die {_} Tücher liegen im Kasten.|bunt|bunten|bunte|bunter|Plural nach die: immer -en: die bunten Tücher.
+Die Klassenvorständin findet unsere {_} Ideen spannend.|verrückt|verrückten|verrückte|verrückter|Plural nach unsere: immer -en: unsere verrückten Ideen.
+Bei {_} Wetter fahren wir mit dem Rad zur Schule.|schön|schönem|schönen|schönes|Ohne Artikel nach bei (Dativ), neutral: -em: bei schönem Wetter.
+Hast du einen {_} Bleistift für mich?|spitz|spitzen|spitzer|spitzes|Akkusativ maskulin nach einen: -en: einen spitzen Bleistift.
+Im Atelier steht ein {_} Kasten für die Stoffe.|hoch|hoher|hocher|hohen|hoch wird vor der Endung zu hoh-, maskulin nach ein: ein hoher Kasten.
+Bei dem {_} Wetter gehen wir nicht spazieren.|miserabel|miserablen|miserabelen|miserable|miserabel verliert vor der Endung das e, Dativ nach dem: bei dem miserablen Wetter.
+Die {_} Naht muss ich noch einmal nähen.|schief|schiefe|schiefen|schiefer|Akkusativ feminin nach die: -e: die schiefe Naht.
+Der {_} Schal passt super zu deinem Mantel.|warm|warme|warmen|warmer|Nach der im Nominativ endet das Adjektiv auf -e: der warme Schal.
+Wer sind die {_} Leute neben Frau Huber?|fremd|fremden|fremde|fremder|Plural nach die: immer -en: die fremden Leute.
+Elias kommt mit seinem {_} Fahrrad zur Schule.|rot|roten|rotes|roter|Dativ nach seinem: -en: mit seinem roten Fahrrad.
+Das {_} Kleid hängt schon im Kasten.|grün|grüne|grünes|grünen|Nach das im Nominativ endet das Adjektiv auf -e: das grüne Kleid.
+Elias hat das {_} Handy schon am ersten Tag in der Straßenbahn vergessen.|neu|neue|neues|neuen|Akkusativ neutral nach das: -e: das neue Handy.
+Ich habe keine {_} Nadeln mehr.|fein|feinen|feine|feiner|Plural nach keine: immer -en: keine feinen Nadeln.
+Wir nähen heute mit {_} Baumwolle.|dünn|dünner|dünne|dünnen|Ohne Artikel nach mit (Dativ), feminin: -er: mit dünner Baumwolle.
+Hast du die {_} Entwürfe von Jonas gesehen?|witzig|witzigen|witzige|witziger|Plural nach die: immer -en: die witzigen Entwürfe.
+Mit meiner {_} Nähmaschine kann ich auch Leder nähen.|billig|billigen|billige|billiger|Dativ nach meiner: -en: mit meiner billigen Nähmaschine.
+Die {_} Nähmaschine im Atelier ist leider kaputt.|alt|alte|alten|alter|Nach die im Nominativ Singular endet das Adjektiv auf -e: die alte Nähmaschine.
+Die Schuhe mit den {_} Absätzen tun mir weh.|hoch|hohen|hochen|hohe|hoch wird vor der Endung zu hoh-, Dativ Plural: -en: mit den hohen Absätzen.
+In unserem {_} Atelier gibt es zwölf Nähmaschinen.|hell|hellen|helles|heller|Dativ nach unserem: -en: in unserem hellen Atelier.
+Für {_} Haut ist Wolle nicht ideal.|sensibel|sensible|sensibele|sensiblen|sensibel verliert vor der Endung das e, ohne Artikel nach für: für sensible Haut.
+Ich schicke meinen {_} Cousinen in Wien ein Foto vom Kleid.|klein|kleinen|kleine|kleiner|Plural nach meinen (Dativ): -en: meinen kleinen Cousinen.
+Die Professorin erklärt den {_} Schnitt zweimal.|schwierig|schwierigen|schwierige|schwieriger|Akkusativ maskulin nach den: -en: den schwierigen Schnitt.
+Hast du das {_} Garn schon gekauft?|blau|blaue|blaues|blauen|Akkusativ neutral nach das: -e: das blaue Garn.
+Seide ist ein {_} Stoff.|edel|edler|edeler|edlen|edel verliert vor der Endung das e: ein edler Stoff.
+Wegen der {_} Schularbeit lerne ich am Wochenende.|schwer|schweren|schwere|schwerer|Genitiv nach wegen der: -en: wegen der schweren Schularbeit.
+Lena spart schon lange für die {_} Stiefel aus dem Schaufenster.|teuer|teuren|teure|teurer|teuer verliert vor der Endung meistens das e, Plural nach die: -en: die teuren Stiefel.||teueren
+Zum Geburtstag wünscht sich Hannah {_} Kopfhörer.|teuer|teure|teuren|teurer|teuer verliert vor der Endung meistens das e, Plural ohne Artikel: -e: teure Kopfhörer.||teuere
