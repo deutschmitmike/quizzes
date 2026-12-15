@@ -27,7 +27,7 @@ const GROUP={
   "Genau!",
   "Perfekt!"
  ],
- "gentle": ["Nicht ganz."],
+ "gentle": [""],
  "geratenNach": "Das ging sehr schnell, lies die Karte in Ruhe.",
  "roundStart": [
   50,
