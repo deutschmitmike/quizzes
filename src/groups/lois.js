@@ -27,15 +27,17 @@ const GROUP={
   "Genau!",
   "Perfekt!"
  ],
+ "gentle": ["Nicht ganz."],
+ "geratenNach": "Das ging sehr schnell, lies die Karte in Ruhe.",
  "roundStart": [
+  50,
   25,
-  20,
-  18
+  50
  ],
  "roundFull": [
-  30,
+  50,
   25,
-  20
+  50
  ],
  "roundStartDays": 7,
  "verbenZuerst": [],

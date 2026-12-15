@@ -627,7 +627,7 @@ const ADJ_LEAD={nom:["Das ist"], akk:["Ich sehe"], dat:["Hier ist ein Bild mit"]
 
 const PAKK_WHO=["Rumi"], PAKK_VERB=["sieht"];
 
-const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-15-1"});
+const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-15-2"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -3490,7 +3490,7 @@ function medalSvg(m,kind){const g=kind==="teal"?["#7BD8C9","#2BA89A","#0d6b5e","
   return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="'+g[0]+'" stroke="'+g[3]+'" stroke-width="1.5"/><circle cx="12" cy="12" r="6" fill="'+g[1]+'"/><text x="12" y="15.5" font-size="'+(m>=100?6.2:8)+'" text-anchor="middle" fill="'+g[2]+'" font-weight="bold">'+m+'</text></svg>';}
 function tage(n){return n===1?"Tag":"Tage";}
 const PRAISE=CFG.praise;
-const GENTLE=["Fast!","Gleich nochmal!","Kein Problem!","Nicht ganz!"];
+const GENTLE=CFG.gentle||["Fast!","Gleich nochmal!","Kein Problem!","Nicht ganz!"];   // gentle im Steckbrief: eigene Texte nach falscher Antwort (Lois: nüchtern, Mike 2026-12-15)
 function mascotSvg(mood){   // kleiner Bobby (Begruessung, beim Ueben, Ende): Kopf und Schultern im Stil des Tamagotchi-Bobby (Mike 2026-10-28)
   const z=mood==="happy"||mood==="cheer"?"satt":mood==="oops"?"oops":"", u=++bobN;
   return '<svg viewBox="0 30 100 82"><defs>'+bobbyDefs(u)+'</defs><path d="M58 82 C66 62 82 53 94 55 C100 66 100 96 93 107 C80 112 66 110 58 100 Z" fill="url(#bobFell'+u+')"/>'+bobbyKopf(z,u)+'</svg>';   // Schulter rund auslaufend
@@ -4350,7 +4350,7 @@ function answer(btn,chosen,d,it){
     // aktive Korrektur: falsch Angetipptes sperren, den richtigen markieren – erst der bewusste Tipp darauf führt weiter (kein Auto-Sprung, kein Wegklicken)
     btn.classList.add("wrong");
     const geraten=freiAb&&Date.now()-freiAb<1500; if(geraten) rateSperre=3;
-    fb.innerHTML=(geraten?(CFG.mascot?"Hoppla, zu schnell geraten! Schau genau hin. ":"Zu schnell geraten? Lies die Karte in Ruhe. "):"")+GENTLE[Math.floor(Math.random()*GENTLE.length)]+" Tippe auf die richtige Lösung: <b>"+d.correct+"</b>"+(d.auch?" (auch: "+d.auch.join(", ")+")":"")+'<span class="why">'+d.explain+'</span>'; fb.className="feedback bad"; beep(false); setMascot("playMascot","oops");
+    fb.innerHTML=(CFG.geratenNach?GENTLE[Math.floor(Math.random()*GENTLE.length)]+(geraten?" "+CFG.geratenNach:""):(geraten?(CFG.mascot?"Hoppla, zu schnell geraten! Schau genau hin. ":"Zu schnell geraten? Lies die Karte in Ruhe. "):"")+GENTLE[Math.floor(Math.random()*GENTLE.length)])   /* geratenNach: Lois, erst das Urteil, dann der Hinweis (2026-12-15) */+" Tippe auf die richtige Lösung: <b>"+d.correct+"</b>"+(d.auch?" (auch: "+d.auch.join(", ")+")":"")+'<span class="why">'+d.explain+'</span>'; fb.className="feedback bad"; beep(false); setMascot("playMascot","oops");
     fb.insertAdjacentHTML("beforeend", zhHtml(it,d));
     [...document.querySelectorAll(".opt")].forEach(b=>{
       if(b.textContent===d.correct||(d.auch||[]).includes(b.textContent)){ b.classList.add("correct"); b.disabled=false; b.onclick=commitNext; }
