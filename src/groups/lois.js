@@ -20,15 +20,10 @@ const GROUP={
  "allowSkip": false,
  "extraRounds": false,
  "praise": [
-  "Super!",
-  "Richtig!",
-  "Klasse!",
-  "Stark!",
-  "Genau!",
-  "Perfekt!"
+  "Richtig."
  ],
- "gentle": [""],
- "geratenNach": "Das ging sehr schnell, lies die Karte in Ruhe.",
+ "gentle": ["Falsch."],
+ "geratenNach": "",
  "roundStart": [
   50,
   25,

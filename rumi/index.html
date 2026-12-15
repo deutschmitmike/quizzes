@@ -627,7 +627,7 @@ const ADJ_LEAD={nom:["Das ist"], akk:["Ich sehe"], dat:["Hier ist ein Bild mit"]
 
 const PAKK_WHO=["Rumi"], PAKK_VERB=["sieht"];
 
-const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-15-3"});
+const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-15-4"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -4350,7 +4350,7 @@ function answer(btn,chosen,d,it){
     // aktive Korrektur: falsch Angetipptes sperren, den richtigen markieren – erst der bewusste Tipp darauf führt weiter (kein Auto-Sprung, kein Wegklicken)
     btn.classList.add("wrong");
     const geraten=freiAb&&Date.now()-freiAb<1500; if(geraten) rateSperre=3;
-    fb.innerHTML=(CFG.geratenNach?GENTLE[Math.floor(Math.random()*GENTLE.length)]+(geraten?" "+CFG.geratenNach:""):(geraten?(CFG.mascot?"Hoppla, zu schnell geraten! Schau genau hin. ":"Zu schnell geraten? Lies die Karte in Ruhe. "):"")+GENTLE[Math.floor(Math.random()*GENTLE.length)])   /* geratenNach: Lois, erst das Urteil, dann der Hinweis (2026-12-15) */+" Tippe auf die richtige Lösung: <b>"+d.correct+"</b>"+(d.auch?" (auch: "+d.auch.join(", ")+")":"")+'<span class="why">'+d.explain+'</span>'; fb.className="feedback bad"; beep(false); setMascot("playMascot","oops");
+    fb.innerHTML=(CFG.geratenNach!=null?GENTLE[Math.floor(Math.random()*GENTLE.length)]+(geraten&&CFG.geratenNach?" "+CFG.geratenNach:""):(geraten?(CFG.mascot?"Hoppla, zu schnell geraten! Schau genau hin. ":"Zu schnell geraten? Lies die Karte in Ruhe. "):"")+GENTLE[Math.floor(Math.random()*GENTLE.length)])   /* geratenNach: Lois, erst das Urteil, dann der Hinweis (2026-12-15) */+" Tippe auf die richtige Lösung: <b>"+d.correct+"</b>"+(d.auch?" (auch: "+d.auch.join(", ")+")":"")+'<span class="why">'+d.explain+'</span>'; fb.className="feedback bad"; beep(false); setMascot("playMascot","oops");
     fb.insertAdjacentHTML("beforeend", zhHtml(it,d));
     [...document.querySelectorAll(".opt")].forEach(b=>{
       if(b.textContent===d.correct||(d.auch||[]).includes(b.textContent)){ b.classList.add("correct"); b.disabled=false; b.onclick=commitNext; }
