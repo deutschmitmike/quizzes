@@ -758,7 +758,23 @@ const TOPIC_SETS=[
  {stage:62, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:lois_plural_f%%`},
  {stage:62, kind:"order", hint:"Welcher Satz ist richtig?", data:`%%DATA:lois_plural_s%%`},
  {stage:63, kind:"fehler", hint:"Groß oder klein? Tippe auf das falsch geschriebene Wort.", exakt:true, data:`%%DATA:lois_gk_f%%`},
- {stage:63, kind:"order", hint:"Groß oder klein? Welcher Satz ist richtig?", exakt:true, data:`%%DATA:lois_gk_s%%`}];
+ {stage:63, kind:"order", hint:"Groß oder klein? Welcher Satz ist richtig?", exakt:true, data:`%%DATA:lois_gk_s%%`},
+ // Lois Teil 2 (Mike 2026-12-16: „teil 2 starten“)
+ {stage:64, kind:"cloze", hint:"Welches Pronomen passt?", data:`%%DATA:lois_sich%%`},
+ {stage:64, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:lois_sich_f%%`},
+ {stage:64, kind:"order", hint:"sich, mich oder mir? Welcher Satz ist richtig?", data:`%%DATA:lois_sich_s%%`},
+ {stage:65, kind:"cloze", hint:"Präsens in der Schriftsprache: Welche Form passt?", data:`%%DATA:lois_vokal%%`},
+ {stage:65, kind:"fehler", hint:"Fehlerjagd (Schriftsprache): Tippe auf das falsche Wort.", data:`%%DATA:lois_vokal_f%%`},
+ {stage:66, kind:"cloze", hint:"würde oder könnte: Welche Form passt?", data:`%%DATA:lois_konj%%`},
+ {stage:66, kind:"order", hint:"Welcher Satz ist richtig?", data:`%%DATA:lois_konj_s%%`},
+ {stage:67, kind:"cloze", hint:"Zwei Sätze verbinden (Schriftsprache): Welches Wort passt?", data:`%%DATA:lois_satzende%%`},
+ {stage:67, kind:"fehler", hint:"Fehlerjagd (Schriftsprache): Tippe auf das falsche Wort.", data:`%%DATA:lois_satzende_f%%`},
+ {stage:67, kind:"order", hint:"Schriftsprache: Welcher Satz ist richtig?", data:`%%DATA:lois_satzende_s%%`},
+ {stage:68, kind:"cloze", hint:"Wendungen für den Leserbrief: Welches Wort passt?", data:`%%DATA:lois_wendung%%`},
+ {stage:68, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:lois_wendung_f%%`},
+ {stage:69, kind:"cloze", hint:"Welches Wort passt?", data:`%%DATA:lois_ob%%`},
+ {stage:69, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:lois_ob_f%%`},
+ {stage:69, kind:"order", hint:"Welcher Satz ist richtig?", data:`%%DATA:lois_ob_s%%`}];
 // Fehlerjagd (kind "fehler", Lois 2026-12-15): Zeile "Satz mit [falschem Wort]|Korrektur|falsch2|falsch3|Erklaerung|weitere richtige Korrekturen a;b"
 // oder richtiger Satz "Satz ohne Klammern|-|||Erklaerung". Schritt 1: falsches Wort antippen oder "Der Satz ist richtig". Schritt 2: verbessern (Auswahl, ab Box 3 tippen).
 const FEHLER_OK="Der Satz ist richtig.";

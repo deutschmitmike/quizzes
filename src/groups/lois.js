@@ -38,10 +38,10 @@ const GROUP={
  "verbenZuerst": [],
  "adjDatPrep": "von",
  "cardWord": "Karten",
- "focusOpts": [[51,"Präposition und Fall"],[52,"Relativsätze"],[53,"Präteritum"],[54,"Perfekt"],[55,"Adjektivendungen"],[56,"Dativ oder Akkusativ"],[57,"als, wenn, wann, ob"],[58,"Fehlerjagd"],[59,"Ganze Sätze"],[60,"sein oder ihr"],[61,"Genitiv"],[62,"Plural mit oder ohne -n"],[63,"Groß oder klein"]],
+ "focusOpts": [[51,"Präposition und Fall"],[52,"Relativsätze"],[53,"Präteritum"],[54,"Perfekt"],[55,"Adjektivendungen"],[56,"Dativ oder Akkusativ"],[57,"als, wenn, wann, ob"],[58,"Fehlerjagd"],[59,"Ganze Sätze"],[60,"sein oder ihr"],[61,"Genitiv"],[62,"Plural mit oder ohne -n"],[63,"Groß oder klein"],[64,"sich, mich oder mir"],[65,"Präsens: du fährst, er hilft"],[66,"würde, könnte, sollte"],[67,"Satzende statt Komma"],[68,"Wendungen für den Leserbrief"],[69,"ob und indirekte Fragen"]],
  "zh": false,
- "topicGroups": [[[51]],[[52]],[[53],[54]],[[55]],[[56]],[[57]],[[58]],[[59]],[[60]],[[61]],[[62]],[[63]]],
- "topicWeights": [2,2,2,2,2,1,2,1,2,2,2,2],
+ "topicGroups": [[[51]],[[52]],[[53],[54]],[[55]],[[56]],[[57]],[[58]],[[59]],[[60]],[[61]],[[62]],[[63]],[[64]],[[65]],[[66]],[[67]],[[68]],[[69]]],
+ "topicWeights": [2,2,2,2,2,1,2,1,2,2,2,2,2,2,2,2,2,2],
  "sound": false,
  "wochenZiel": 7,
  "minKaertchen": 3, "falscheKaertchen": true, "kaertchenEinzeln": true, "zielWort": ["Karte","Karten"],
@@ -226,7 +226,13 @@ const STAGES=[   // Lois (Mike 2026-12-15): sechs Kernthemen nach ihrem Fehlerbi
  {id:60,name:"sein oder ihr",desc:"Wem gehört es? Welche Endung?"},
  {id:61,name:"Genitiv",desc:"des, der; während, wegen, trotz, laut"},
  {id:62,name:"Plural mit oder ohne -n",desc:"die Schüler, mit den Schülern"},
- {id:63,name:"Groß oder klein",desc:"Nomen groß, Verben und Adjektive klein"}
+ {id:63,name:"Groß oder klein",desc:"Nomen groß, Verben und Adjektive klein"},
+ {id:64,name:"sich, mich oder mir",desc:"Braucht das Verb sich? mich oder mir?"},
+ {id:65,name:"Präsens: du fährst, er hilft",desc:"Was ändert sich bei du und er, sie, es?"},
+ {id:66,name:"würde, könnte, sollte",desc:"Rat, Wunsch, Vorschlag"},
+ {id:67,name:"Satzende statt Komma",desc:"Punkt, weil, deshalb: Wo steht das Verb?"},
+ {id:68,name:"Wendungen für den Leserbrief",desc:"meiner Meinung nach, sich freuen auf, damit"},
+ {id:69,name:"ob und indirekte Fragen",desc:"Weißt du, wann …? Verb am Ende"}
 ];
 const INTRO={   // kurz halten (Mike 2026-09-27): hoechstens zwei kurze Saetze mit Beispiel
  51:"Bei in, an, auf, über, unter, vor, hinter, neben, zwischen: wohin? → Akkusativ (Er trägt die Gitarre in den Keller.), wo? → Dativ (Die Gitarre steht im Keller.). Nach mit, aus, bei, zu, von, nach, seit immer Dativ, nach durch, für, ohne, um, gegen immer Akkusativ.",
@@ -241,7 +247,13 @@ const INTRO={   // kurz halten (Mike 2026-09-27): hoechstens zwei kurze Saetze m
  60:"Der Besitzer bestimmt das Wort:<br>sein: jeder, jemand, niemand, keiner, man, der Gast, das Kind, der Verein<br>ihr: jede, alle, viele, die Gäste (Plural), die Kundin, die Firma<br>Die Endung passt zum Nomen danach, wie bei mein: Jeder Gast holt seinen Mantel, jede Kundin ihre Tasche.",
  61:"Der Genitiv zeigt, zu wem oder was etwas gehört:<br>der/das → des, eines, meines und am Nomen -s oder -es: das Ende des Films<br>manche Personen → -n oder -en, wie im Dativ: dem Kollegen → des Kollegen, dem Studenten → des Studenten<br>die → der, einer, meiner: die Farbe der Jacke<br>Plural → der, meiner: die Zimmer der Gäste<br>Nach während, wegen und trotz steht der Genitiv (wegen der Kälte), nach laut oft der Dativ (laut dem Wetterbericht, laut der Zeitung).",
  62:"Im Nominativ Plural kommt kein extra -n dazu, und das Verb steht im Plural: Die Gäste warten; auch im Akkusativ kein -n: Ich frage die Gäste. Im Dativ Plural kommt -n dazu (mit den Gästen), außer das Nomen endet schon auf -n oder -s (mit den Frauen, mit den Autos).",
- 63:"Nomen schreibt man groß, auch Verben und Adjektive, wenn sie selbst das Nomen sind, oft nach das, dem, beim, zum, im oder nach etwas, nichts, viel, alles (das Turnen, beim lauten Singen, etwas Neues). Steht danach ein Nomen oder sind sie Verb oder Adjektiv im Satz, bleiben sie klein: die rote Jacke, das stimmt, wir turnen."
+ 63:"Nomen schreibt man groß, auch Verben und Adjektive, wenn sie selbst das Nomen sind, oft nach das, dem, beim, zum, im oder nach etwas, nichts, viel, alles (das Turnen, beim lauten Singen, etwas Neues). Steht danach ein Nomen oder sind sie Verb oder Adjektiv im Satz, bleiben sie klein: die rote Jacke, das stimmt, wir turnen.",
+ 64:"Mit sich: sich freuen, sich beeilen, sich erholen, sich kümmern um.<br>ich → mich: Ich beeile mich.<br>ich → mir, wenn noch eine Sache im Akkusativ ohne Präposition dabei ist: Ich wünsche mir einen Schal.<br>Genauso du → dich oder dir; wir → uns; ihr → euch; er, sie, es, man und sie (Plural) → sich.<br>Ohne sich steht ein Wort für die andere Person. Frag: wen? oder wem?<br>wen? (Akkusativ): besuchen, fragen, sehen, verstehen, erkennen, abholen, einladen, mitnehmen, stören, vermissen → mich, dich, ihn, sie, uns, euch: Ich besuche dich.<br>wem? (Dativ): helfen, antworten, zuhören, glauben → mir, dir, ihm, ihr, uns, euch: Wir antworten euch morgen.<br>wem? (Dativ), wenn die Person etwas bekommt: geben, zeigen, bringen, schreiben, erzählen, leihen: Ich zeige euch heute mein neues Kleid.",
+ 65:"In der Schriftsprache ändern sich manche Verben bei du und er, sie, es, man:<br>a → ä, au → äu: fahren → du fährst, laufen → du läufst<br>Genauso: anfangen, fallen, gefallen, halten, lassen, schlafen, tragen, waschen<br>e → i oder ie: essen → du isst, lesen → sie liest<br>Genauso: geben, helfen, nehmen (du nimmst), sprechen, treffen, vergessen, werfen; mit ie: sehen, empfehlen<br>Bei ich, wir, ihr und sie (Plural) bleibt a, au oder e: ihr tragt, wir nehmen.<br>Viele Verben ändern sich nicht: du kochst, er kommt.",
+ 66:"Für einen Rat, einen Wunsch oder einen Vorschlag: würde, könnte oder sollte. Der Infinitiv steht am Ende:<br>An deiner Stelle würde ich früher losgehen. Du solltest mehr trinken. Wir könnten einen Ausflug machen.<br>ich/er/sie/man würde, du würdest, wir/sie würden, ihr würdet; genauso könnte und sollte (du könntest, ihr solltet).<br>Steht im wenn-Satz hätte oder wäre, steht im anderen Satzteil würde oder könnte: Wenn es wärmer wäre, könnten wir baden.<br>Im wenn-Satz steht würde ganz am Ende: Es wäre nett, wenn Max uns die Fotos schicken würde.<br>Zukunft mit werde, wirst, wird: Ich werde morgen anrufen.",
+ 67:"Zwei ganze Sätze trennt man am besten mit einem Punkt: Der Lift war kaputt. Wir sind zu Fuß hinaufgegangen.<br>Nach weil, dass, obwohl, damit steht das Verb am Ende: …, weil es geregnet hat.<br>Stehen deshalb, trotzdem, außerdem vorne, kommt das Verb direkt danach: Deshalb sind wir drinnen geblieben.<br>Nach denn und aber bleibt die Stellung wie im normalen Satz (Verb an Stelle 2): …, denn es hat geregnet.<br>Nach Zum Beispiel kommt sofort das Verb: Zum Beispiel fahren viele mit dem Rad. Am Satzanfang steht Zum Beispiel ohne Komma.<br>weil, denn: Grund; deshalb: Folge; obwohl, trotzdem, aber: Gegensatz; damit: Ziel; außerdem: noch ein Punkt.",
+ 68:"Feste Wendungen für den Leserbrief:<br>Meiner Meinung nach ist …; Ich bin der Meinung, dass …<br>Ihr Beitrag zum Thema … (zu + Dativ); Ihr Artikel über … (über + Akkusativ)<br>Ich beziehe mich auf …; In dem Artikel geht es um …<br>Ich stimme Ihnen zu (Dativ).<br>sich freuen auf (es kommt noch), sich freuen über (es ist schon da)<br>damit für ein Ziel: …, damit alle sicher sind; dass nach hoffen, glauben, finden: Ich hoffe, dass …",
+ 69:"Eine Frage im Satz: Das Verb steht am Ende.<br>Ja/Nein-Frage nach fragen, wissen, überlegen, nicht sicher sein … → ob: Hat das Geschäft offen? → Ich weiß nicht, ob das Geschäft offen hat.<br>Frage mit wo, wann, wer, was, wie, wie viel, warum, welcher …: Das Wort bleibt. Wo wohnt sie? → Weißt du, wo sie wohnt?<br>Bei zwei Verben stehen kann, muss, hat … ganz hinten: …, ob er mitfahren kann.<br>Mit wenn fragt man nie. Zeit: wann? Ort: wo? Richtung: wohin?<br>Meinung oder Wunsch (glauben, hoffen, finden, meinen, ich bin sicher): dass. Sie meint, dass es morgen schneit."
 };
 
 const ADJ_LEAD={nom:["Das ist","Hier ist","Da ist"], akk:["Ich sehe","Ich suche","Mia hat","Olivia braucht","Ich finde"], dat:["Ich erzähle von","Mia träumt von","Olivia spricht von"]};

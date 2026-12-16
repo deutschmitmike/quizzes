@@ -625,7 +625,7 @@ const ADJ_LEAD={nom:["Das ist"], akk:["Ich sehe"], dat:["Hier ist ein Bild mit"]
 
 const PAKK_WHO=["Kyana"], PAKK_VERB=["sieht"];
 
-const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-15-5"});
+const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-16-1"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -3346,7 +3346,238 @@ Jeder kleine Fehler kostet bei der Schularbeit einen Punkt.|Jeder Kleine Fehler 
 Im Fernsehen läuft heute nichts Lustiges.|Im Fernsehen Läuft heute nichts lustiges.|Im fernsehen läuft heute nichts lustiges.|Nach nichts wird lustig zum Nomen: nichts Lustiges.
 Nach dem Abendessen war ich mit Laura im Kino.|Nach dem abendessen war ich mit Laura im kino.|Nach dem Abendessen War ich mit Laura im kino.|Kino ist ein Nomen und wird großgeschrieben: im Kino.
 Ich finde das Zeichnen von Schnittmustern noch schwierig.|Ich Finde das zeichnen von Schnittmustern noch schwierig.|Ich finde das zeichnen von Schnittmustern noch Schwierig.|Nach das wird zeichnen zum Nomen: das Zeichnen.
-Im Sommer fahren wir oft mit dem Rad an den See.|Im Sommer Fahren wir oft mit dem rad an den See.|Im Sommer Fahren wir oft mit dem Rad an den see.|Das Verb fahren bleibt klein: wir fahren.`}];
+Im Sommer fahren wir oft mit dem Rad an den See.|Im Sommer Fahren wir oft mit dem rad an den See.|Im Sommer Fahren wir oft mit dem Rad an den see.|Das Verb fahren bleibt klein: wir fahren.`},
+ // Lois Teil 2 (Mike 2026-12-16: „teil 2 starten“)
+ {stage:64, kind:"cloze", hint:"Welches Pronomen passt?", data:`Du musst {_} den Code für das Fahrradschloss gut merken.||dir|dich|mir|sich merken mit einer Sache im Akkusativ (den Code): du → dir.|mich
+Beim Eislaufen am Samstag habe ich {_} erkältet.||mich|mir|dich|sich erkälten ohne Sache im Akkusativ: ich → mich.|dir
+Danke für deine Hilfe! Morgen bringe ich {_} dafür Kekse mit.||dir|mir|dich|mitbringen: Die Person bekommt etwas, also Dativ (wem?): dir.|mich
+Ich habe {_} schon ein Geschenk für meine Oma überlegt.||mir|dir|mich|sich überlegen mit einer Sache im Akkusativ (ein Geschenk): ich → mir.|dich
+Bei so viel Lärm kannst du {_} doch nicht konzentrieren.||dich|dir|mich|sich konzentrieren ohne Sache im Akkusativ: du → dich.|mir
+Die Zwillinge freuen {_} schon auf die Skiwoche im Jänner.||sich|sie|ihnen|sich freuen: die Zwillinge (sie, Plural) → sich.|uns
+Ich stehe ganz hinten in der Schlange. Siehst du {_}?||mich|sich|dir|sehen: Die andere Person steht im Akkusativ (wen?): mich.|mir
+Ich finde meinen Schlüssel nicht. Hilfst du {_} beim Suchen?||mir|dir|mich|helfen: Die andere Person steht im Dativ (wem?): mir.|dich|
+Beim Wandern im Wald haben wir {_} verlaufen.||uns|euch|sich|sich verlaufen: wir → uns.
+Du kommst gerade aus dem Garten. Hast du {_} schon die Hände gewaschen?||dir|dich|sich|sich waschen mit einer Sache im Akkusativ (die Hände): du → dir.|mich
+Ich habe {_} bei der Verkäuferin herzlich bedankt.||mich|mir|sich|sich bedanken ohne Sache im Akkusativ: ich → mich.|dir
+Du sprichst so leise. Ich verstehe {_} kaum.||dich|sich|mir|verstehen: Die andere Person steht im Akkusativ (wen?): dich.|dir
+Leider kann ich {_} die teuren Sneakers nicht leisten.||mir|mich|dir|sich leisten mit einer Sache im Akkusativ (die Sneakers): ich → mir.|dich
+Du bist ja ganz schmutzig! Wasch {_} bitte, bevor du schlafen gehst.||dich|dir|sich|sich waschen ohne Sache im Akkusativ: du → dich.|mir
+Ich warte um sechs beim Eingang. Erkennst du {_} am roten Schal?||mich|sich|dir|erkennen: Die andere Person steht im Akkusativ (wen?): mich.|mir
+Ihr müsst {_} heute noch für eine Farbe entscheiden.||euch|uns|sich|sich entscheiden: ihr → euch.|ihr
+Du hast {_} für Samstag eine lange Radtour vorgenommen, oder?||dir|mir|dich|sich vornehmen mit einer Sache im Akkusativ (eine Radtour): du → dir.|mich
+Da habe ich {_} wohl geirrt. Der Film beginnt erst um acht.||mich|mir|dich|sich irren ohne Sache im Akkusativ: ich → mich.|dir
+Warte kurz. Ich zeige {_} gleich den Weg zum Turnsaal.||dir|mir|dich|zeigen: Die Person bekommt etwas, also Dativ (wem?): dir.|mich
+Ich muss dir etwas Wichtiges erzählen. Hörst du {_} kurz zu?||mir|dir|mich|zuhören: Die andere Person steht im Dativ (wem?): mir.|dich|
+In den Bergen erholt man {_} am besten vom Schulstress.||sich|ihn|ihm|sich erholen: man → sich.|uns
+Diese Formel kann ich {_} einfach nicht merken.||mir|mich|dir|sich merken mit einer Sache im Akkusativ (diese Formel): ich → mir.|dich
+Du wohnst ja gleich ums Eck. Ich hole {_} morgen um sieben ab.||dich|sich|mir|abholen: Die andere Person steht im Akkusativ (wen?): dich.|dir
+Wenn du {_} nicht beeilst, kommen wir zu spät.||dich|dir|sich|sich beeilen ohne Sache im Akkusativ: du → dich.|mir`},
+ {stage:64, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Ich habe meine Jause vergessen. Gibst du [dich] ein Stück von deiner Semmel?|mir|mich|sich|geben: Die Person bekommt etwas, also Dativ (wem?): mir.|
+Am Wochenende habe ich [mir] bei meiner Oma gut erholt.|mich|dich|sich|sich erholen ohne Sache im Akkusativ: ich → mich.|
+Unser Nachbar hat sich letzte Woche einen neuen Hund gekauft.|-|||Der Satz ist richtig. Bei sich kaufen: Unser Nachbar (er) → sich.
+Warum habt ihr [uns] beim Kellner beschwert?|euch|sich|dich|sich beschweren: ihr → euch.|
+Gestern habe ich [mich] endlich eine Lederjacke geleistet.|mir|dir|sich|sich leisten mit einer Sache im Akkusativ (eine Lederjacke): ich → mir.|
+Lukas hat mir eine lange Mail geschrieben. Morgen antworte ich [sich].|ihm|ihn|mich|antworten: Die andere Person steht im Dativ (wem?): ihm.|Lukas
+Meine Freundin wohnt jetzt in Innsbruck. Ich vermisse sie sehr.|-|||Der Satz ist richtig. Bei vermissen steht die andere Person im Akkusativ (wen?): sie.
+Ich habe [sich] leider verspätet, weil mein Bus im Stau gestanden ist.|mich|mir|dir|sich verspäten ohne Sache im Akkusativ: ich → mich.|
+Habt ihr euch schon an die neue Professorin gewöhnt?|-|||Der Satz ist richtig. Bei sich gewöhnen an: ihr → euch.
+Du lernst gerade? Dann störe ich [sich] nicht lange.|dich|dir|mir|stören: Die andere Person steht im Akkusativ (wen?): dich.|`},
+ {stage:64, kind:"order", hint:"sich, mich oder mir? Welcher Satz ist richtig?", data:`Leihst du mir morgen dein Lineal?|Leihst du sich morgen dein Lineal?|Leihst du mich morgen dein Lineal?|leihen: Die Person bekommt etwas, also Dativ (wem?): mir.
+Nach der Grippe hat er sich nur langsam erholt.|Nach der Grippe hat er ihn nur langsam erholt.|Nach der Grippe hat er nur langsam erholt.|sich erholen: er → sich.
+Wegen der Schularbeit musst du dir keine Sorgen machen.|Wegen der Schularbeit musst du dich keine Sorgen machen.|Wegen der Schularbeit musst du sich keine Sorgen machen.|sich Sorgen machen mit einer Sache im Akkusativ (Sorgen): du → dir.
+Morgen frage ich dich in der Pause nach deinem Kuchenrezept.|Morgen frage ich sich in der Pause nach deinem Kuchenrezept.|Morgen frage ich dir in der Pause nach deinem Kuchenrezept.|fragen: Die andere Person steht im Akkusativ (wen?): dich.
+Ihr müsst euch bei Frau Huber melden.|Ihr müsst sich bei Frau Huber melden.|Ihr müsst bei Frau Huber melden.|sich melden: ihr → euch.
+Heute Abend schreibe ich dir eine lange Nachricht.|Heute Abend schreibe ich sich eine lange Nachricht.|Heute Abend schreibe ich dich eine lange Nachricht.|schreiben: Die Person bekommt etwas, also Dativ (wem?): dir.
+Ich gebe ihm morgen seine Jacke zurück.|Ich gebe sich morgen seine Jacke zurück.|Ich gebe ihn morgen seine Jacke zurück.|zurückgeben: Die Person bekommt etwas, also Dativ (wem?): ihm.
+Ich habe mich bei der Professorin entschuldigt.|Ich habe mir bei der Professorin entschuldigt.|Ich habe bei der Professorin entschuldigt.|sich entschuldigen ohne Sache im Akkusativ: ich → mich.
+Interessierst du dich auch für den Tanzkurs im Jänner?|Interessierst du dir auch für den Tanzkurs im Jänner?|Interessierst du sich auch für den Tanzkurs im Jänner?|sich interessieren für: Die Sache (den Tanzkurs) steht nach der Präposition für. Darum: du → dich.
+Am Samstag lade ich dich ins Kino ein.|Am Samstag lade ich sich ins Kino ein.|Am Samstag lade ich dir ins Kino ein.|einladen: Die andere Person steht im Akkusativ (wen?): dich.
+Kannst du mich morgen zum Training mitnehmen?|Kannst du sich morgen zum Training mitnehmen?|Kannst du mir morgen zum Training mitnehmen?|mitnehmen: Die andere Person steht im Akkusativ (wen?): mich.
+Simon hat sich in eine Mitschülerin verliebt.|Simon hat ihn in eine Mitschülerin verliebt.|Simon hat in eine Mitschülerin verliebt.|sich verlieben: Simon (er) → sich.
+Nach den Ferien erzähle ich dir alles.|Nach den Ferien erzähle ich sich alles.|Nach den Ferien erzähle ich dich alles.|erzählen: Die Person bekommt etwas, also Dativ (wem?): dir.
+Im Training konzentrieren wir uns auf die Abwehr.|Im Training konzentrieren wir sich auf die Abwehr.|Im Training konzentrieren wir auf die Abwehr.|sich konzentrieren: wir → uns.
+Seit gestern fühle ich mich nicht gut.|Seit gestern fühle ich mir nicht gut.|Seit gestern fühle ich nicht gut.|sich fühlen ohne Sache im Akkusativ: ich → mich.
+Warum glaubst du mir das nicht?|Warum glaubst du sich das nicht?|Warum glaubst du mich das nicht?|glauben: Die andere Person steht im Dativ (wem?): mir.`},
+ {stage:65, kind:"cloze", hint:"Präsens in der Schriftsprache: Welche Form passt?", data:`Nächsten Samstag {_} Paul mit seinem Vater nach Schladming.|fahren|fährt|fahrt|fährst|Bei er, sie, es wird a zu ä: Paul fährt.|fahrst
+Es hat minus fünf Grad. Warum {_} du keine Haube?|tragen|trägst|trägt|tragst|Bei du wird a zu ä: du trägst.|tragt
+Am Samstag {_} Emma ihrer Oma im Garten. Deshalb hat sie keine Zeit.|helfen|hilft|helft|hilfst|Bei er, sie, es wird e zu i: Emma hilft.|helfst
+Paul und Simon, ihr {_} mit dem Bus zum Bahnhof. Ich gehe zu Fuß.|fahren|fahrt|fährst|fährt|Bei ihr bleibt das a: ihr fahrt.|fahrst
+Hörst du den Lärm? Jakob {_} gerade ein Regal für sein Zimmer.|bauen|baut|bäut|baust|Das Verb bauen ändert sich nicht: Jakob baut.|bäust
+Lukas will fitter werden und {_} jetzt jeden Morgen durch den Stadtpark.|laufen|läuft|laufst|lauft|Bei er, sie, es wird au zu äu: Lukas läuft.|läufst
+Wenn du am Wochenende bei uns übernachtest, {_} du auf dem Sofa.|schlafen|schläfst|schlaft|schlafst|Bei du wird a zu ä: du schläfst.|schläft
+Ihr vier {_} beim Aufbauen der Bühne. Die anderen schmücken den Turnsaal.|helfen|helft|hilfst|hilft|Bei ihr bleibt das e: ihr helft.|helfst
+Nächsten Freitag {_} der Nähunterricht aus, weil unsere Professorin auf Fortbildung ist.|ausfallen|fällt|fallt|fallst|Bei er, sie, es wird a zu ä: der Nähunterricht fällt aus.|fällst
+Heute Abend {_} du mit uns ins Kino, oder?|gehen|gehst|giehst|geht|Das Verb gehen ändert sich nicht: du gehst.|gieht
+Wenn man oben auf dem Berg steht, {_} man die ganze Stadt.|sehen|sieht|sehst|siehst|Bei er, sie, es und man wird e zu ie: man sieht.|seht
+Probier den Rock an! Die Farbe {_} dir bestimmt.|gefallen|gefällt|gefallt|gefallst|Bei er, sie, es wird a zu ä: die Farbe gefällt.|gefällst
+Schau, dort drüben {_} Jonas mit seinem neuen Fahrrad.|stehen|steht|stieht|stehst|Das Verb stehen ändert sich nicht: Jonas steht.|stiehst
+Mit wem {_} du morgen über das Praktikum?|sprechen|sprichst|spricht|sprecht|Bei du wird e zu i: du sprichst.|sprechst
+In welchem Geschäft {_} du morgen die Knöpfe für deine Jacke?|kaufen|kaufst|käufst|kauft|Das Verb kaufen ändert sich nicht: du kaufst.|käuft
+Wenn du den Ball so fest {_}, fängt ihn keiner.|werfen|wirfst|werfst|wirft|Bei du wird e zu i: du wirfst.|werft
+Halt dich gut fest! Sonst {_} du von der Leiter.|fallen|fällst|fallst|fällt|Bei du wird a zu ä: du fällst.|fallt
+Ihr {_} heute bei Oma, weil wir erst spät nach Hause kommen.|schlafen|schlaft|schläft|schläfst|Bei ihr bleibt das a: ihr schlaft.|schlafst
+Um wie viel Uhr {_} du morgen in der Bäckerei an?|anfangen|fängst|fangst|fangt|Bei du wird a zu ä: du fängst an.|fängt
+Morgen beginnt die Sportwoche. Wann {_} du deine Tasche?|packen|packst|päckst|packt|Das Verb packen ändert sich nicht: du packst.|päckt
+Hör gut zu! Jetzt {_} die Direktorin über den Ausflug.|sprechen|spricht|sprichst|sprecht|Bei er, sie, es wird e zu i: die Direktorin spricht.|sprechst
+Frag im Stoffgeschäft nach. Die Verkäuferin {_} dir sicher einen passenden Stoff.|empfehlen|empfiehlt|empfehlt|empfiehlst|Bei er, sie, es wird e zu ie: die Verkäuferin empfiehlt.|empfehlst
+Kinder, ihr {_} bitte warme Kleidung mit. Wir sind den ganzen Tag draußen.|mitnehmen|nehmt|nimmt|nehmst|Bei ihr bleibt das e: ihr nehmt mit.|nimmst
+Wie lange {_} du heute noch fern? Es ist schon zehn.|fernsehen|siehst|sieht|sehst|Bei du wird e zu ie: du siehst fern.|seht
+Bei der Modeschau nächste Woche {_} jedes Model ein Kleid aus unserer Klasse.|tragen|trägt|trägst|tragt|Bei er, sie, es wird a zu ä: jedes Model trägt.|tragst
+Ihr {_} eure Entwürfe bitte bis Freitag ab.|abgeben|gebt|gibst|gibt|Bei ihr bleibt das e: ihr gebt ab.|gebst
+Fabian {_} heute den späteren Bus, weil er noch Training hat.|nehmen|nimmt|nehmt|nimmst|Bei er, sie, es wird e zu i: Fabian nimmt.|nehmst
+Morgen {_} Herr Wolf am Bauernmarkt Gemüse ein.|einkaufen|kauft|käuft|kaufst|Das Verb einkaufen ändert sich nicht: Herr Wolf kauft ein.|käufst
+Wo {_} du dich gleich mit Theresa?|treffen|triffst|trefft|trifft|Bei du wird e zu i: du triffst.|treffst
+Herr Huber {_} gerade sein Auto. Deshalb ist die Einfahrt ganz nass.|waschen|wäscht|waschst|wascht|Bei er, sie, es wird a zu ä: Herr Huber wäscht.|wäschst`},
+ {stage:65, kind:"fehler", hint:"Fehlerjagd (Schriftsprache): Tippe auf das falsche Wort.", data:`Ab Montag [haltet] der Bus direkt vor unserer Schule.|hält|haltest|halt|Bei er, sie, es wird a zu ä: der Bus hält.|
+Ihr alle [wäscht] eure Turnsachen bitte gleich nach dem Training.|wascht|waschst|wäschst|Bei ihr bleibt das a: ihr wascht.|
+Lässt du mich bitte kurz an die Nähmaschine?|-|||Der Satz ist richtig. Bei du wird a zu ä: du lässt.
+Morgen [verkäuft] unsere Klasse beim Schulfest selbst genähte Taschen.|verkauft|verkaufst|verkäufst|Das Verb verkaufen ändert sich nicht: unsere Klasse verkauft.|
+Mein Onkel [tragt] schon die Skier zum Auto. Wir fahren gleich los.|trägt|trägst|tragst|Bei er, sie, es wird a zu ä: mein Onkel trägt.|
+Am Sonntag esst ihr bei uns. Meine Mutter macht Schnitzel.|-|||Der Satz ist richtig. Bei ihr bleibt das e: ihr esst.
+Morgen [gebt] uns der Klassenvorstand den neuen Stundenplan.|gibt|gibst|gebst|Bei er, sie, es wird e zu i: der Klassenvorstand gibt.|
+Mein kleiner Bruder vergisst fast jeden Tag sein Turnsackerl.|-|||Der Satz ist richtig. Bei er, sie, es wird e zu i: er vergisst.
+Ihr zwei [spricht] gerade sehr laut. Nebenan schreibt eine andere Klasse eine Schularbeit.|sprecht|sprechst|sprichst|Bei ihr bleibt das e: ihr sprecht.|
+Morgen [empfehlt] uns die Professorin ein spannendes Buch für die Ferien.|empfiehlt|empfiehlst|empfehlst|Bei er, sie, es wird e zu ie: die Professorin empfiehlt.|`},
+ {stage:66, kind:"cloze", hint:"würde oder könnte: Welche Form passt?", data:`Wenn ich ein eigenes Zimmer hätte, {_} ich dort eine Nähmaschine aufstellen.|werden|würde|würden|werde|Nach wenn mit hätte: ich würde. Der Infinitiv steht am Ende (würde … aufstellen).|werden
+Wenn du nicht so lange am Handy wärst, {_} du früher einschlafen.|können|könntest|kann|kannst|Nach wenn mit wäre (du wärst): du könntest. Der Infinitiv steht am Ende (könntest … einschlafen).|könnte
+Wenn die Nachbarn bessere Fenster hätten, {_} sie nachts ruhig schlafen.|können|könnten|können|könntest|Nach wenn mit hätte: sie (die Nachbarn, Plural) könnten. Der Infinitiv steht am Ende (könnten … schlafen).|kannst
+Wenn du ein Jahr lang frei hättest, wohin {_} du reisen?|werden|würdest|werdet|würdet|Nach wenn mit hätte: du würdest. Der Infinitiv steht am Ende (würdest … reisen).|wirst
+Es wäre besser, wenn ihr eure Jacken an die Garderobe hängen {_}.|werden|würdet|würden|würdest|Ein Rat mit „Es wäre besser, wenn …“: ihr würdet. Im wenn-Satz steht würdet ganz am Ende.|werden
+Wenn ich schon achtzehn wäre, {_} ich dich mit dem Auto abholen.|können|könnte|kann|können|Nach wenn mit wäre: ich könnte. Der Infinitiv steht am Ende (könnte … abholen).|könnten
+Morgen musst du um fünf Uhr aufstehen. An deiner Stelle {_} ich heute Abend nicht mehr fortgehen.|werden|würde|werde|würdest|Ein Rat mit „An deiner Stelle“: ich würde. Der Infinitiv steht am Ende (würde … fortgehen).|wirst
+Wenn Tobias heute kein Training hätte, {_} er zum Eislaufen mitkommen.|können|könnte|kannst|könntest|Nach wenn mit hätte: er könnte. Der Infinitiv steht am Ende (könnte … mitkommen).|kann
+Wenn wir einen Schlüssel für den Nähsaal hätten, {_} wir in der Pause weiternähen.|können|könnten|kann|könnte|Nach wenn mit hätte: wir könnten. Der Infinitiv steht am Ende (könnten … weiternähen).|können
+Es wäre schön, wenn du am Samstag zu meinem Geburtstagsfest kommen {_}.|werden|würdest|würde|werde|Ein Wunsch mit „Es wäre schön, wenn …“: du würdest. Im wenn-Satz steht würdest ganz am Ende.|würdet
+Wenn meine Freundinnen mehr Zeit hätten, {_} sie öfter mit mir trainieren.|werden|würden|wird|würde|Nach wenn mit hätte: sie (Plural) würden. Der Infinitiv steht am Ende (würden … trainieren).|werden
+Wenn du den Stoff schon hättest, {_} du heute mit dem Rock anfangen.|können|könntest|kannst|könnt|Nach wenn mit hätte: du könntest. Der Infinitiv steht am Ende (könntest … anfangen).|könntet
+Wenn ich Hannah wäre, {_} ich die kaputten Schuhe ins Geschäft zurückbringen.|werden|würde|werdet|werde|Ein Rat mit „Wenn ich Hannah wäre“: ich würde. Der Infinitiv steht am Ende (würde … zurückbringen).|würdet
+Wenn wir morgen keine Schularbeit hätten, {_} wir heute ins Kino gehen.|werden|würden|werdet|würdet|Nach wenn mit hätte: wir würden. Der Infinitiv steht am Ende (würden … gehen).|werden
+Wenn die Schule einen Basketballplatz hätte, {_} die Buben in jeder Pause spielen.|können|könnten|kannst|können|Nach wenn mit hätte: die Buben (Plural) könnten. Der Infinitiv steht am Ende (könnten … spielen).|könntest
+Wenn ich nicht so müde wäre, {_} ich noch eine Runde laufen gehen.|können|könnte|könntest|kannst|Nach wenn mit wäre: ich könnte. Der Infinitiv steht am Ende (könnte … laufen gehen).|kann`},
+ {stage:66, kind:"order", hint:"Welcher Satz ist richtig?", data:`Du solltest deine warme Jacke mitnehmen.|Du sollte deine warme Jacke mitnehmen.|Du sollte mitnehmen deine warme Jacke.|Für einen Rat: du solltest. Der Infinitiv steht am Ende (solltest … mitnehmen).
+Wenn Paul mehr Geld hätte, würde er sich ein Moped kaufen.|Wenn Paul mehr Geld hätte, wird er sich ein Moped kaufen.|Wenn Paul mehr Geld hätte, werde er sich kaufen ein Moped.|Nach wenn mit hätte: er würde. Der Infinitiv steht am Ende (würde … kaufen).
+Wenn Anna Zeit hätte, könnte sie mir beim Nähen helfen.|Wenn Anna Zeit hätte, kann sie mir beim Nähen helfen.|Wenn Anna Zeit hätte, können sie helfen mir beim Nähen.|Nach wenn mit hätte: sie könnte. Der Infinitiv steht am Ende (könnte … helfen).
+Ich sollte mir eine neue Schere besorgen.|Ich solltest mir eine neue Schere besorgen.|Ich solltest besorgen mir eine neue Schere.|Für einen Rat: ich sollte. Der Infinitiv steht am Ende (sollte … besorgen).
+Ich würde dir die blaue Bluse empfehlen.|Ich würdest dir die blaue Bluse empfehlen.|Ich würden empfehlen dir die blaue Bluse.|Für einen Rat: ich würde. Der Infinitiv steht am Ende (würde … empfehlen).
+Man sollte Pullover aus Wolle kalt waschen.|Man solltest Pullover aus Wolle kalt waschen.|Man solltest waschen Pullover aus Wolle kalt.|Für einen Rat: man sollte. Der Infinitiv steht am Ende (sollte … waschen).
+Wenn Valentina Ferien hätte, könnte sie uns in Salzburg besuchen.|Wenn Valentina Ferien hätte, kann sie uns in Salzburg besuchen.|Wenn Valentina Ferien hätte, kann sie besuchen uns in Salzburg.|Nach wenn mit hätte: sie könnte. Der Infinitiv steht am Ende (könnte … besuchen).
+Wenn die Jacke eine Kapuze hätte, würde ich sie sofort nehmen.|Wenn die Jacke eine Kapuze hätte, werde ich sie sofort nehmen.|Wenn die Jacke eine Kapuze hätte, wird ich nehmen sie sofort.|Nach wenn mit hätte: ich würde. Der Infinitiv steht am Ende (würde … nehmen).
+Du könntest dir eine Tasche nähen.|Du könnte dir eine Tasche nähen.|Du könnte nähen dir eine Tasche.|Für einen Vorschlag: du könntest. Der Infinitiv steht am Ende (könntest … nähen).
+Wir sollten unserer Trainerin Bescheid sagen.|Wir sollte unserer Trainerin Bescheid sagen.|Wir solltet sagen unserer Trainerin Bescheid.|Für einen Rat: wir sollten. Der Infinitiv steht am Ende (sollten … Bescheid sagen).
+Felix sollte den Kassabon gut aufheben.|Felix solltest den Kassabon gut aufheben.|Felix sollten aufheben den Kassabon gut.|Für einen Rat: Felix sollte. Der Infinitiv steht am Ende (sollte … aufheben).
+Wenn Sarah eine Woche frei hätte, würde sie gern nach Rom fahren.|Wenn Sarah eine Woche frei hätte, wird sie gern nach Rom fahren.|Wenn Sarah eine Woche frei hätte, wird sie fahren gern nach Rom.|Nach wenn mit hätte: sie würde. Der Infinitiv steht am Ende (würde gern … fahren).
+Wenn unsere Nachbarin krank wäre, würden wir ihr die Einkäufe bringen.|Wenn unsere Nachbarin krank wäre, würde wir ihr die Einkäufe bringen.|Wenn unsere Nachbarin krank wäre, würde wir bringen ihr die Einkäufe.|Nach wenn mit wäre: wir würden. Der Infinitiv steht am Ende (würden … bringen).
+Wenn Jakob eine Kamera hätte, könnte er die Modeschau filmen.|Wenn Jakob eine Kamera hätte, kann er die Modeschau filmen.|Wenn Jakob eine Kamera hätte, könnten er filmen die Modeschau.|Nach wenn mit hätte: er könnte. Der Infinitiv steht am Ende (könnte … filmen).`},
+ {stage:67, kind:"cloze", hint:"Zwei Sätze verbinden (Schriftsprache): Welches Wort passt?", data:`Elias geht heute nicht ins Training, {_} er hat sich am Knie verletzt.|(deshalb, weil oder denn?)|denn|weil|deshalb|Nach denn bleibt die Stellung wie im normalen Satz: denn er hat sich am Knie verletzt.
+Am Freitag fällt Turnen aus. {_} dürfen wir eine Stunde früher heimgehen.|(weil, deshalb oder denn?)|Deshalb|Weil|Denn|Steht deshalb vorne, kommt das Verb direkt danach: Deshalb dürfen wir früher heimgehen.
+Am Montag war ich krank. {_} ich gefehlt habe, muss ich die Schularbeit nachschreiben.|(deshalb, denn oder weil?)|Weil|Deshalb|Denn|Nach weil steht das Verb am Ende: Weil ich gefehlt habe, …
+Jonas ist ohne Jacke aus dem Haus gegangen, {_} es draußen eiskalt war.|(aber, obwohl oder außerdem?)|obwohl|außerdem|aber|Nach obwohl steht das Verb am Ende: obwohl es draußen eiskalt war.
+Der Rock im Schaufenster war ziemlich teuer. {_} hat Sophie ihn sofort gekauft.|(trotzdem, obwohl oder aber?)|Trotzdem|Obwohl|Aber|Steht trotzdem vorne, kommt das Verb direkt danach: Trotzdem hat Sophie ihn gekauft.
+Valentina nimmt heute den Bus, {_} ihr Fahrrad ist seit gestern kaputt.|(denn, obwohl oder deshalb?)|denn|obwohl|deshalb|Nach denn bleibt die Stellung wie im normalen Satz: denn ihr Fahrrad ist kaputt.
+Unsere Professorin hat gesagt, {_} wir den Entwurf erst am Freitag abgeben müssen.|(deshalb, dass oder denn?)|dass|denn|deshalb|Nach dass steht das Verb am Ende: dass wir den Entwurf abgeben müssen.
+Die neue Nähmaschine ist sehr leise. {_} näht sie dicken Stoff ohne Probleme.|(denn, obwohl oder außerdem?)|Außerdem|Obwohl|Denn|Steht außerdem vorne, kommt das Verb direkt danach: Außerdem näht sie …
+Ich komme gern zu deiner Party. {_} ich kann erst um neun Uhr dort sein.|(weil, aber oder deshalb?)|Aber|Weil|Deshalb|Nach aber bleibt die Stellung wie im normalen Satz: Aber ich kann erst um neun Uhr dort sein.
+Ich schreibe mir alle Termine in den Kalender, {_} ich nichts vergesse.|(damit, außerdem oder denn?)|damit|außerdem|denn|Nach damit steht das Verb am Ende: damit ich nichts vergesse.
+Moritz hat in der Nacht kaum geschlafen. {_} hat er beim Match zwei Tore geschossen.|(trotzdem, denn oder weil?)|Trotzdem|Weil|Denn|Steht trotzdem vorne, kommt das Verb direkt danach: Trotzdem hat er zwei Tore geschossen.
+Morgen haben wir eine Schularbeit in Mathe. {_} lerne ich heute den ganzen Nachmittag.|(aber, weil oder deshalb?)|Deshalb|Weil|Aber|Steht deshalb vorne, kommt das Verb direkt danach: Deshalb lerne ich heute den ganzen Nachmittag.`},
+ {stage:67, kind:"fehler", hint:"Fehlerjagd (Schriftsprache): Tippe auf das falsche Wort.", data:`Ich habe heute zwei Pullover angezogen, [deshalb] es draußen so kalt ist.|weil|denn|trotzdem|Das Verb steht am Ende, und es ist ein Grund: weil es draußen so kalt ist.|da
+Der Zug hatte eine Stunde Verspätung. Deshalb haben wir den Anschluss in Wien verpasst.|-|||Der Satz ist richtig. Steht deshalb vorne, kommt das Verb direkt danach: Deshalb haben wir …
+Paula zieht heute ihre alten Turnschuhe an, [trotzdem] die neuen sind noch nass.|denn|weil|obwohl|Die Stellung ist wie im normalen Satz, und es ist ein Grund: denn die neuen sind noch nass.|und
+Es hat die ganze Nacht geschneit. [Weil] kommt der Bus heute leider später.|Deshalb|Denn|Obwohl|Das Verb kommt direkt danach, und es ist eine Folge: Deshalb kommt der Bus heute leider später.|Darum;Deswegen;Daher;Also;Dadurch;Somit;Folglich
+Wir gehen heute im See schwimmen, [deshalb] das Wasser nur achtzehn Grad hat.|obwohl|denn|aber|Das Verb steht am Ende, und es ist ein Gegensatz: obwohl das Wasser nur achtzehn Grad hat.|obgleich;wenngleich;obschon;wobei;auch wenn;selbst wenn;wenn auch
+Lena kauft ihre Stoffe am liebsten am Markt, denn dort sind sie billiger.|-|||Der Satz ist richtig. Nach denn bleibt die Stellung wie im normalen Satz: denn dort sind sie billiger.
+Unsere Schulbibliothek hat viele Comics. [Weil] kann man dort Filme ausleihen.|Außerdem|Denn|Obwohl|Das Verb kommt direkt danach, und es ist noch ein Punkt: Außerdem kann man dort Filme ausleihen.|Zudem;Zusätzlich;Weiters;Ferner;Überdies;Obendrein;Daneben;Darüber hinaus;Des Weiteren;Auch
+Sophie bleibt heute zu Hause, [trotzdem] sie seit gestern hohes Fieber hat.|weil|außerdem|aber|Das Verb steht am Ende, und es ist ein Grund: weil sie seit gestern hohes Fieber hat.|da;zumal
+Tobias nimmt immer eine Jause mit, weil er in der Pause oft Hunger hat.|-|||Der Satz ist richtig. Nach weil steht das Verb am Ende: weil er in der Pause oft Hunger hat.
+Der Film hatte schlechte Kritiken. [Obwohl] hat er uns allen sehr gut gefallen.|Trotzdem|Aber|Weil|Das Verb kommt direkt danach, und es ist ein Gegensatz: Trotzdem hat er uns allen sehr gut gefallen.|Dennoch;Jedoch;Allerdings;Dabei;Nichtsdestotrotz`},
+ {stage:67, kind:"order", hint:"Schriftsprache: Welcher Satz ist richtig?", data:`Das Kino ist heute ausverkauft. Deshalb gehen wir ins Café.|Das Kino ist heute ausverkauft. Deshalb wir gehen ins Café.|Das Kino ist heute ausverkauft. Weil wir gehen ins Café.|Steht deshalb vorne, kommt das Verb direkt danach: Deshalb gehen wir ins Café.
+Laura ist sehr kreativ. Zum Beispiel zeichnet sie gern.|Laura ist sehr kreativ. Zum Beispiel, sie zeichnet gern.|Laura ist sehr kreativ. Zum Beispiel sie zeichnet gern.|Nach Zum Beispiel kommt sofort das Verb: Zum Beispiel zeichnet sie gern. Am Satzanfang steht Zum Beispiel ohne Komma.
+Anna hat Halsweh. Trotzdem geht sie in die Schule.|Anna hat Halsweh. Obwohl geht sie in die Schule.|Anna hat Halsweh. Obwohl sie geht in die Schule.|Hier passt trotzdem, und das Verb kommt direkt danach: Trotzdem geht sie in die Schule.
+Paul geht früh schlafen, weil er müde ist.|Paul geht früh schlafen, weil er ist müde.|Paul geht früh schlafen, weil ist er müde.|Nach weil steht das Verb am Ende: weil er müde ist.
+Der Pullover ist warm. Außerdem kratzt er nicht.|Der Pullover ist warm. Außerdem er kratzt nicht.|Der Pullover ist warm. Außerdem er nicht kratzt.|Steht außerdem vorne, kommt das Verb direkt danach: Außerdem kratzt er nicht.
+Mein Handy war leer. Deshalb konnte ich dich nicht anrufen.|Mein Handy war leer. Weil konnte ich dich nicht anrufen.|Mein Handy war leer. Weil ich konnte dich nicht anrufen.|Hier passt deshalb, und das Verb kommt direkt danach: Deshalb konnte ich dich nicht anrufen.
+Simon spart sein Taschengeld, weil er neue Kopfhörer kaufen will.|Simon spart sein Taschengeld, weil er will neue Kopfhörer kaufen.|Simon spart sein Taschengeld, weil will er neue Kopfhörer kaufen.|Nach weil steht das Verb am Ende: weil er neue Kopfhörer kaufen will.
+Unser Hund kann viele Tricks. Zum Beispiel holt er die Zeitung.|Unser Hund kann viele Tricks. Zum Beispiel, er holt die Zeitung.|Unser Hund kann viele Tricks. Zum Beispiel er die Zeitung holt.|Nach Zum Beispiel kommt sofort das Verb: Zum Beispiel holt er die Zeitung. Am Satzanfang steht Zum Beispiel ohne Komma.`},
+ {stage:68, kind:"cloze", hint:"Wendungen für den Leserbrief: Welches Wort passt?", data:`Ihr Beitrag {_} den Sorgen vieler Eltern war sehr ehrlich.||zu|auf|über|Ein Beitrag zu + Dativ: Ihr Beitrag zu den Sorgen vieler Eltern.|an
+Der Verfasser des Artikels kennt das Problem gut. Ich stimme {_} in allen Punkten zu.|er|ihm|ihn|er|Nach „Ich stimme … zu“ kommt der Dativ: er → ihm.|sie|dem
+Am Abend fahren die Busse zu selten. {_} Meinung nach braucht unser Bezirk einen Nachtbus.|ich|Meiner|Meine|Mein|Die feste Wendung heißt „Meiner Meinung nach“. Danach kommt sofort das Verb.|Meinen
+In Ihrem Artikel geht es {_} die Sicherheit im Stadtpark.||um|über|von|Es heißt „es geht um“ mit Akkusativ: Es geht um die Sicherheit.|an
+Vor der Volksschule fehlt eine Ampel. Die Stadt sollte eine aufstellen, {_} die Kinder sicher über die Straße kommen.||damit|das|weil|Für ein Ziel (wozu?) steht damit: …, damit die Kinder sicher über die Straße kommen.|dass|sodass;so dass
+Ihr Artikel {_} den Unfall vor dem Hauptbahnhof beschreibt alles sehr genau.||über|zu|auf|Ein Artikel über + Akkusativ: über den Unfall.|an
+Die Autorin findet die neuen Radwege zu schmal. Ich bin auch {_} Meinung, dass sie breiter sein sollten.||der|die|meiner|Die feste Wendung heißt „Ich bin der Meinung, dass …“.|den|Ihrer;seiner;deiner;eurer;dieser
+Ich beziehe mich {_} Ihren Beitrag zum Thema Schulbuffet.||auf|über|an|Es heißt „sich beziehen auf“ mit Akkusativ: Ich beziehe mich auf Ihren Beitrag.|zu
+Seit März fährt der Bus auch am Sonntag. Viele ältere Menschen freuen sich sehr {_} diese Verbesserung.||über|auf|an|„Sich freuen über“: Es ist schon da (seit März), also über diese Verbesserung.|für
+Viele Eltern finden, {_} die Kreuzung vor der Schule zu gefährlich ist.||dass|das|damit|Nach finden, glauben, hoffen kommt dass: Viele Eltern finden, dass …|weil
+In Ihrem Beitrag {_} den Wünschen der Jugendlichen fehlt mir die Antwort der Stadt.||zu|über|auf|Ein Beitrag zu + Dativ: Ihr Beitrag zu den Wünschen der Jugendlichen.|an
+Nächsten Sommer öffnet das neue Freibad. Ich freue mich schon jetzt {_} den ersten Badetag.||auf|über|an|„Sich freuen auf“: Es kommt noch (nächsten Sommer), also auf den ersten Badetag.|für
+In einem Punkt stimme ich {_} Autor zu: Die Innenstadt braucht mehr Fahrradständer.||dem|den|der|Nach „Ich stimme … zu“ kommt der Dativ: der Autor → dem Autor.|des|diesem;Ihrem;unserem;einem;eurem
+Im Artikel auf Seite 5 geht es {_} den neuen Fahrplan der Straßenbahn.||um|von|über|Es heißt „es geht um“ mit Akkusativ: Es geht um den neuen Fahrplan.|zu
+In Ihrem Artikel {_} die Umfrage im Jugendzentrum stehen leider keine genauen Zahlen.||über|an|zu|Ein Artikel über + Akkusativ: über die Umfrage.|auf
+Wir hoffen sehr, {_} das Freibad auch im September offen bleibt.||dass|damit|das|Nach hoffen, glauben, finden kommt dass: Wir hoffen, dass …|weil
+Der Stadtpark ist am Abend sehr dunkel. {_} Meinung nach sollte die Stadt dort mehr Lampen aufstellen.|ich|Meiner|Mein|Meine|Die feste Wendung heißt „Meiner Meinung nach“. Danach kommt sofort das Verb.|Meinen
+Mit diesem Brief beziehe ich mich {_} Ihren Artikel über die neue Fahrradstraße.||auf|an|über|Es heißt „sich beziehen auf“ mit Akkusativ: Ich beziehe mich auf Ihren Artikel.|zu
+Sie haben unseren Schulgarten gestern in der Zeitung gelobt. Wir freuen uns sehr {_} Ihre freundlichen Worte.||über|auf|für|„Sich freuen über“: Es ist schon da (gestern), also über Ihre freundlichen Worte.|an
+Im Stadtpark sind mehr Mistkübel nötig, {_} der Müll nicht am Boden landet.||damit|weil|das|Für ein Ziel (wozu?) steht damit: …, damit der Müll nicht am Boden landet.|dass|sodass;so dass
+Das Jugendzentrum hat nur zwei Räume. Ich bin {_} Meinung, dass es größer sein sollte.||der|meiner|die|Die feste Wendung heißt „Ich bin der Meinung, dass …“.|den|Ihrer;seiner;deiner;eurer;dieser
+Ihr Artikel {_} den Stromausfall in der Innenstadt hat viele Fragen beantwortet.||über|an|auf|Ein Artikel über + Akkusativ: über den Stromausfall.|zu
+In der Reportage von gestern geht es {_} die Spielplätze in unserem Bezirk.||um|über|an|Es heißt „es geht um“ mit Akkusativ: Es geht um die Spielplätze.|auf
+Am Samstag gibt es beim Stadtfest ein Feuerwerk. Die Kinder freuen sich schon {_} den Abend.||auf|über|an|„Sich freuen auf“: Es kommt noch (am Samstag), also auf den Abend.|für
+Seit Herbst gibt es am Schulbuffet auch Suppe. Meine Klasse freut sich {_} das neue Angebot.||über|auf|an|„Sich freuen über“: Es ist schon da (seit Herbst), also über das neue Angebot.|für
+Ich stimme {_} Autorin nur zum Teil zu.||der|die|den|Nach „Ich stimme … zu“ kommt der Dativ: die Autorin → der Autorin.|dem|dieser;Ihrer;unserer;einer;eurer
+Unsere Turnprofessorin findet, {_} viele Jugendliche zu wenig Sport machen.||dass|damit|das|Nach finden, glauben, hoffen kommt dass: Unsere Turnprofessorin findet, dass …|weil
+Ich beziehe mich {_} einen Leserbrief, der am Freitag in Ihrer Zeitung erschienen ist.||auf|an|über|Es heißt „sich beziehen auf“ mit Akkusativ: Ich beziehe mich auf einen Leserbrief.|zu`},
+ {stage:68, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Ihr Beitrag [für] den Problemen an unserer Schule hat mich nachdenklich gemacht.|zu|auf|von|Ein Beitrag zu + Dativ: Ihr Beitrag zu den Problemen an unserer Schule.
+Viele Bänke im Park sind kaputt. Meiner Meinung nach muss die Stadt sie schnell reparieren.|-|||Der Satz ist richtig. Nach „Meiner Meinung nach“ kommt sofort das Verb: Meiner Meinung nach muss …
+Ab nächstem Sommer fährt ein Bus direkt zum Badesee. Viele Jugendliche freuen sich schon [über] die Ausflüge.|auf|an|für|„Sich freuen auf“: Es kommt noch (ab nächstem Sommer), also auf die Ausflüge.
+Der Radweg am Fluss braucht Lampen, [das] niemand im Dunkeln stürzt.|damit|dass|weil|Für ein Ziel (wozu?) steht damit: Lampen, damit niemand im Dunkeln stürzt.|sodass;so dass
+Sie haben das Problem gut beschrieben. Trotzdem stimme ich [Sie] nicht in allen Punkten zu.|Ihnen|Ihren|Ihre|Nach „Ich stimme … zu“ kommt der Dativ: Sie → Ihnen.
+Ihr Artikel [auf] den Hagelsturm vom Montag war spannend zu lesen.|über|zu|an|Ein Artikel über + Akkusativ: über den Hagelsturm.
+Auf dem Spielplatz sollten mehr Bäume stehen, damit die Kinder Schatten haben.|-|||Der Satz ist richtig. Für ein Ziel (wozu?) steht damit: mehr Bäume, damit die Kinder Schatten haben.
+Im Leserbrief einer Schülerin geht es [von] die neue Hundezone am Stadtrand.|um|über|an|Es heißt „es geht um“ mit Akkusativ: Es geht um die neue Hundezone.
+Ich beziehe mich [an] Ihren Bericht über den Lärm in der Altstadt.|auf|über|zu|Es heißt „sich beziehen auf“ mit Akkusativ: Ich beziehe mich auf Ihren Bericht.
+Seit Oktober gibt es im Park einen Basketballplatz. Die Jugendlichen aus dem Bezirk freuen sich über den neuen Treffpunkt.|-|||Der Satz ist richtig. „Sich freuen über“: Es ist schon da (seit Oktober), also über den neuen Treffpunkt.
+Die Stadt sollte die Gehsteige im Winter öfter räumen, [dass] niemand ausrutscht.|damit|das|weil|Für ein Ziel (wozu?) steht damit: …, damit niemand ausrutscht.|sodass;so dass
+Ich bin [die] Meinung, dass die Stadt mehr Trinkbrunnen aufstellen sollte.|der|meiner|den|Die feste Wendung heißt „Ich bin der Meinung, dass …“.|Ihrer;seiner;deiner;eurer;dieser`},
+ {stage:69, kind:"cloze", hint:"Welches Wort passt?", data:`Meine Oma fragt am Telefon, {_} ich schon gegessen habe. Ja, gerade eben.||ob|dass|wenn|Ja/Nein-Frage (Hast du schon gegessen?) → ob: ob ich schon gegessen habe.
+Unsere Klasse macht im Mai einen Ausflug. Weiß schon jemand, {_} wir fahren? Nach Wien oder nach Linz?||wohin|wann|ob|Frage mit wohin (Wohin fahren wir?): wohin bleibt. Das Verb steht am Ende.
+Unser Klassenvorstand ist krank. Morgen erfahren wir, {_} ihn vertritt.||wer|wen|ob|Frage mit wer (Wer vertritt ihn?): wer bleibt. Das Verb steht am Ende.
+Mein Bruder hat sich das Bein gebrochen. Ich hoffe, {_} er bald wieder Fußball spielen kann.||dass|ob|wenn|Nach hoffen steht dass: dass er bald wieder Fußball spielen kann.
+Ich weiß nicht, {_} heute noch ein Bus zum Bahnhof fährt. Wenn nicht, nehme ich ein Taxi.||ob|dass|wenn|Ja/Nein-Frage (Fährt heute noch ein Bus?) → ob: ob heute noch ein Bus fährt.
+Leonie war gestern noch fröhlich. Heute sagt sie kein Wort. Ich frage mich, {_} sie so still ist.||warum|wann|ob|Frage mit warum (Warum ist sie so still?): warum bleibt. Das Verb steht am Ende.||wieso;weshalb;weswegen
+Ich habe lange geübt. Jetzt bin ich sicher, {_} ich eine gerade Naht schaffe.||dass|ob|wenn|„Ich bin sicher“ ist eine Meinung, also dass: dass ich eine gerade Naht schaffe.
+Jana probiert ein rotes Kleid an und fragt, {_} es zu kurz ist. Ich sage: Nein, es passt genau.||ob|dass|wenn|Ja/Nein-Frage (Ist es zu kurz?) → ob: ob es zu kurz ist.
+Am Freitag ist die Modeschau. Ich überlege schon die ganze Woche, {_} ich anziehen soll.||was|wie|ob|Frage mit was (Was soll ich anziehen?): was bleibt. Ganz am Ende steht soll.
+Kannst du mir sagen, {_} Geld ich für den Tag in Wien brauche? Reichen 30 Euro?||wie viel|welches|ob|Frage mit wie viel (Wie viel Geld brauche ich?): wie viel bleibt. Das Verb steht am Ende.
+Simon war gestern krank. Weißt du, {_} er heute mitspielen darf oder nicht?||ob|dass|wenn|Ja/Nein-Frage (Darf er mitspielen?) → ob: ob er heute mitspielen darf oder nicht.
+Unser Team hat diese Saison jedes Spiel gewonnen. Ich glaube, {_} wir auch das Finale schaffen.||dass|ob|wenn|Nach glauben steht dass: dass wir auch das Finale schaffen.
+Mein Reißverschluss ist kaputt. Die Schneiderin zeigt mir Schritt für Schritt, {_} ich ihn reparieren kann.||wie|was|ob|Frage mit wie (Wie kann ich ihn reparieren?): wie bleibt. Ganz am Ende steht kann.
+Am Samstag gibt es einen Flohmarkt. Ich weiß aber nicht, {_} er ist. Am Hauptplatz?||wo|wohin|ob|Frage mit wo (Wo ist er?): wo bleibt. Das Verb steht am Ende.
+Die Jacke ist im Abverkauf. Ich kann mich nicht entscheiden, {_} ich sie nehme oder nicht.||ob|dass|wenn|Ja/Nein-Frage (Nehme ich sie?) → ob: ob ich sie nehme oder nicht.
+Meine Mutter fragt mich, {_} die Schularbeit morgen beginnt. Ich sage: um Viertel vor acht.||wann|wo|wenn|Frage mit wann (Wann beginnt die Schularbeit?): wann bleibt. Das Verb steht am Ende.||um wie viel Uhr;um welche Uhrzeit;um welche Zeit;zu welcher Uhrzeit;zu welcher Zeit
+Felix kommt oft zu spät zum Training. Seine Freunde finden, {_} er pünktlicher sein sollte.||dass|ob|wenn|Nach finden steht dass: dass er pünktlicher sein sollte.
+Die Ärztin fragt, {_} mir der Kopf noch wehtut. Nein, schon lange nicht mehr.||ob|dass|wenn|Ja/Nein-Frage (Tut der Kopf noch weh?) → ob: ob mir der Kopf noch wehtut.`},
+ {stage:69, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Die Trainerin will wissen, [wenn] du am Samstag beim Turnier dabei bist oder nicht.|ob|dass|wann|Ja/Nein-Frage (Bist du dabei oder nicht?) → ob.|
+Mein Opa [glaubt], ob ich am Wochenende zum Mittagessen komme oder nicht. Ich antworte: Ja, gern.|fragt|hofft|denkt|Mit ob kommt eine Ja/Nein-Frage, also fragen: Mein Opa fragt, ob …|will wissen;möchte wissen
+Kannst du mir sagen, wo ich hier Briefmarken bekomme?|-|||Der Satz ist richtig. Frage mit wo (Wo bekomme ich Briefmarken?): wo bleibt.
+Die Turnlehrerin fragt, [dass] alle ihr Turnsackerl dabeihaben oder nicht. Alle antworten mit Ja.|ob|wer|was|Ja/Nein-Frage (Habt ihr alle euer Turnsackerl dabei?) → ob.|
+Ich weiß nicht mehr, [wenn] Jana Geburtstag hat. Im März oder im April?|wann|als|was|Frage mit wann (Wann hat Jana Geburtstag?): wann bleibt.|
+Ich weiß nicht, ob ich den Saum mit der Hand nähen soll.|-|||Der Satz ist richtig. Ja/Nein-Frage (Soll ich den Saum mit der Hand nähen?) → ob.
+Die Kellnerin hat [gehofft], ob wir noch etwas trinken wollen oder nicht. Wir haben geantwortet: Nein, danke.|gefragt|geglaubt|gedacht|Mit ob kommt eine Ja/Nein-Frage, also fragen: Die Kellnerin hat gefragt, ob …|nachgefragt
+Eine Touristin fragt mich, [wohin] das Rathaus ist. Ich zeige ihr den Weg.|wo|wann|wie|Das Rathaus ist an einem Ort, also wo (Wo ist das Rathaus?): wo bleibt.|wie weit;wo genau`},
+ {stage:69, kind:"order", hint:"Welcher Satz ist richtig?", data:`Ich frage mich, ob man im Bus essen darf.|Ich frage mich, wenn darf man im Bus essen.|Ich frage mich, wenn man im Bus essen darf.|Ja/Nein-Frage → ob. Ganz hinten steht darf: ob man im Bus essen darf.
+Meine Schwester überlegt, ob sie den Rock kürzen soll.|Meine Schwester überlegt, ob sie den Rock soll kürzen.|Meine Schwester überlegt, wenn sie den Rock soll kürzen.|Ja/Nein-Frage → ob. Ganz hinten steht soll: ob sie den Rock kürzen soll.
+Ich verstehe nicht, wie diese Nähmaschine funktioniert.|Ich verstehe nicht, was diese Nähmaschine funktioniert.|Ich verstehe nicht, was funktioniert diese Nähmaschine.|Frage mit wie: wie bleibt. Das Verb steht am Ende: wie diese Nähmaschine funktioniert.
+Lena fragt, wo du am Samstag trainierst.|Lena fragt, wo trainierst du am Samstag.|Lena fragt, wohin trainierst du am Samstag.|Frage mit wo: wo bleibt. Das Verb steht am Ende: wo du am Samstag trainierst.
+Die Professorin fragt, ob jemand eine Schere hat.|Die Professorin fragt, dass jemand eine Schere hat.|Die Professorin fragt, dass hat jemand eine Schere.|Ja/Nein-Frage → ob. Das Verb steht am Ende: ob jemand eine Schere hat.
+Tobias hat vergessen, wann das Konzert beginnt.|Tobias hat vergessen, wenn das Konzert beginnt.|Tobias hat vergessen, wenn beginnt das Konzert.|Frage mit wann: wann bleibt. Das Verb steht am Ende: wann das Konzert beginnt.
+Es ist noch nicht klar, ob wir das Spiel gewinnen.|Es ist noch nicht klar, ob gewinnen wir das Spiel.|Es ist noch nicht klar, wenn gewinnen wir das Spiel.|Ja/Nein-Frage → ob. Das Verb steht am Ende: ob wir das Spiel gewinnen.
+Jakob weiß noch nicht, was er seiner Schwester schenkt.|Jakob weiß noch nicht, was schenkt er seiner Schwester.|Jakob weiß noch nicht, wenn schenkt er seiner Schwester.|Frage mit was: was bleibt. Das Verb steht am Ende: was er seiner Schwester schenkt.
+Keiner weiß, wer den Schlüssel mitgenommen hat.|Keiner weiß, wer hat den Schlüssel mitgenommen.|Keiner weiß, wen hat den Schlüssel mitgenommen.|Frage mit wer: wer bleibt. Ganz hinten steht hat: wer den Schlüssel mitgenommen hat.
+Paul ruft an und fragt, ob wir heute Zeit haben.|Paul ruft an und fragt, wenn wir heute Zeit haben.|Paul ruft an und fragt, wenn haben wir heute Zeit.|Ja/Nein-Frage → ob. Das Verb steht am Ende: ob wir heute Zeit haben.
+Sophie fragt, ob sie morgen mitkommen darf.|Sophie fragt, dass sie morgen mitkommen darf.|Sophie fragt, dass darf sie morgen mitkommen.|Ja/Nein-Frage → ob. Ganz hinten steht darf: ob sie morgen mitkommen darf.
+Die Nachbarin fragt, warum ihr so laut seid.|Die Nachbarin fragt, warum seid ihr so laut.|Die Nachbarin fragt, wofür seid ihr so laut.|Frage mit warum: warum bleibt. Das Verb steht am Ende: warum ihr so laut seid.
+Die Verkäuferin fragt, welche Größe ich brauche.|Die Verkäuferin fragt, welche Größe brauche ich.|Die Verkäuferin fragt, was für eine Größe brauche ich.|Frage mit welche: welche bleibt. Das Verb steht am Ende: welche Größe ich brauche.
+Ich weiß nicht, ob wir die Hose umtauschen können.|Ich weiß nicht, ob können wir die Hose umtauschen.|Ich weiß nicht, wenn können wir die Hose umtauschen.|Ja/Nein-Frage → ob. Ganz hinten steht können: ob wir die Hose umtauschen können.`}];
 // Fehlerjagd (kind "fehler", Lois 2026-12-15): Zeile "Satz mit [falschem Wort]|Korrektur|falsch2|falsch3|Erklaerung|weitere richtige Korrekturen a;b"
 // oder richtiger Satz "Satz ohne Klammern|-|||Erklaerung". Schritt 1: falsches Wort antippen oder "Der Satz ist richtig". Schritt 2: verbessern (Auswahl, ab Box 3 tippen).
 const FEHLER_OK="Der Satz ist richtig.";
