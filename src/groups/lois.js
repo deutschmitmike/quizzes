@@ -19,6 +19,7 @@ const GROUP={
  ],
  "allowSkip": false,
  "extraRounds": false,
+ "stapeln": true,
  "praise": [
   "Richtig."
  ],

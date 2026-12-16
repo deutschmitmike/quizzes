@@ -558,7 +558,7 @@ const ADJ_LEAD={nom:["Das ist"], akk:["Ich sehe"], dat:["Hier ist ein Bild mit"]
 
 const PAKK_WHO=["Elinor"], PAKK_VERB=["sieht"];
 
-const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-16-2"});
+const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-16-3"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -5532,6 +5532,13 @@ function startPhase(){ if(!CFG.startNur||CFG.teacher) return null;   // startNur
 function rundeSetzen(){ const ab=CFG.roundFullAb?Math.floor(Date.UTC(+CFG.roundFullAb.slice(0,4),+CFG.roundFullAb.slice(5,7)-1,+CFG.roundFullAb.slice(8,10))/86400000):null;   // roundFullAb: ab diesem Datum volle Runde (sonst nach Uebungstagen)
   const voll=ab!=null ? today()>=ab : ((S&&S.streak)||0)>=RUNDE_START_TAGE, pn=CFG.rundeProName&&S&&CFG.rundeProName[S.playerName], r=voll?(pn||RUNDE_VOLL):RUNDE_START; MAX_SESSION=r[0]; NEW_PER_DAY=NEW_PER_SESSION=r[1]; TARGET_SESSION=r[2];   // rundeProName: volle Runde fuer einzelne Kinder anders (Olivia 35, Mike 2026-11-01)
   if(!((S&&S.streak)||0)) NEW_PER_DAY=NEW_PER_SESSION=MAX_SESSION; }   // allererster Uebungstag: noch nichts zu wiederholen -> volle Runde aus neuen Karten
+let NACHHOL=0, NACHHOL_TAGE=0;   // stapeln im Steckbrief (Lois, Mike 2026-12-16): Karten verpasster Tage kommen zur naechsten Runde dazu
+function stapelSetzen(){ NACHHOL=0; NACHHOL_TAGE=0; if(!CFG.stapeln||!S||S.lastDay==null) return; const t=today(); if(S.lastDay>=t-1) return;
+  const r=[MAX_SESSION,NEW_PER_SESSION,TARGET_SESSION], pro={};
+  for(const id in S.cards){ const l=S.cards[id].last; if(l>S.lastDay&&l<t) pro[l]=(pro[l]||0)+1; }   // an einem Tag ohne fertige Runde schon geuebte Karten zaehlen ab
+  for(let d=S.lastDay+1; d<t; d++){ const fehlt=Math.max(0,r[0]-(pro[d]||0)); if(fehlt){ NACHHOL+=fehlt; NACHHOL_TAGE++; } }
+  if(!NACHHOL) return;
+  MAX_SESSION=TARGET_SESSION=r[0]+NACHHOL; NEW_PER_DAY=NEW_PER_SESSION=MAX_SESSION; }   // Wiederholungen zuerst, den Rest fuellen neue Karten, damit die Runde wirklich so gross ist wie angesagt
 const DEFAULTS={streak:0,best:0,lastDay:null,points:0,unlocked:1,mute:false,freeze:0,crittersSeen:1};
 function fresh(){return Object.assign({cards:{},seenIntro:{},medals:[],wordMedals:[],stats:{attempts:0,firstRight:0},playerName:"",playerId:Math.random().toString(36).slice(2,9)},DEFAULTS);}
 // ===== Rangliste: hier deine Firebase Realtime Database URL eintragen (mit Schrägstrich am Ende), sonst bleibt die Rangliste aus =====
@@ -6173,7 +6180,7 @@ function startStageTest(stage){   // Lehrerversion: 20 Karten NUR aus dieser Stu
 let stufenTest=false;   // Lehrer-Stufentest: keine Tagesrunde, Serie und gemerkte Runde bleiben
 function startDaily(){ if(!EXTRA_ROUNDS && S.lastDay===today()) return; startSession(); }   // immer die Hauptrunde (der/die/das): konsistent, mit Bildern, Sternen, aktiver Korrektur & SRS. Mini-Spiele entfernt (für Kinder zu wechselhaft/frustig)
 function startSession(mode){
-  const t=today(); rundeSetzen();
+  const t=today(); rundeSetzen(); if(mode!=="hard") stapelSetzen();
   const R=S.resume;
   stufenTest=false;
   if(mode!=="hard" && R && R.day===t && R.ids && R.ids.length){   // abgebrochene Runde fortsetzen (auch mit Extrarunden: sonst liessen sich schwere Karten wegklicken)
@@ -6516,7 +6523,7 @@ function finishSession(){
 function show(id){["welcome","home","play","done","data"].forEach(s=>document.getElementById(s).classList.toggle("on",s===id));
   if(id==="home")renderHome(); if(id==="data")renderData(); if(id==="welcome")setMascot("welMascot","happy");}
 function renderHome(){
-  rundeSetzen();
+  rundeSetzen(); stapelSetzen();
   document.getElementById("streakN").textContent=S.streak;
   document.getElementById("pointsN").textContent=S.points;
   document.getElementById("streakFlame").innerHTML=FLAME;
@@ -6558,7 +6565,7 @@ function renderHome(){
     document.getElementById("homeSub").textContent="Heute geschafft! Komm morgen wieder."; if(EXTRA_ROUNDS){ sb.style.display=""; sb.textContent="Nochmal üben (freiwillig)"; } else sb.style.display="none";
   } else {
     const wdh = Math.min(due,MAX_SESSION);
-    document.getElementById("homeSub").textContent="";
+    document.getElementById("homeSub").textContent=NACHHOL?("Heute "+MAX_SESSION+" Karten. "+NACHHOL+" davon sind "+(NACHHOL_TAGE===1&&S.lastDay===t-2?"von gestern.":"von den Tagen ohne Übung.")):"";   // stapeln (Lois)
     sb.style.display=""; sb.textContent=(S.resume&&S.resume.day===t&&S.resume.ids&&S.resume.ids.length)?"Runde fortsetzen":"Heute üben";
   }
   const lastSt=MAX_STAGE;
