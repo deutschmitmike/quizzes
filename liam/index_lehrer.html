@@ -349,6 +349,10 @@ const GROUP={
    "Bericht"
   ],
   [
+   84,
+   "Verben mit Dativ"
+  ],
+  [
    85,
    "mich oder mir? ihn oder ihm?"
   ],
@@ -361,8 +365,36 @@ const GROUP={
    "Wo? Wohin?"
   ],
   [
+   88,
+   "Genitiv"
+  ],
+  [
+   89,
+   "Sätze mit der, den, dem"
+  ],
+  [
+   90,
+   "Sätze verbinden"
+  ],
+  [
+   91,
+   "Plusquamperfekt"
+  ],
+  [
+   92,
+   "würde, wäre, hätte"
+  ],
+  [
    93,
    "das oder dass"
+  ],
+  [
+   94,
+   "Komma"
+  ],
+  [
+   95,
+   "Nomen aus Verben"
   ]
  ],
  "zh": false,
@@ -439,6 +471,11 @@ const GROUP={
   ],
   [
    [
+    84
+   ]
+  ],
+  [
+   [
     85
    ]
   ],
@@ -454,11 +491,54 @@ const GROUP={
   ],
   [
    [
+    88
+   ]
+  ],
+  [
+   [
+    89
+   ]
+  ],
+  [
+   [
+    90
+   ]
+  ],
+  [
+   [
+    91
+   ]
+  ],
+  [
+   [
+    92
+   ]
+  ],
+  [
+   [
     93
+   ]
+  ],
+  [
+   [
+    94
+   ]
+  ],
+  [
+   [
+    95
    ]
   ]
  ],
  "topicWeights": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
   2,
   2,
   2,
@@ -670,10 +750,18 @@ const STAGES=[   // Liam (Mike 2026-12-17): Themen aus seinem Fehlerbild und den
  {id:81,name:"Satzzeichen",desc:"Punkt, wörtliche Rede, Komma beim als-Satz"},
  {id:82,name:"Groß oder klein",desc:"der Ball, beim Laufen, schnell, Liebe Oma, wie geht es dir?"},
  {id:83,name:"Bericht",desc:"fand statt, nahm teil, Anschließend …, bevor, nachdem"},
+ {id:84,name:"Verben mit Dativ",desc:"Ich helfe dem Trainer. Ich gebe dem Kind den Ball."},
  {id:85,name:"mich oder mir? ihn oder ihm?",desc:"für dich, mit dir, Ich sehe ihn. Ich helfe ihm."},
  {id:86,name:"Artikel und Endungen",desc:"der Ball, den Ball, mit dem Ball, mit den Bällen"},
  {id:87,name:"Wo? Wohin?",desc:"Das Buch liegt auf dem Tisch. Ich lege es auf den Tisch."},
- {id:93,name:"das oder dass",desc:"das Tor · das Tor, das wir schossen · Ich weiß, dass …"}
+ {id:88,name:"Genitiv",desc:"das Handy des Lehrers, wegen des Regens"},
+ {id:89,name:"Sätze mit der, den, dem",desc:"Das ist der Ball, den ich suche."},
+ {id:90,name:"Sätze verbinden",desc:"weil, obwohl, deshalb, trotzdem, damit, um … zu"},
+ {id:91,name:"Plusquamperfekt",desc:"Er hatte schon gegessen. Sie war schon gegangen."},
+ {id:92,name:"würde, wäre, hätte",desc:"Wenn ich Zeit hätte, würde ich mitspielen."},
+ {id:93,name:"das oder dass",desc:"das Tor · das Tor, das wir schossen · Ich weiß, dass …"},
+ {id:94,name:"Komma",desc:"Aufzählung, aber, weil, dass, der/die/das"},
+ {id:95,name:"Nomen aus Verben",desc:"suchen → die Suche, finden → der Fund"}
 ];
 const INTRO={   // kurz, in Zeilen (<br>), einfaches Deutsch; Beispiele hier kommen in keiner Karte vor
  70:"Das Verb passt immer zur Person. Frag: Wer macht es? Einer oder mehrere?<br>ich spiele, du spielst, er/sie/es spielt, wir spielen, ihr spielt, sie spielen<br>Einer: der Torwart, die Klasse, das Team, jeder, niemand → spielt, spielte<br>Mehrere: die Spieler, Ben und Ida, alle → spielen, spielten<br>Das gilt in jeder Zeit und bei jedem Verb: er hat, sie haben; er war, sie waren; er kam, sie kamen; er konnte, sie konnten.<br>Manche Verben ändern bei du und er den Vokal (a, e, i, o, u): ich fahre, du fährst, er fährt.<br>Die Zeitangabe zeigt die Zeit: jetzt, morgen → Präsens; gestern, letzte Woche → Präteritum.",
@@ -690,15 +778,23 @@ const INTRO={   // kurz, in Zeilen (<br>), einfaches Deutsch; Beispiele hier kom
  81:"Am Satzende steht ein Punkt, ein ? oder ein !.<br>Wer spricht, steht vorne: Doppelpunkt, dann „ … “: Mein Vater sagte: „Wir fahren gleich los.“<br>Der Punkt, das ? oder das ! steht dann in der Rede, vor “.<br>Wer spricht, steht hinten, die Rede endet ohne ? oder !: Am Ende der Rede steht kein Punkt. Nach „ … “ kommt ein Komma: „Wir fahren gleich los“, sagte mein Vater.<br>Wer spricht, steht hinten, die Rede endet mit ? oder !: ? oder ! bleibt. Nach „ … “ kommt ein Komma: „Fahren wir gleich los?“, fragte ich.<br>Der als-Satz hat immer Kommas: vorne → Komma danach, hinten → Komma davor, in der Mitte → davor und danach: Am Abend, als es dunkel wurde, gingen wir heim.<br>Bei weil und dass genauso: Wir blieben drinnen, weil es regnete.<br>Nach einer Zeitangabe am Satzanfang kommt kein Komma: Am Abend gingen wir heim. Folgt ein als-Satz, steht das Komma vor als.",
  82:"Groß: das erste Wort im Satz, Nomen und Namen: Unser Hund heißt Bello.<br>Nomen haben einen Artikel: der Hund, die Freude, das Buch. Auch ohne Artikel groß: zu Hause, viel Glück.<br>Merke: Nach beim, das, nach dem, zum, vom wird aus dem Verb ein Nomen und wird großgeschrieben: beim Kochen, das Singen, zum Malen.<br>Auch nach im, am, ein, kein und nach einem Adjektiv: im Laufen, ein lautes Schreien.<br>Adjektive werden Nomen nach etwas, nichts, viel, alles: etwas Neues, alles Gute. Auch nach das, wenn kein Nomen folgt: Das ist das Beste. Aber: das beste Spiel.<br>Klein: Verben und Adjektive im Satz, auch du, dich, dir, dein: Sie singt laut. Hast du Zeit? Im Brief darfst du Du und Dir auch groß schreiben.<br>Wörtliche Rede: Nach dem Doppelpunkt beginnt die Rede groß: Opa sagte: „Bald gibt es Kuchen.“<br>Steht der Sprecher hinten, geht es nach dem Komma klein weiter, auch nach ? oder !: „Bald gibt es Kuchen“, sagte Opa. „Wo bist du?“, rief Mama.<br>Im Brief steht nach der Anrede ein Komma. Danach geht es klein weiter, außer bei Nomen und Namen: Lieber Tom, danke für dein Paket.<br>Sie, Ihnen und Ihr für eine Person, die du siezt (Lehrerin, Trainer, fremde Erwachsene), schreibt man groß: Haben Sie morgen Zeit?<br>sie, ihnen und ihr für andere Personen bleiben klein: Meine Eltern sagen, sie kommen später.",
  83:"Ein Bericht ist sachlich und steht im Präteritum. Im Bericht stehen keine Gefühle, keine Wörter wie super, echt, total, zum Glück und keine wörtliche Rede.<br>Berichtssprache:<br>es gab ein Fest → das Fest fand statt<br>mitmachen → teilnehmen (nahm teil)<br>etwas kriegen → etwas erhalten (erhielt)<br>der Beste sein → siegen (siegte)<br>es war klar → es stand fest<br>Hallo sagen → begrüßen (begrüßte)<br>Weitere Berichtsverben: bestehen aus (bestand aus), feststehen (stand fest), vorstellen (stellte vor), vorlesen (las vor), bewerten (bewertete), messen (maß), entscheiden (entschied), beginnen (begann).<br>Das Verb passt zur Person: Einer (die Jury): bewertete. Mehrere (die Lehrer): bewerteten.<br>Satzanfänge im Bericht: Zunächst, Anschließend, Daraufhin, Danach, Zum Schluss, Am Ende. Für etwas Zusätzliches: Zudem. Dahinter kommt sofort das Verb: Anschließend sangen alle ein Lied.<br>bevor: Was nach bevor steht, passiert später. Wir aßen, bevor wir losfuhren. (Zuerst aßen wir. Dann fuhren wir los.)<br>nachdem: Was nach nachdem steht, ist schon fertig. Ganz hinten stehen das Partizip (die Form aus dem Perfekt) und hatte/war (Plusquamperfekt): Nachdem wir gegessen hatten, fuhren wir los.<br>hatte oder war: wie haben oder sein im Perfekt: Nachdem der Bus abgefahren war, gingen wir zu Fuß.<br>Nach bevor und nachdem steht das Verb am Ende. Nach danach kommt sofort das Verb: Wir aßen. Danach fuhren wir los.",
+ 84:"Manche Verben brauchen den Dativ (Wem?): Ich helfe meiner Oma. Das Fahrrad gehört dem Nachbarn.<br>Verben mit Dativ: helfen, danken, antworten, gratulieren, gefallen, gehören, passen, schmecken, fehlen, folgen, glauben, vertrauen, zuhören, zustimmen, begegnen, wehtun.<br>Bei gefallen, gehören, passen, schmecken, fehlen steht die Sache im Nominativ (Wer? Was?): Das Buch gefällt mir. Der Kuchen schmeckt dem Opa.<br>Viele Verben brauchen den Akkusativ (Wen? Was?): fragen, anrufen, besuchen, sehen, hören, suchen, treffen, brauchen, trösten. Ich frage den Lehrer. Ich besuche ihn.<br>Wörter für Personen im Akkusativ: mich, dich, ihn, sie, es, uns, euch, sie (Mehrzahl). Aber: Ich antworte dem Lehrer.<br>hören + Akkusativ: Ich höre den Trainer. zuhören + Dativ: Ich höre der Lehrerin zu.<br>Person und Sache in einem Satz (bei geben, schenken, zeigen, erklären, schicken, schreiben, bringen, kaufen, leihen, erzählen, sagen, empfehlen): Im Satz steht zuerst der Dativ (Person), dann der Akkusativ (Sache): Der Vater erklärt dem Sohn die Aufgabe. (Wem? dem Sohn. Was? die Aufgabe.)<br>Ist die Sache ein kleines Wort (es, ihn, sie), steht sie vor der Person: Ich gebe es dir. Ich leihe es meinem Bruder.<br>Dativ: dem / einem / meinem (bei Nomen mit der und das), der / einer / meiner (bei Nomen mit die), den + n am Nomen (Mehrzahl): Wir gratulieren den Siegern.<br>Wörter für Personen im Dativ: mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen (höflich, zu Sie): Das Spiel gefällt ihm.<br>Im Hinweis heißt m. der, f. die, n. das: (Trainer, m.) = der Trainer.",
  85:"Nominativ (Wer?) / Akkusativ (Wen?) / Dativ (Wem?)<br>ich / mich / mir<br>du / dich / dir<br>er / ihn / ihm<br>es / es / ihm<br>sie / sie / ihr<br>wir / uns / uns<br>ihr / euch / euch<br>sie (mehrere) / sie / ihnen<br>Sie (höflich, z. B. zu Lehrern) / Sie / Ihnen<br>Akkusativ nach für, ohne, gegen, um und nach Verben wie sehen, fragen, besuchen, anrufen, suchen, kennen, treffen, verstehen, abholen, einladen, mitnehmen: für dich, Ich rufe ihn an.<br>Dativ nach mit, bei, von, zu, aus, nach. Dativ auch nach Verben wie helfen, danken, antworten, glauben, gratulieren, gefallen, gehören, passen, zuhören, schmecken: mit mir, Das Rad gehört ihr.<br>Bei denken an und warten auf: Akkusativ: Ich denke an dich. Wir warten auf ihn.<br>Person und Sache in einem Satz (bei sagen, geben, zeigen, bringen, schenken, schicken, kaufen): Zuerst steht der Dativ (Person), dann der Akkusativ (Sache): Ich zeige dir den Weg.<br>Ist die Sache ein kleines Wort (es, ihn, sie), steht sie vor der Person: Ich gebe es dir. Ich gebe es dem Kind. Ich schicke sie dir.",
  86:"In der Klammer steht das Nomen, oft mit m., f., n. oder mit Artikel: (Ball, m.) = der Ball, (der Stuhl) = der Stuhl, (Tasche, f.) = die Tasche, (Heft, n.) = das Heft.<br>Nominativ (Wer? Was?): der / ein Ball, die / eine Tasche, das / ein Heft, die Bälle. Auch nach sein: Das ist der Trainer.<br>Akkusativ (Wen? Was?): den / einen Ball, die / eine Tasche, das / ein Heft, die Bälle. Nur bei der und ein (Ball) ändert sich der Artikel: der → den, ein → einen.<br>Dativ (Wem?): dem / einem Ball, der / einer Tasche, dem / einem Heft, den Bällen. In der Mehrzahl: den + n am Nomen. Endet das Nomen schon auf -n oder -s, kommt kein n dazu: den Mädchen, den Autos.<br>Genauso mein, dein, sein, unser, kein: Unser Ball ist weg. Ich suche meinen Ball. Mein Pulli liegt auf meiner Tasche.<br>Akkusativ nach haben, brauchen, sehen, es gibt und nach für, ohne, gegen, um, durch. Dativ nach mit, von, zu, bei, aus, nach, seit und nach helfen, danken, gehören, zuhören, folgen, gefallen: Ich höre dem Lehrer zu.<br>Bei geben und schenken: Wem? Dativ. Was? Akkusativ: Ich schenke meiner Schwester eine Kette.<br>Vor dem Nomen steht nur ein Artikel: mit dem Ball. Falsch: mit dem den Ball.<br>Steht ein Adjektiv in der Klammer, z. B. (alt), schreibst du es mit der richtigen Endung: mit dem alten Ball.<br>Adjektiv nach der, die, das (Nominativ, bei die und das auch Akkusativ): -e: der rote Ball, die rote Tasche, das rote Heft.<br>Adjektiv nach den (Akkusativ), nach dem, der (Dativ) und nach die (Mehrzahl): -en: den roten Ball, mit dem roten Ball, mit der roten Tasche, die roten Bälle, mit den roten Bällen.<br>Adjektiv nach ein im Nominativ: ein roter Ball, eine rote Tasche, ein rotes Heft. Im Akkusativ: einen roten Ball, eine rote Tasche, ein rotes Heft.<br>Adjektiv nach einem und einer (Dativ): -en: mit einem roten Ball, mit einer roten Tasche.",
  87:"in, an, auf, unter, über, vor, hinter, neben, zwischen: Wo? Dann Dativ. Wohin? Dann Akkusativ.<br>Die Artikel: Wo? der Tisch → dem Tisch, das Bett → dem Bett, die Tür → der Tür, die Bälle → den Bällen. Wohin? der Tisch → den Tisch, die Tür → die Tür, das Bett → das Bett, die Bälle → die Bälle.<br>Wo? (Dativ): liegen, stehen, sitzen, hängen, sein. Das Handy liegt auf dem Bett.<br>Wohin? (Akkusativ): legen, stellen, setzen, hängen, werfen. Ich lege das Handy auf das Bett.<br>legen → liegen, stellen → stehen, setzen → sitzen. Wer etwas legt, macht etwas. Was liegt, bleibt da.<br>hängen geht für beides: Ich hänge die Jacke an den Haken (Wohin?). Die Jacke hängt am Haken (Wo?).<br>in dem = im, in das = ins, an dem = am, zu dem = zum, zu der = zur, bei dem = beim, von dem = vom.<br>Wohin? zu + Dativ, bei Personen und vielen Orten: zum Arzt, zu Oma. Wo? bei + Dativ: beim Arzt, bei Oma.<br>Städte und Länder ohne Artikel: Wohin? nach (nach Berlin). Wo? in (in Berlin). Woher? aus (aus Berlin).<br>Manche Länder haben einen Artikel, z. B. (Schweiz, f.) = die Schweiz: Wohin? in die Schweiz. Wo? in der Schweiz. Woher? aus der Schweiz.<br>Wohin? nach Hause. Wo? zu Hause.<br>Woher? aus + Dativ (aus der Schule). Bei Personen von + Dativ (vom Arzt, von Oma).",
- 93:"das mit einem s: der Artikel vor einem Nomen: das Fenster.<br>das mit einem s steht auch für ein Nomen, das du schon kennst: Das Fenster, das kaputt ist, wird repariert.<br>Oder es steht für eine Sache, die jemand gerade gesagt hat: „Morgen ist frei.“ „Das stimmt.“<br>Kommt gleich nach das ein Verb, schreibst du das: Mama meint, das reicht.<br>Probe: Kannst du dieses, welches oder es sagen? Dann schreibst du das. Passt keins davon, schreibst du dass.<br>dass mit ss: Es verbindet zwei Sätze, oft nach sagen, wissen, glauben, denken, hoffen, sehen, merken, versprechen: Ich hoffe, dass du kommst.<br>Auch nach so …: Es regnete so stark, dass wir drinnen blieben.<br>Nach dass steht das Verb am Ende. Vor dass steht meistens ein Komma."
+ 88:"Genitiv (Wessen?): Wem gehört etwas? Das Handy des Lehrers. Das Handy der Lehrerin.<br>Der Genitiv steht hinter dem Nomen, zu dem er gehört: die Farbe des Trikots, das Ende der Pause.<br>Nomen mit der und das: des, eines, meines. Ans Nomen kommt -s oder -es: der Trainer → des Trainers, das Spiel → des Spiels, das Haus → des Hauses.<br>Nomen auf -s, -ß, -z bekommen -es: der Preis → des Preises, der Fuß → des Fußes. Nach kurzem a, e, i, o, u wird das s doppelt: das Ergebnis → des Ergebnisses. Nach langem a, e, i, o, u bleibt ein s: das Gras → des Grases.<br>Bei kurzen Nomen geht oft beides: des Hundes / des Hunds.<br>Manche Nomen mit der bekommen -n statt -s. Das sind vor allem Nomen für Menschen und Tiere, die auf -e enden: der Junge → des Jungen, der Kollege → des Kollegen. Auch: der Nachbar → des Nachbarn.<br>Nomen mit die: der, einer, meiner. Das Nomen bleibt gleich: die Mannschaft → der Mannschaft.<br>Mehrzahl: der, meiner. Das Nomen bleibt gleich: die Spieler → der Spieler.<br>Nach wegen, während, trotz und statt steht der Genitiv: wegen des Schnees, während der Fahrt, trotz des Fiebers, statt eines Apfels.<br>Beim Sprechen sagt man oft von + Dativ: das Handy vom (von dem) Lehrer. Das ist auch richtig. Beim Schreiben ist der Genitiv besser.<br>Ein Adjektiv nach des, der, eines, meines … endet auf -en: wegen des starken Windes, das Ende der langen Pause.<br>Bei Namen kommt meistens nur -s ans Ende, ohne Apostroph: Tims Ball, Lenas Trikot.",
+ 89:"Mit der, die, das kannst du mehr über ein Nomen sagen. So baust du den Satz: Komma + der, die, das (oder mit dem, bei dem …) + Verb am Ende: Wir haben einen Trainer, der sehr streng ist.<br>Der Satzteil steht meist direkt hinter seinem Nomen. Steht er in der Mitte, kommt auch danach ein Komma: Der Bus, der zur Schule fährt, ist voll.<br>Welches Wort? Schau zuerst auf das Nomen: der Ball → der, die Jacke → die, das Heft → das, Mehrzahl (die Schuhe) → die.<br>Dann frag im Satzteil nach dem Komma: Wer? Wen? Wem? Den Fall bestimmt nur der Teil nach dem Komma.<br>Nominativ (Wer?): der / die / das / die (Mehrzahl): Das ist der Junge, der in meiner Klasse ist.<br>Akkusativ (Wen? Was?): den / die / das / die: Das ist der Junge, den ich morgen besuche.<br>Dativ (Wem?): dem / der / dem / denen (Mehrzahl): Das ist der Junge, dem ich mein Rad leihe. Das sind die Fans, denen ich zuwinke.<br>Mit Präposition: Die Präposition steht vorne: mit dem, bei dem, in der, auf den, mit denen. Der Fall kommt von der Präposition: mit und bei → Dativ, für → Akkusativ. Bei in, an, auf: Wo? → Dativ (in der). Bei Verben mit Präposition bestimmt die Präposition des Verbs den Fall: sich freuen auf + Akkusativ → auf den. Das ist die Halle, in der wir trainieren.<br>Genitiv (Wessen?): dessen (Nomen mit der und das), deren (Nomen mit die und Mehrzahl). Danach kommt sofort ein Nomen: Das ist die Nachbarin, deren Katze oft bei uns ist.<br>Nach einem Nomen steht der, die, das. was steht nach alles, etwas, nichts: Das ist alles, was ich weiß.",
+ 90:"weil und denn: der Grund. Ich bleibe zu Hause, weil ich krank bin. Ich bleibe zu Hause, denn ich bin krank.<br>deshalb: das Ergebnis. Ich bin krank. Deshalb bleibe ich zu Hause.<br>obwohl und trotzdem: Es passiert, auch wenn etwas dagegen spricht. Ich gehe raus, obwohl es regnet. Es regnet. Trotzdem gehe ich raus.<br>damit und um … zu: das Ziel. Gleiche Person in beiden Teilen: meistens um … zu. Ich übe, um besser zu werden. Andere Person: damit. Mama weckt mich, damit ich den Bus nicht verpasse.<br>während: zur gleichen Zeit. bevor: Der Teil mit bevor passiert später. nachdem: Der Satz mit nachdem ist schon vorher passiert (in der Vergangenheit mit hatte oder war): Nachdem wir gegessen hatten, spielten wir.<br>Nach weil, obwohl, damit, während, bevor, nachdem steht das Verb am Ende: …, weil das Spiel spannend war.<br>Steht dieser Satz vorne, kommt nach dem Komma sofort das Verb: Weil es kalt war, blieben wir drinnen.<br>Steht deshalb oder trotzdem vorne, kommt sofort das Verb: Deshalb blieben wir drinnen. Trotzdem spielten wir draußen.<br>Nach und, aber, oder, denn bleibt alles wie im normalen Satz: Wir blieben drinnen, denn es war kalt.<br>Achtung: trotz steht vor einem Nomen (trotz des Regens). Vor einem Verb steht trotzdem: Trotzdem spielten wir.<br>Achtung: denn (Grund) schreibt man mit zwei n. den ist ein Artikel: den Ball.",
+ 91:"Das Plusquamperfekt zeigt: Etwas ist vor etwas anderem in der Vergangenheit passiert.<br>So bildest du es: hatte oder war + Partizip (die Form aus dem Perfekt) am Ende: ich hatte gespielt, er war gegangen.<br>hatte oder war: wie haben oder sein im Perfekt. Er hat gewartet → Er hatte gewartet. Sie ist gefahren → Sie war gefahren. war nimmst du bei Verben wie gehen, fahren, laufen, kommen und bei sein, bleiben, werden: Er war krank gewesen.<br>hatte und war passen zur Person: ich hatte / war, du hattest / warst, er hatte / war, wir hatten / waren, ihr hattet / wart, sie hatten / waren.<br>Zuerst passiert A, dann B. A steht im Plusquamperfekt, B im Präteritum: Wir hatten den Bus verpasst. Deshalb kamen wir zu spät.<br>Nachdem + Plusquamperfekt, dann Komma + Präteritum: Nachdem wir die Schuhe angezogen hatten, liefen wir los.<br>Nach nachdem, weil und dass steht hatte oder war ganz am Ende: Er war müde, weil er schlecht geschlafen hatte.<br>Mit als und schon: Als ich nach Hause kam, war Papa schon weggegangen.<br>Mit bevor kann der andere Teil im Plusquamperfekt stehen. Er ist zuerst passiert: Bevor das Spiel begann, hatten wir uns aufgewärmt.<br>Steht der Satz mit nachdem oder weil vorne, kommt nach dem Komma sofort das Verb: Nachdem wir gegessen hatten, spielten wir Fußball.<br>Das Partizip findest du wie beim Perfekt: gemacht, gelesen, eingekauft, repariert.",
+ 92:"Mit würde, wäre, hätte sprichst du über etwas, das nicht wirklich so ist. Du stellst es dir nur vor oder wünschst es dir.<br>So ist es wirklich: Ich bin nicht reich. Ich arbeite jeden Tag. Vorgestellt: Wenn ich reich wäre, würde ich nicht mehr arbeiten.<br>Kann passieren: Wenn ich irgendwann mal viel Geld habe, reise ich um die Welt. Ist nicht so: Wenn ich jetzt viel Geld hätte, würde ich um die Welt reisen.<br>haben → hätte: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten.<br>sein → wäre: ich wäre, du wärst, er wäre, wir wären, ihr wärt, sie wären.<br>werden → würde: ich würde, du würdest, er würde, wir würden, ihr würdet, sie würden.<br>können → könnte, müssen → müsste, dürfen → dürfte, sollen → sollte: Ich könnte dir helfen.<br>Die Endungen sind wie bei hätte: ich könnte, du könntest, er könnte, wir könnten, ihr könntet, sie könnten (genauso: müsste, dürfte, sollte).<br>Bei den anderen Verben: würde + Infinitiv am Ende: Ich würde gern mitspielen. Das geht auch im wenn-Satz: Wenn Papa mich abholen würde, wäre ich schneller da.<br>Höflich fragen und bitten: Könntest du mir helfen? Würdest du bitte das Fenster schließen? Ich hätte gern ein Glas Wasser.<br>Einen Rat geben: Du solltest mehr schlafen.<br>Im wenn-Satz steht das Verb am Ende. Steht der wenn-Satz vorne, kommt nach dem Komma sofort das Verb: Wenn ich Zeit hätte, würde ich mitkommen. Er kann auch hinten stehen: Ich würde mitkommen, wenn ich Zeit hätte.<br>Achtung: hatte, war, wurde ohne ä oder ü sind Präteritum (wirklich passiert): Gestern hatte ich Fieber. Gestern war ich krank.",
+ 93:"das mit einem s: der Artikel vor einem Nomen: das Fenster.<br>das mit einem s steht auch für ein Nomen, das du schon kennst: Das Fenster, das kaputt ist, wird repariert.<br>Oder es steht für eine Sache, die jemand gerade gesagt hat: „Morgen ist frei.“ „Das stimmt.“<br>Kommt gleich nach das ein Verb, schreibst du das: Mama meint, das reicht.<br>Probe: Kannst du dieses, welches oder es sagen? Dann schreibst du das. Passt keins davon, schreibst du dass.<br>dass mit ss: Es verbindet zwei Sätze, oft nach sagen, wissen, glauben, denken, hoffen, sehen, merken, versprechen: Ich hoffe, dass du kommst.<br>Auch nach so …: Es regnete so stark, dass wir drinnen blieben.<br>Nach dass steht das Verb am Ende. Vor dass steht meistens ein Komma.",
+ 94:"Komma bei Aufzählungen: Ich brauche Schuhe, Socken und ein Trikot. Vor dem Wort „und“ und vor dem Wort „oder“ steht dabei kein Komma.<br>Komma vor aber und vor denn: Ich war müde, aber ich spielte weiter. Ich spielte weiter, denn das Spiel war spannend.<br>Komma vor weil, dass, wenn, als, obwohl, damit, bevor, nachdem, während, wenn danach ein Satz mit dem Verb am Ende kommt: Wir spielten draußen, obwohl es kalt war. Ohne Satz kein Komma: während der Pause, größer als ich.<br>Auch vor ob, wie, wo, wann, wenn danach ein Satz mit dem Verb am Ende kommt: Ich weiß nicht, ob er kommt.<br>Steht dieser Satz vorne, kommt das Komma danach: Obwohl es kalt war, spielten wir draußen.<br>Komma vor der, die, das, wenn sie mehr über ein Nomen sagen und das Verb am Ende steht: Das ist der Ball, den ich gefunden habe.<br>Eingeschobener Satz in der Mitte (mit der, die, das oder mit weil, wenn, als …): Komma davor und danach: Der Ball, den ich gefunden habe, ist neu.<br>Komma vor um … zu: Ich trainiere jeden Tag, um schneller zu werden.<br>Nach einer Zeitangabe (heute, am Montag, nach dem Training) am Satzanfang kommt kein Komma: Am Montag haben wir Training. Aber: Kommt danach ein Satz mit als oder wenn, steht er mit Kommas in der Mitte: Am Abend, als wir heimkamen, regnete es.",
+ 95:"Aus vielen Verben kannst du ein Nomen machen. Nomen schreibst du groß.<br>Mit -ung (das geht bei vielen Verben): beobachten → die Beobachtung, erklären → die Erklärung, einladen → die Einladung, planen → die Planung, erfinden → die Erfindung. Diese Nomen mit -ung haben immer den Artikel die.<br>Das Verb selbst als Nomen: das + Infinitiv, groß: laufen → das Laufen, schwimmen → das Schwimmen. Merke: Nach beim, das, nach dem, zum, vom wird aus dem Verb ein Nomen und wird großgeschrieben: beim Schwimmen.<br>Ohne Endung, oft mit anderem Vokal (a, e, i, o, u): finden → der Fund, springen → der Sprung, fliegen → der Flug, schießen → der Schuss, greifen → der Griff, beginnen → der Beginn, verkaufen → der Verkauf, ziehen → der Zug, schließen → der Schluss, stürzen → der Sturz, verstecken → das Versteck.<br>Weitere Nomen, die du lernen musst: suchen → die Suche, fahren → die Fahrt, reisen → die Reise, ankommen → die Ankunft, teilnehmen → die Teilnahme, erleben → das Erlebnis, erlauben → die Erlaubnis, verstehen → das Verständnis, sehen → die Sicht, zurückkehren → die Rückkehr, abreisen → die Abreise.<br>Achtung: der Fahrer ist eine Person, die fährt. Die Fahrt ist das, was man macht. Genauso: der Sieg und der Sieger.<br>Manche Verben haben zwei Nomen: fahren → die Fahrt / das Fahren. Steht das, beim oder zum davor: das Fahren. Steht die oder eine davor: die Fahrt. Die Fahrt dauerte zwei Stunden. Das Fahren im Schnee ist schwer."
 };
 
 const ADJ_LEAD={nom:["Das ist","Hier ist","Da ist"], akk:["Ich sehe","Ich suche","Mia hat","Olivia braucht","Ich finde"], dat:["Ich erzähle von","Mia träumt von","Olivia spricht von"]};
 
-const CFG=Object.assign({},GROUP,{teacher:true, build:"2026-12-17-4"});
+const CFG=Object.assign({},GROUP,{teacher:true, build:"2026-12-17-5"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -4460,6 +4556,401 @@ Das Handy, das ich auf dem Sportplatz gefunden habe, gehört Frau Lang.|-|||Der 
 Unser Nachbar denkt, [das] wir das Fenster mit dem Ball getroffen haben.|dass|was|die|dass verbindet zwei Sätze, und das Verb steht am Ende: dass.|
 Tim hat aus Versehen das Wasserglas umgeworfen. Er sagt, [dass] war keine Absicht.|das|der|die|Gleich danach kommt das Verb (war): das. Probe: es passt.|es;dies
 Ich esse am liebsten das Eis, [dass] nach Kaugummi schmeckt.|das|der|die|das steht für das Nomen das Eis. Probe: welches passt, also das.|welches`},
+ // Liam Teil 3 (Mike 2026-12-17): Stufen 84, 88, 89, 90, 91, 92, 94, 95; Komma (94) wie Satzzeichen (81) mit exakt
+ {stage:84, kind:"cloze", hint:"Welches Wort passt?", data:`Am Samstag besuchen meine Eltern {_} Ausstellung über Dinosaurier.|(Ausstellung, f.)|die|der|den|besuchen + Akkusativ: Was? die Ausstellung.||eine;diese;unsere;meine;deine;seine;ihre;eure
+Ich glaube, die blaue Trinkflasche gehört {_} Kind mit der roten Mütze.|(Kind, n.)|dem|den|das|gehören + Dativ: Wem? dem Kind.||einem;diesem;meinem;deinem;seinem;ihrem;unserem;eurem
+Dein Opa ruft schon zum dritten Mal. Hörst du {_} nicht?|(er)|ihn|ihm|er|hören + Akkusativ: Wen? ihn.||Opa;deinen Opa;den Opa
+Unser Torwart ist krank. Am Samstag fehlt er {_} Mannschaft.|(die Mannschaft)|der|die|den|fehlen + Dativ: Wem? der Mannschaft.||unserer;seiner;eurer;ihrer;dieser;meiner;deiner
+Den Weg zum Sportplatz kenne ich nicht. Ich frage {_} Hausmeister.|(der Hausmeister)|den|dem|der|fragen + Akkusativ: Wen? den Hausmeister.||unseren;einen;diesen;euren;meinen;deinen;seinen;ihren
+Von unserem Fenster aus sehen wir {_} Stadion.|(Stadion, n.)|das|dem|den|sehen + Akkusativ: Was? das Stadion.||ein;dieses;mein;dein;sein;ihr;unser;euer
+Kannst du {_} Schiedsrichter bitte den Ball bringen?|(der Schiedsrichter)|dem|den|der|bringen: Zuerst die Person im Dativ (Wem? dem Schiedsrichter), dann die Sache (den Ball).||diesem;unserem;eurem;ihrem;seinem;meinem;deinem
+Für die Matheaufgabe brauche ich {_} Taschenrechner.|(der Taschenrechner)|den|dem|der|brauchen + Akkusativ: Was? den Taschenrechner.||einen;meinen;deinen;seinen;ihren;unseren;euren;keinen;diesen
+Meine Cousine hat heute Geburtstag. Am Telefon gratuliere ich {_} herzlich.|(sie)|ihr|sie|ihre|gratulieren + Dativ: Wem? ihr.||meiner Cousine
+Nach dem Sportfest helfen wir {_} Sportlehrer beim Aufräumen.|(der Sportlehrer)|dem|den|der|helfen + Dativ: Wem? dem Sportlehrer.||unserem;eurem;ihrem;meinem;deinem;seinem;einem;diesem
+Emma winkt uns von der Tribüne. Siehst du {_}?|(sie)|sie|ihr|ihre|sehen + Akkusativ: Wen? sie.||Emma
+Mein Bruder kommt morgen mit zum Turnier. Ich sage {_} gleich, wann wir losfahren.|(er)|ihm|ihn|er|sagen: Die Person steht im Dativ (Wem?): ihm.||meinem Bruder
+Am Wochenende besuchen wir {_} Onkel in Augsburg.|(der Onkel)|den|dem|der|besuchen + Akkusativ: Wen? den Onkel.||unseren;meinen;deinen;seinen;ihren;euren;einen
+Gestern bin ich im Supermarkt {_} Schulleiter begegnet.|(der Schulleiter)|dem|den|der|begegnen + Dativ: Wem? dem Schulleiter.||unserem;eurem;meinem;deinem;seinem;ihrem;einem;diesem
+Morgen zeige ich {_} Opa das Video vom Spiel.|(mein Opa)|meinem|meinen|mein|zeigen: Zuerst die Person im Dativ (Wem? meinem Opa), dann die Sache (das Video).
+Beim Grillfest hat mir {_} Kartoffelsalat von Oma am besten geschmeckt.||der|den|dem|schmecken: Die Sache steht im Nominativ (Wer? Was?): der Kartoffelsalat. Die Person steht im Dativ: mir.||dieser
+Frau Berger, ich danke {_} für die tolle Klassenfahrt.|(Sie)|Ihnen|Sie|Ihr|danken + Dativ: Wem? Ihnen.
+In der Kabine hören wir {_} Trainer ganz still zu.|(Trainer, m.)|dem|den|der|zuhören + Dativ: Wem? dem Trainer.||unserem;einem;eurem;meinem;deinem;seinem;ihrem;diesem
+Hast du am Samstag Zeit? Dann treffe ich {_} vor dem Kino.|(du)|dich|dir|du|treffen + Akkusativ: Wen? dich.
+Der Trainer schreibt {_} Eltern morgen eine E-Mail zum Turnier.|(die Eltern)|den|die|der|schreiben: Zuerst die Person im Dativ (Wem? den Eltern), dann die Sache (eine E-Mail).||allen;unseren;euren;deinen;meinen;seinen;ihren;diesen
+Wir suchen schon seit zehn Minuten {_} Schlüssel für die Turnhalle.|(Schlüssel, m.)|den|dem|der|suchen + Akkusativ: Was? den Schlüssel.||einen;unseren;euren;deinen;meinen;seinen;ihren;diesen
+Du humpelst ja. Tut {_} das Knie weh?|(du)|dir|dich|du|wehtun + Dativ: Wem? dir.|sich
+{_} Pullover im Schaufenster gefällt mir gut.||Der|Den|Dem|gefallen: Die Sache steht im Nominativ (Wer? Was?): der Pullover. Die Person steht im Dativ: mir.||Dieser;Ein;Mein;Dein;Sein;Ihr;Unser;Euer;Jeder
+Bei Elfmetern vertraut unsere Mannschaft {_} Kapitän.|(der Kapitän)|dem|den|der|vertrauen + Dativ: Wem? dem Kapitän.||ihrem;unserem;diesem;meinem;deinem;seinem;eurem
+Im Unterricht antwortet Paul {_} Lehrerin immer sehr leise.|(Lehrerin, f.)|der|die|den|antworten + Dativ: Wem? der Lehrerin.||seiner;unserer;einer;dieser;eurer;deiner;meiner;ihrer
+Max ist heute nicht in der Schule. Nach dem Training rufe ich {_} an.|(er)|ihn|ihm|er|anrufen + Akkusativ: Wen? ihn.||Max
+Die alten Trikots passen {_} nicht mehr.|(die Kinder)|den Kindern|die Kinder|den Kinder|passen + Dativ: Wem? In der Mehrzahl: den + n am Nomen: den Kindern.||unseren Kindern;euren Kindern;meinen Kindern;deinen Kindern;seinen Kindern;ihren Kindern;diesen Kindern;allen Kindern;Kindern;ihnen
+Darf ich beim Spiel mitmachen? Frag doch {_} Trainerin!|(Trainerin, f.)|die|der|den|fragen + Akkusativ: Wen? die Trainerin.||deine;eure;unsere;diese;meine;seine;ihre;eine
+Nach dem Eigentor trösten wir {_} Torwart.|(Torwart, m.)|den|dem|der|trösten + Akkusativ: Wen? den Torwart.||unseren;euren;ihren;einen;diesen;meinen;deinen;seinen;keinen
+Tim hat das Tor wirklich geschossen. Warum glaubst du {_} nicht?|(er)|ihm|ihn|er|glauben + Dativ: Wem? ihm.||Tim`},
+ {stage:84, kind:"order", hint:"Welcher Satz ist richtig?", data:`Opa hat ein altes Trikot gefunden. Er schenkt es seiner Enkelin.|Opa hat ein altes Trikot gefunden. Er schenkt seiner Enkelin es.|Opa hat ein altes Trikot gefunden. Er schenkt seine Enkelin es.|schenken: Die Sache ist ein kleines Wort (es). es steht vor der Person (seiner Enkelin).
+Ich verstand die Regel nicht. Mein Bruder erklärte sie mir.|Ich verstand die Regel nicht. Mein Bruder erklärte mir sie.|Ich verstand die Regel nicht. Mein Bruder erklärte mich sie.|erklären: Die Sache ist ein kleines Wort (sie). sie steht vor der Person (mir).
+Zeigst du der neuen Schülerin den Weg zur Mensa?|Zeigst du die neue Schülerin den Weg zur Mensa?|Zeigst du den Weg zur Mensa die neue Schülerin?|zeigen: Zuerst die Person im Dativ (der neuen Schülerin), dann die Sache (den Weg).
+Schickst du dem Torwart den Plan für das Turnier?|Schickst du dem Torwart dem Plan für das Turnier?|Schickst du dem Plan für das Turnier dem Torwart?|schicken: Zuerst die Person im Dativ (dem Torwart), dann die Sache im Akkusativ (den Plan).
+Dein Ball ist noch hier. Morgen bringe ich ihn dir.|Dein Ball ist noch hier. Morgen bringe ich ihn dich.|Dein Ball ist noch hier. Morgen bringe ich dich ihn.|bringen: Die Sache ist ein kleines Wort (ihn). ihn steht vor der Person im Dativ (dir).
+Kannst du meinem Cousin ein gutes Buch empfehlen?|Kannst du meinem Cousin einem guten Buch empfehlen?|Kannst du einem guten Buch meinem Cousin empfehlen?|empfehlen: Zuerst die Person im Dativ (meinem Cousin), dann die Sache im Akkusativ (ein gutes Buch).
+Kaufen deine Eltern deiner Schwester ein Fahrrad?|Kaufen deine Eltern deine Schwester ein Fahrrad?|Kaufen deine Eltern ein Fahrrad deine Schwester?|kaufen: Zuerst die Person im Dativ (deiner Schwester), dann die Sache (ein Fahrrad).
+Ben hatte sein Lineal vergessen. Also lieh ich es ihm.|Ben hatte sein Lineal vergessen. Also lieh ich es ihn.|Ben hatte sein Lineal vergessen. Also lieh ich ihn es.|leihen: Die Sache ist ein kleines Wort (es). es steht vor der Person im Dativ (ihm).
+Der neue Witz ist toll. Morgen erzähle ich ihn meinem Opa.|Der neue Witz ist toll. Morgen erzähle ich meinem Opa ihn.|Der neue Witz ist toll. Morgen erzähle ich meinen Opa ihn.|erzählen: Die Sache ist ein kleines Wort (ihn). ihn steht vor der Person (meinem Opa).
+Gibt der Trainer dem neuen Spieler ein Trikot?|Gibt der Trainer den neuen Spieler ein Trikot?|Gibt der Trainer ein Trikot den neuen Spieler?|geben: Zuerst die Person im Dativ (dem neuen Spieler), dann die Sache (ein Trikot).`},
+ {stage:84, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Nach der Klassenfahrt danken wir [den] Busfahrer für die gute Fahrt.|dem|der|einen|danken + Dativ: Wem? dem Busfahrer.|unserem;einem;eurem;diesem;meinem;deinem;seinem;ihrem
+Mein kleiner Bruder hat Angst im Dunkeln. Ich tröste [ihm].|ihn|er|sein|trösten + Akkusativ: Wen? ihn.|
+Lena möchte am Samstag grillen. Ihre Eltern stimmen [sie] sofort zu.|ihr|ihre|ihnen|zustimmen + Dativ: Wem? ihr.|
+Gestern haben wir unseren Opa im Krankenhaus besucht.|-|||Der Satz ist richtig. besuchen + Akkusativ: Wen? unseren Opa.
+Ben versteht die Übung nicht. Er fragt [dem] Trainer.|den|der|einem|fragen + Akkusativ: Wen? den Trainer.|seinen;unseren;euren;ihren;meinen;deinen;diesen;einen
+[Den] Kakao in der Mensa schmeckt mir nicht.|Der|Dem|Die|schmecken: Die Sache steht im Nominativ (Wer? Was?): der Kakao.|Dieser
+Die Schuhe passen meiner Schwester nicht mehr.|-|||Der Satz ist richtig. passen + Dativ: Wem? meiner Schwester.
+Mein Bruder war im Freizeitpark. Die Achterbahn hat [ihn] am besten gefallen.|ihm|er|sein|gefallen + Dativ: Wem? ihm.|
+Opa erklärt meiner Cousine die Schachregeln.|-|||Der Satz ist richtig. erklären: Zuerst die Person im Dativ (meiner Cousine), dann die Sache (die Schachregeln).
+Oma ist seit Montag im Urlaub. Morgen rufe ich [ihr] an.|sie|ihre|ihnen|anrufen + Akkusativ: Wen? sie.|Oma
+Die Trainerin zeigt [den] Torwart einen neuen Trick.|dem|die|einen|zeigen: Zuerst die Person im Dativ (Wem? dem Torwart), dann die Sache (einen neuen Trick).|unserem;ihrem;eurem;einem;diesem;meinem;deinem;seinem
+Mein Rucksack ist viel zu schwer. Zum Glück hilft [mich] mein Papa.|mir|ich|dich|helfen + Dativ: Wem? mir.|`},
+ {stage:88, kind:"cloze", hint:"Genitiv: Welches Wort passt?", data:`Wegen {_} Hagels hat der Schiedsrichter das Spiel unterbrochen.|(der Hagel)|des|dem|den|Nach wegen steht der Genitiv: der Hagel → wegen des Hagels.||dieses
+Der Torwart hat die Richtung des {_} nicht erkannt.|(der Schuss)|Schusses|Schuss|Schüsse|Nomen mit der: Ans Nomen kommt -es: der Schuss → des Schusses.|Schüssen
+Im Zoo haben wir die Zähne des {_} gesehen.|(der Löwe)|Löwen|Löwes|Löwe|Manche Nomen bekommen -n statt -s: der Löwe → des Löwen.
+Der Hund {_} Nachbarin bellt jeden Morgen um sechs.|(unsere Nachbarin)|unserer|unseres|unseren|Wessen Hund? Nomen mit die: unsere Nachbarin → unserer Nachbarin.||von unserer;der;von der
+Das Zelt {_} Onkels ist zu klein für uns alle.|(mein Onkel)|meines|meinem|meinen|Wessen Zelt? Nomen mit der: mein Onkel → meines Onkels.|mein|des
+Während {_} Elfmeterschießens war es im Stadion ganz still.|(das Elfmeterschießen)|des|der|dem|Nach während steht der Genitiv: das Elfmeterschießen → während des Elfmeterschießens.||eines;dieses
+Vorsicht, der Rand des {_} ist abgebrochen!|(das Glas)|Glases|Glas|Gläser|Nomen mit das: Ans Nomen kommt -es: das Glas → des Glases.|Gläsern
+Wegen des {_} Bodens ist Paula beim Laufen ausgerutscht.|(nass)|nassen|nasses|nasse|Ein Adjektiv nach des endet auf -en: wegen des nassen Bodens.
+Die Schultaschen {_} Kinder liegen alle im Flur.|(die Kinder)|der|die|den|Wessen Schultaschen? Mehrzahl: die Kinder → der Kinder. Das Nomen bleibt gleich.||dieser;aller;unserer;eurer;meiner;deiner;seiner;ihrer
+Während {_} Klassenfahrt dürfen wir abends nicht allein in die Stadt.|(die Klassenfahrt)|der|des|den|Nach während steht der Genitiv. Nomen mit die: die Klassenfahrt → während der Klassenfahrt.||einer;dieser;unserer;eurer;meiner;deiner;seiner;ihrer
+Die Pfeife {_} Schiedsrichters ist ins Gras gefallen.|(der Schiedsrichter)|des|der|den|Wessen Pfeife? Nomen mit der: der Schiedsrichter → des Schiedsrichters.|dem|eines;dieses
+Meine Mutter hat die letzte Seite meines {_} unterschrieben.|(das Zeugnis)|Zeugnisses|Zeugnis|Zeugnisse|Nomen mit das: Ans Nomen kommt -es: das Zeugnis → meines Zeugnisses.|Zeugnissen
+Beim Schulfest haben wir den Kuchen {_} probiert.|(eine Lehrerin)|einer Lehrerin|einer Lehrerins|eines Lehrerins|Nomen mit die: einer, das Nomen bleibt gleich: einer Lehrerin.||meiner Lehrerin;deiner Lehrerin;seiner Lehrerin;ihrer Lehrerin;unserer Lehrerin;eurer Lehrerin;der Lehrerin;dieser Lehrerin;von einer Lehrerin;von meiner Lehrerin;von deiner Lehrerin;von seiner Lehrerin;von ihrer Lehrerin;von unserer Lehrerin;von eurer Lehrerin;von der Lehrerin;von dieser Lehrerin
+In der Ecke unseres {_} steht ein kleines Fußballtor.|(der Garten)|Gartens|Garten|Gärten|Nomen mit der: Ans Nomen kommt -s: der Garten → unseres Gartens.
+Trotz {_} Nebels hat unsere Mannschaft gestern gut gespielt.|(der Nebel)|des|dem|den|Nach trotz steht der Genitiv: der Nebel → trotz des Nebels.||eines;dieses
+Die Eltern {_} Mitschülerin haben uns zum Grillen eingeladen.|(eine Mitschülerin)|einer|eines|einen|Wessen Eltern? Nomen mit die: eine Mitschülerin → einer Mitschülerin.||von einer
+Während des {_} hat Opa lustige Geschichten erzählt.|(das Essen)|Essens|Essen|Esser|Nach während steht der Genitiv. Das Essen ist ein Nomen mit das, also kommt -s ans Nomen: des Essens.
+Mein Bruder ist sauer. Die Maus {_} Computers geht nicht mehr.|(sein Computer)|seines|seinem|seinen|Nomen mit der: sein Computer → seines Computers.|sein|des
+Der Fahrer des {_} hat uns freundlich gegrüßt.|(der Bus)|Busses|Bus|Busse|Nomen mit der: Ans Nomen kommt -es: der Bus → des Busses.|Bussen
+Die Brille {_} Mathelehrerin lag nach der Stunde auf dem Pult.|(die Mathelehrerin)|der|des|den|Wessen Brille? Nomen mit die: die Mathelehrerin → der Mathelehrerin.||von der;einer;dieser;unserer;eurer;meiner;deiner;seiner;ihrer
+Der Rasen {_} Stadions war gestern ganz nass.|(das Stadion)|des|den|der|Wessen Rasen? Nomen mit das: das Stadion → des Stadions.||eines;dieses
+Trotz eines {_} Fouls hat der Schiedsrichter nicht gepfiffen.|(klar)|klaren|klares|klarer|Ein Adjektiv nach eines endet auf -en: trotz eines klaren Fouls.
+Statt {_} Pullovers hat mein Bruder nur ein T-Shirt angezogen.|(ein Pullover)|eines|einem|einen|Nach statt steht der Genitiv: ein Pullover → statt eines Pullovers.||seines;dieses
+Ich muss den Reifen meines {_} aufpumpen.|(das Fahrrad)|Fahrrads|Fahrrad|Fahrräder|Nomen mit das: Ans Nomen kommt -s: das Fahrrad → meines Fahrrads.|Fahrrädern|Fahrrades
+Im Sportgeschäft lag das Handy eines {_} an der Kasse.|(ein Kunde)|Kunden|Kundes|Kunde|Manche Nomen bekommen -n statt -s: ein Kunde → eines Kunden.
+Das Haus {_} Großeltern liegt direkt an einem See.|(meine Großeltern)|meiner|meines|meinen|Wessen Haus? Mehrzahl: meine Großeltern → meiner Großeltern.||von meinen;der;von den
+Das Zimmer meines {_} ist immer total unordentlich.|(der Bruder)|Bruders|Bruder|Brüder|Wessen Zimmer? Nomen mit der: Ans Nomen kommt -s: der Bruder → meines Bruders.|Brüdern
+Am Ende {_} Turniers bekommt jede Spielerin eine Medaille.|(das Turnier)|des|der|dem|Nomen mit das: das Turnier → des Turniers.|den|eines;dieses
+Nach dem Training lag die Trinkflasche {_} noch in der Kabine.|(eine Mitspielerin)|einer Mitspielerin|einer Mitspielerins|eines Mitspielerins|Nomen mit die: einer, das Nomen bleibt gleich: einer Mitspielerin.||meiner Mitspielerin;unserer Mitspielerin;deiner Mitspielerin;seiner Mitspielerin;ihrer Mitspielerin;der Mitspielerin;dieser Mitspielerin;von einer Mitspielerin;von meiner Mitspielerin;von der Mitspielerin
+Wegen {_} Erkältung konnte meine Schwester nicht zum Turnier fahren.|(ihre Erkältung)|ihrer|ihres|ihren|Nach wegen steht der Genitiv. Nomen mit die: ihre Erkältung → wegen ihrer Erkältung.||einer;der
+Das Büro meines {_} ist in Augsburg.|(der Vater)|Vaters|Vater|Väter|Nomen mit der: Ans Nomen kommt -s: der Vater → meines Vaters.|Vätern
+Die Fans der {_} Mannschaft haben die ganze Zeit gesungen.|(gegnerisch)|gegnerischen|gegnerische|gegnerischer|Ein Adjektiv nach der endet auf -en: der gegnerischen Mannschaft.
+Die Trikots {_} Mannschaft sind dieses Jahr grün.|(die Mannschaft)|der|die|den|Wessen Trikots? Nomen mit die: die Mannschaft → der Mannschaft. Das Nomen bleibt gleich.||von der;unserer;eurer;dieser;einer;meiner;deiner;seiner;ihrer
+Die Eltern {_} Kapitäns fahren uns zum Auswärtsspiel.|(unser Kapitän)|unseres|unserem|unseren|Wessen Eltern? Nomen mit der: unser Kapitän → unseres Kapitäns.|unser|des`},
+ {stage:88, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Der Schlüssel [dem] Hausmeisters liegt auf dem Tisch.|des|den|der|Wessen Schlüssel? Nomen mit der: der Hausmeister → des Hausmeisters.|eines;unseres;dieses
+Die Mutter von meinem Freund ist unsere neue Trainerin.|-|||Der Satz ist richtig. Beim Sprechen geht auch von + Dativ: von meinem Freund.
+Das Fell unseres [Pferd] ist ganz nass.|Pferdes|Pferde|Pferden|Nomen mit das: Ans Nomen kommt -es oder -s: das Pferd → unseres Pferdes.|Pferds
+Gestern habe ich [Nina] Fahrrad repariert.|Ninas|ihres|ihrem|Bei Namen kommt meistens nur -s ans Ende: Ninas Fahrrad.|ihr;sein;das;ein;kein;mein;dein;unser;euer;dieses;jedes
+Vor der Schule blockiert das Auto einer [Mutters] die Einfahrt.|Mutter|Mütter|Müttern|Nomen mit die: einer, das Nomen bleibt gleich: einer Mutter.|
+Der Kapitän [des] Mannschaft gibt dem Schiedsrichter die Hand.|der|die|dem|Nomen mit die: Der Genitiv heißt der: der Kapitän der Mannschaft.|einer;unserer;eurer;dieser;jeder;seiner;ihrer;meiner;deiner;von der
+Wegen eines Staus sind wir zu spät zum Turnier gekommen.|-|||Der Satz ist richtig. Nach wegen steht der Genitiv: der Stau → wegen eines Staus.
+Das Auto unseres [Rektor] steht direkt vor dem Eingang.|Rektors|Rektoren|Rektorin|Nomen mit der: Ans Nomen kommt -s: der Rektor → unseres Rektors.|
+Wegen [den] Glatteises fährt morgen kein Schulbus.|des|dem|der|Nach wegen steht der Genitiv. Nomen mit das: das Glatteis → wegen des Glatteises.|dieses
+Während einer [Nachts] im Zelt hat Simon kaum geschlafen.|Nacht|Nächte|Nächten|Nomen mit die: einer, das Nomen bleibt gleich: während einer Nacht.|
+Am Samstag feiern wir [Paul] Geburtstag.|Pauls|seines|seinem|Bei Namen kommt meistens nur -s ans Ende: Pauls Geburtstag.|seinen;ihren;meinen;deinen;unseren;euren;den;diesen;einen
+Nach dem Tor meines [Freund] haben alle laut gejubelt.|Freundes|Freunde|Freunden|Nomen mit der: Ans Nomen kommt -es oder -s: der Freund → meines Freundes.|Freunds
+Die Turnschuhe meiner Cousine sind mir zu klein.|-|||Der Satz ist richtig. Nomen mit die: meine Cousine → meiner Cousine, das Nomen bleibt gleich.
+Die Tür [des] Turnhalle ist schon abgeschlossen.|der|die|den|Nomen mit die: Der Genitiv heißt der: die Tür der Turnhalle.|einer;unserer;dieser;meiner;deiner;seiner;ihrer;eurer;von der`},
+ {stage:89, kind:"cloze", hint:"Welches Wort passt?", data:`In der Pause treffe ich meinen Cousin, {_} in die siebte Klasse geht.||der|den|dem|der Cousin → der/den/dem. Im Satzteil nach dem Komma: er geht in die siebte Klasse (Nominativ) → der.||welcher
+Mein Bruder spielt mit der Spielkonsole, {_} er zu Weihnachten bekommen hat.||die|der|denen|die Spielkonsole → die/die/der. Im Satzteil nach dem Komma: er hat sie bekommen (Akkusativ) → die.||welche
+Kennst du das Mädchen, {_} der Trainer die Kapitänsbinde gegeben hat?||dem|das|dessen|das Mädchen → das/das/dem. Im Satzteil nach dem Komma: der Trainer hat ihm die Kapitänsbinde gegeben (Dativ) → dem.||welchem
+Am Sonntag spielen wir gegen ein Team, {_} Trainer früher Profi war.|(das Team)|dessen|deren|das|Der Trainer gehört zum Team (Nomen mit das), also Genitiv → dessen.|
+Morgen fahren wir mit dem Zug, {_} mein Vater jeden Tag nimmt.||den|dem|der|der Zug → der/den/dem. Im Satzteil nach dem Komma: mein Vater nimmt ihn (Akkusativ) → den.||welchen
+Das Fahrrad, {_} vor der Garage steht, hat einen Platten.||das|dem|dessen|das Fahrrad → das/das/dem. Im Satzteil nach dem Komma: es steht vor der Garage (Nominativ) → das. Nach einem Nomen steht das. „was“ steht nach alles, etwas, nichts.||welches
+Wir übernachten in einer Jugendherberge, in {_} es kein WLAN gibt.||der|die|dem|die Jugendherberge: Wo gibt es kein WLAN? in + Dativ → in der.||welcher
+Siehst du die Kinder, {_} der Ball gehört?||denen|den|die|die Kinder (Mehrzahl) → die/die/denen. Im Satzteil nach dem Komma: der Ball gehört ihnen (Dativ) → denen.||welchen
+Kennst du das Spiel, {_} wir im Sportunterricht oft spielen?||das|dem|dessen|das Spiel → das/das/dem. Im Satzteil nach dem Komma: wir spielen es oft (Akkusativ) → das. Nach einem Nomen steht das. „was“ steht nach alles, etwas, nichts.||welches
+Mein Nachbar, {_} auch im Fußballverein ist, fährt mich oft zum Training.||der|dem|den|der Nachbar → der/den/dem. Im Satzteil nach dem Komma: er ist auch im Fußballverein (Nominativ) → der.||welcher
+Die Lehrerin, {_} wir eine Karte schreiben, liegt im Krankenhaus.||der|die|denen|die Lehrerin → die/die/der. Im Satzteil nach dem Komma: wir schreiben ihr eine Karte (Dativ) → der.||welcher
+Ich trage heute den Pullover, {_} ich von meiner Oma bekommen habe.||den|der|dem|der Pullover → der/den/dem. Im Satzteil nach dem Komma: ich habe ihn bekommen (Akkusativ) → den.||welchen
+Ich sitze neben einer Mitschülerin, {_} sehr gut zeichnen kann.||die|der|denen|die Mitschülerin → die/die/der. Im Satzteil nach dem Komma: sie kann sehr gut zeichnen (Nominativ) → die.||welche
+Ich habe zwei neue Freunde, mit {_} ich jeden Morgen zur Schule gehe.||denen|den|die|die Freunde (Mehrzahl): Die Präposition mit steht vorne, und nach mit kommt Dativ → mit denen.||welchen
+Die Eltern, {_} das Spiel nicht gefallen hat, sind früh gegangen.||denen|die|den|die Eltern (Mehrzahl) → die/die/denen. Im Satzteil nach dem Komma: das Spiel hat ihnen nicht gefallen (Dativ) → denen.||welchen
+Die Schuhe, {_} ich für das Training brauche, sind ziemlich teuer.||die|denen|den|die Schuhe (Mehrzahl) → die/die/denen. Im Satzteil nach dem Komma: ich brauche sie (Akkusativ) → die.||welche
+Der Schiedsrichter, {_} am Samstag gepfiffen hat, war sehr streng.||der|den|dem|der Schiedsrichter → der/den/dem. Im Satzteil nach dem Komma: er hat am Samstag gepfiffen (Nominativ) → der.||welcher
+Wir haben einen kleinen Hamster, {_} wir Krümel nennen.||den|der|dem|der Hamster → der/den/dem. Im Satzteil nach dem Komma: wir nennen ihn Krümel (Akkusativ) → den.||welchen
+Am Wochenende besuchen wir Freunde, {_} Kinder alle Handball spielen.||deren|dessen|denen|Die Kinder gehören zu den Freunden (Mehrzahl), also Genitiv → deren.|
+Der Trainer lobt die Spieler, {_} immer pünktlich zum Training kommen.||die|denen|den|die Spieler (Mehrzahl) → die/die/denen. Im Satzteil nach dem Komma: sie kommen immer pünktlich (Nominativ) → die.||welche
+Am Samstag feiern wir bei meinem Onkel, {_} ein Haus mit Pool gehört.||dem|den|der|der Onkel → der/den/dem. Im Satzteil nach dem Komma: ein Haus mit Pool gehört ihm (Dativ) → dem.||welchem
+Wir lernen gerade mit einem Buch, {_} unser Lehrer selbst geschrieben hat.||das|dem|den|das Buch → das/das/dem. Im Satzteil nach dem Komma: unser Lehrer hat es geschrieben (Akkusativ) → das. Nach einem Nomen steht das. „was“ steht nach alles, etwas, nichts.||welches
+Der Pokal, für {_} wir so viel trainiert haben, steht jetzt in unserer Schule.||den|dem|der|der Pokal: Die Präposition für steht vorne, und nach für kommt Akkusativ → für den.||welchen
+Die Schulbibliothek, {_} im ersten Stock ist, hat jetzt auch Comics.||die|der|deren|die Schulbibliothek → die/die/der. Im Satzteil nach dem Komma: sie ist im ersten Stock (Nominativ) → die.||welche
+Wir haben ein Kaninchen, {_} wir jeden Abend eine Karotte geben.|(das Kaninchen)|dem|das|dessen|das Kaninchen → das/das/dem. Im Satzteil nach dem Komma: wir geben ihm eine Karotte (Dativ) → dem.||welchem
+Ich suche meinen Turnbeutel, {_} ich gestern in der Umkleide vergessen habe.||den|der|dessen|der Turnbeutel → der/den/dem. Im Satzteil nach dem Komma: ich habe ihn vergessen (Akkusativ) → den.||welchen`},
+ {stage:89, kind:"order", hint:"Welcher Satz ist richtig?", data:`Mein Fußball, den ich zum Geburtstag bekommen habe, ist schon kaputt.|Mein Fußball, der ich zum Geburtstag bekommen habe, ist schon kaputt.|Mein Fußball, der ich habe zum Geburtstag bekommen, ist schon kaputt.|der Fußball → der/den/dem. Im Satzteil nach dem Komma: ich habe ihn bekommen (Akkusativ) → den, und das Verb „habe“ steht am Ende.
+Meine Oma, der ich unsere Urlaubsfotos gezeigt habe, hat sich sehr gefreut.|Meine Oma, der ich habe unsere Urlaubsfotos gezeigt, hat sich sehr gefreut.|Meine Oma, die ich habe unsere Urlaubsfotos gezeigt, hat sich sehr gefreut.|die Oma → die/die/der. Im Satzteil nach dem Komma: ich habe ihr die Urlaubsfotos gezeigt (Dativ) → der, und das Verb „habe“ steht am Ende.
+Unser Hund, der sehr schnell rennen kann, fängt jeden Ball.|Unser Hund, den sehr schnell rennen kann, fängt jeden Ball.|Unser Hund, den kann sehr schnell rennen, fängt jeden Ball.|der Hund → der/den/dem. Im Satzteil nach dem Komma: er kann sehr schnell rennen (Nominativ) → der, und das Verb „kann“ steht am Ende.
+Die Mannschaft, deren Torwart so groß ist, hat noch kein Spiel verloren.|Die Mannschaft, dessen Torwart so groß ist, hat noch kein Spiel verloren.|Die Mannschaft, dessen Torwart ist so groß, hat noch kein Spiel verloren.|Der Torwart gehört zur Mannschaft (Nomen mit die), also Genitiv → deren, und das Verb „ist“ steht am Ende.
+Alle Schüler, die ihre Hausaufgabe vergessen, müssen nachsitzen.|Alle Schüler, die vergessen ihre Hausaufgabe, müssen nachsitzen.|Alle Schüler, denen vergessen ihre Hausaufgabe, müssen nachsitzen.|die Schüler (Mehrzahl) → die/die/denen. Im Satzteil nach dem Komma: sie vergessen ihre Hausaufgabe (Nominativ) → die, und das Verb „vergessen“ steht am Ende.
+Der Verein, bei dem ich spiele, hat einen neuen Trainer.|Der Verein, bei den spiele ich, hat einen neuen Trainer.|Der Verein, bei der spiele ich, hat einen neuen Trainer.|der Verein: Die Präposition bei steht vorne, und nach bei kommt Dativ → bei dem, und das Verb „spiele“ steht am Ende.
+Meine Großeltern, denen ich oft Sprachnachrichten schicke, wohnen in Hamburg.|Meine Großeltern, den ich oft Sprachnachrichten schicke, wohnen in Hamburg.|Meine Großeltern, den ich schicke oft Sprachnachrichten, wohnen in Hamburg.|die Großeltern (Mehrzahl) → die/die/denen. Im Satzteil nach dem Komma: ich schicke ihnen Sprachnachrichten (Dativ) → denen, und das Verb „schicke“ steht am Ende.
+Der Spieler, dem ich meinen Ball geliehen habe, ist krank.|Der Spieler, den ich meinen Ball geliehen habe, ist krank.|Der Spieler, den ich habe meinen Ball geliehen, ist krank.|der Spieler → der/den/dem. Im Satzteil nach dem Komma: ich habe ihm meinen Ball geliehen (Dativ) → dem, und das Verb „habe“ steht am Ende.
+Meine neuen Turnschuhe, die ich gestern gekauft habe, sind mir zu klein.|Meine neuen Turnschuhe, den ich habe gestern gekauft, sind mir zu klein.|Meine neuen Turnschuhe, denen ich habe gestern gekauft, sind mir zu klein.|die Turnschuhe (Mehrzahl) → die/die/denen. Im Satzteil nach dem Komma: ich habe sie gekauft (Akkusativ) → die, und das Verb „habe“ steht am Ende.
+Die Freundin, mit der meine Schwester jeden Tag telefoniert, wohnt in Berlin.|Die Freundin, mit dem meine Schwester jeden Tag telefoniert, wohnt in Berlin.|Die Freundin, mit dem telefoniert meine Schwester jeden Tag, wohnt in Berlin.|die Freundin: Die Präposition mit steht vorne, und nach mit kommt Dativ → mit der, und das Verb „telefoniert“ steht am Ende.`},
+ {stage:89, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Der neue Torwart, [der] wir gestern kennengelernt haben, ist sehr nett.|den|dem|die|der Torwart → der/den/dem. Im Satzteil nach dem Komma: wir haben ihn kennengelernt (Akkusativ) → den.|welchen
+Die Trainerin, der wir einen Pokal geschenkt haben, hat sich sehr gefreut.|-|||Der Satz ist richtig. die Trainerin → die/die/der. Im Satzteil nach dem Komma: wir haben ihr einen Pokal geschenkt (Dativ) → der.
+Das sind die Spieler, [den] der Trainer am meisten vertraut.|denen|die|dem|die Spieler (Mehrzahl) → die/die/denen. Im Satzteil nach dem Komma: der Trainer vertraut ihnen (Dativ) → denen.|welchen
+Wir haben einen Hausmeister, [deren] Hund immer mit in die Schule kommt.|dessen|dem|den|Der Hund gehört dem Hausmeister (Nomen mit der), also Genitiv → dessen.|
+Die Turnhalle, [der] neben der Schule steht, ist ganz neu.|die|das|den|die Turnhalle → die/die/der. Im Satzteil nach dem Komma: sie steht neben der Schule (Nominativ) → die.|welche
+Mein Bruder hat eine Katze, die nachts gern auf seinem Bett schläft.|-|||Der Satz ist richtig. die Katze → die/die/der. Im Satzteil nach dem Komma: sie schläft auf seinem Bett (Nominativ) → die.
+Mein Opa, [den] ich am Wochenende im Garten helfe, ist schon achtzig.|dem|der|denen|der Opa → der/den/dem. Im Satzteil nach dem Komma: ich helfe ihm im Garten (Dativ) → dem.|welchem
+Die Zuschauer, [denen] hinter dem Tor stehen, singen die ganze Zeit.|die|der|den|die Zuschauer (Mehrzahl) → die/die/denen. Im Satzteil nach dem Komma: sie stehen hinter dem Tor (Nominativ) → die.|welche
+Fangen ist ein Spiel, bei dem man viel rennen muss.|-|||Der Satz ist richtig. das Spiel: Die Präposition bei steht vorne, und nach bei kommt Dativ → bei dem.
+Meine Tante, [dessen] Garten sehr groß ist, schenkt uns oft Äpfel.|deren|der|die|Der Garten gehört der Tante (Nomen mit die), also Genitiv → deren.|`},
+ {stage:90, kind:"cloze", hint:"Welches Wort passt?", data:`Paula schrieb gestern den Test mit, {_} sie Halsschmerzen hatte.|(weil, obwohl oder damit?)|obwohl|weil|damit|Es passiert, auch wenn etwas dagegen spricht: obwohl. Nach obwohl steht das Verb am Ende: hatte.||obgleich;auch wenn;obschon;wenngleich
+Unsere Turnhalle ist kaputt. {_} fällt der Sportunterricht heute aus.|(Trotz, Deshalb oder Trotzdem?)|Deshalb|Trotzdem|Trotz|Ergebnis: deshalb. Nach deshalb kommt sofort das Verb: Deshalb fällt.||Deswegen;Darum;Daher;Also
+Wir nehmen den Regenschirm mit, {_} der Himmel ist ganz grau.|(aber, deshalb oder denn?)|denn|aber|deshalb|Grund: denn. Nach denn bleibt alles wie im normalen Satz: der Himmel ist.||
+Mein Onkel schnitt die Pizza, {_} er sie aus dem Ofen geholt hatte.|(nachdem, während oder bevor?)|nachdem|während|bevor|Der Satz mit nachdem ist schon vorher passiert: Zuerst holte er die Pizza aus dem Ofen, dann schnitt er sie. Nach nachdem steht das Verb am Ende: geholt hatte.||als;sobald
+Wir fahren schon früh los, {_} pünktlich beim Turnier zu sein.|(um, damit oder weil?)|um|damit|weil|Ziel, gleiche Person in beiden Teilen (wir): meistens um … zu. Am Ende steht zu sein.||
+Der Trainer lobte unsere Abwehr, {_} wir kein einziges Tor bekommen hatten.|(obwohl, damit oder weil?)|weil|obwohl|damit|Grund: weil. Nach weil steht das Verb am Ende: bekommen hatten.||da;nachdem
+Der Elfmeter war schlecht geschossen, {_} ging der Ball ins Tor.|(trotz, trotzdem oder deshalb?)|trotzdem|deshalb|trotz|Es passiert, auch wenn etwas dagegen spricht: trotzdem. Nach trotzdem kommt sofort das Verb: ging.||dennoch;nichtsdestotrotz
+Ich verstecke mein Handy, {_} meine kleine Schwester es nicht findet.|(obwohl, weil oder damit?)|damit|obwohl|weil|Ziel, andere Person (ich, meine Schwester): damit. Nach damit steht das Verb am Ende: findet.||sodass;so dass
+Oma passt auf das Baby auf, {_} Mama beim Einkaufen ist.|(nachdem, während oder bevor?)|während|nachdem|bevor|Zur gleichen Zeit: während. Nach während steht das Verb am Ende: ist.||solange;wenn
+Opa fährt jeden Tag viele Kilometer Rad, {_} er schon 80 ist.|(damit, obwohl oder weil?)|obwohl|damit|weil|Es passiert, auch wenn etwas dagegen spricht: obwohl. Nach obwohl steht das Verb am Ende: ist.||obgleich;auch wenn;obschon;wenngleich
+Jakob hatte seine Brille vergessen, {_} sah er an der Tafel nichts.|(denn, trotzdem oder deshalb?)|deshalb|trotzdem|denn|Ergebnis: deshalb. Nach deshalb kommt sofort das Verb: sah.||deswegen;darum;daher;also
+Wir waren schon eine Stunde in der Halle, {_} das Turnier anfing.|(bevor, nachdem oder während?)|bevor|nachdem|während|Der Teil mit bevor passiert später: Zuerst waren wir in der Halle, dann fing das Turnier an. Nach bevor steht das Verb am Ende: anfing.||ehe;als
+{_} die Straßenbahn Verspätung hatte, kam Jana zu spät zum Training.|(Damit, Weil oder Obwohl?)|Weil|Damit|Obwohl|Grund: weil. Steht der Satz mit weil vorne, kommt nach dem Komma sofort das Verb: kam.||Da;Als
+Papa erklärt mir die Matheaufgabe noch einmal, {_} ich sie besser verstehe.|(damit, um oder weil?)|damit|um|weil|Ziel, andere Person (Papa, ich): damit. Nach damit steht das Verb am Ende: verstehe.||sodass;so dass
+Ich hatte die Vokabeln dreimal gelernt. {_} wusste ich im Test fast nichts.|(Deshalb, Weil oder Trotzdem?)|Trotzdem|Deshalb|Weil|Es passiert, auch wenn etwas dagegen spricht: trotzdem. Nach trotzdem kommt sofort das Verb: Trotzdem wusste ich.||Dennoch;Nichtsdestotrotz
+Wasch dir die Hände, {_} du dich an den Tisch setzt.|(bevor, während oder nachdem?)|bevor|während|nachdem|Der Teil mit bevor passiert später: Zuerst die Hände waschen, dann an den Tisch setzen.||ehe
+Es hat die ganze Nacht geschneit, {_} bauen wir jetzt einen Schneemann.|(deshalb, weil oder trotzdem?)|deshalb|weil|trotzdem|Ergebnis: deshalb. Nach deshalb kommt sofort das Verb: bauen.||deswegen;darum;daher;also
+{_} wir nur neun Spieler hatten, holten wir den Pokal.|(Bevor, Obwohl oder Weil?)|Obwohl|Bevor|Weil|Es passiert, auch wenn etwas dagegen spricht: obwohl. Steht der Satz mit obwohl vorne, kommt nach dem Komma sofort das Verb: holten.||Obgleich;Auch wenn;Obschon;Wenngleich
+Emil durfte gestern nicht mitspielen, {_} er seine Fußballschuhe vergessen hatte.|(weil, bevor oder obwohl?)|weil|bevor|obwohl|Grund: weil. Nach weil steht das Verb am Ende: vergessen hatte.||da;nachdem
+Mama schreibt mir eine Einkaufsliste, {_} ich nichts vergesse.|(weil, damit oder obwohl?)|damit|weil|obwohl|Ziel, andere Person (Mama, ich): damit. Nach damit steht das Verb am Ende: vergesse.||sodass;so dass
+Ella ist erst neun Jahre alt. {_} darf sie schon allein mit dem Bus fahren.|(Dann, Deshalb oder Trotzdem?)|Trotzdem|Deshalb|Dann|Es passiert, auch wenn etwas dagegen spricht: trotzdem. Nach trotzdem kommt sofort das Verb: darf.||Dennoch;Nichtsdestotrotz
+{_} wir am See angekommen waren, sprang Tom sofort ins Wasser.|(Bevor, Nachdem oder Während?)|Nachdem|Bevor|Während|Der Satz mit nachdem ist schon vorher passiert: Zuerst kamen wir an, dann sprang Tom ins Wasser. Steht dieser Satz vorne, kommt nach dem Komma sofort das Verb: sprang.||Als;Sobald
+Unsere Fans jubeln laut, {_} wir haben das Spiel gewonnen.|(denn, trotzdem oder aber?)|denn|aber|trotzdem|Grund: denn. Nach denn bleibt alles wie im normalen Satz: wir haben.||
+Felix spart sein Taschengeld, {_} sich neue Torwarthandschuhe zu kaufen.|(weil, um oder damit?)|um|weil|damit|Ziel, gleiche Person in beiden Teilen (Felix): meistens um … zu. Am Ende steht zu kaufen.||
+Wir sind im Flur ganz leise, {_} Opa nicht aufwacht.|(weil, obwohl oder damit?)|damit|weil|obwohl|Ziel, andere Person (wir, Opa): damit. Nach damit steht das Verb am Ende: aufwacht.||sodass;so dass
+Nina nimmt heute ihre Mütze mit, {_} es draußen schneit.|(obwohl, damit oder weil?)|weil|obwohl|damit|Grund: weil. Nach weil steht das Verb am Ende: schneit.||da
+Es war schon dunkel, {_} liefen wir noch zwei Runden um den Sportplatz.|(trotzdem, trotz oder deshalb?)|trotzdem|trotz|deshalb|Es passiert, auch wenn etwas dagegen spricht: trotzdem. Nach trotzdem kommt sofort das Verb: liefen.||dennoch;nichtsdestotrotz
+Meine Schwester hat am Freitag Geburtstag. {_} backen wir heute einen Kuchen.|(Trotzdem, Deshalb oder Denn?)|Deshalb|Trotzdem|Denn|Ergebnis: deshalb. Nach deshalb kommt sofort das Verb: backen.||Deswegen;Darum;Daher;Also
+Ich räume jetzt noch mein Zimmer auf, {_} ich keine Lust habe.|(obwohl, weil oder damit?)|obwohl|weil|damit|Es passiert, auch wenn etwas dagegen spricht: obwohl. Nach obwohl steht das Verb am Ende: habe.||obgleich;auch wenn;obschon;wenngleich
+Ich hielt die ganze Zeit die Leiter fest, {_} Papa die Lampe wechselte.|(bevor, nachdem oder während?)|während|bevor|nachdem|Zur gleichen Zeit: während. Nach während steht das Verb am Ende: wechselte.||solange;als
+Frau Berger spricht sehr laut, {_} alle sie verstehen.|(um, weil oder damit?)|damit|um|weil|Ziel, andere Person (Frau Berger, alle): damit. Nach damit steht das Verb am Ende: verstehen.||sodass;so dass`},
+ {stage:90, kind:"order", hint:"Welcher Satz ist richtig?", data:`Moritz war sauer, weil sein Bruder die Kekse gegessen hatte.|Moritz war sauer, weil sein Bruder hatte die Kekse gegessen.|Moritz war sauer, weil sein Bruder hatte gegessen die Kekse.|Grund: weil. Nach weil steht das Verb am Ende: gegessen hatte.
+Obwohl das Wasser sehr kalt war, sprang mein Onkel hinein.|Obwohl das Wasser war sehr kalt, mein Onkel sprang hinein.|Obwohl war das Wasser sehr kalt, mein Onkel sprang hinein.|Nach obwohl steht das Verb am Ende: sehr kalt war. Steht dieser Satz vorne, kommt nach dem Komma sofort das Verb: sprang mein Onkel.
+Der Platz war ganz nass. Trotzdem trainierten wir bis zum Ende.|Der Platz war ganz nass. Trotzdem wir trainierten bis zum Ende.|Der Platz war ganz nass. Trotzdem wir bis zum Ende trainierten.|Es passiert, auch wenn etwas dagegen spricht: Trotzdem. Danach kommt sofort das Verb: Trotzdem trainierten wir.
+Ben hatte kaum geschlafen. Trotzdem schoss er zwei Tore.|Ben hatte kaum geschlafen. Trotzdem er schoss zwei Tore.|Ben hatte kaum geschlafen. Trotzdem er zwei Tore schoss.|Es passiert, auch wenn etwas dagegen spricht: Trotzdem. Danach kommt sofort das Verb: Trotzdem schoss er.
+Ich mache die Musik leiser, damit mein Bruder schlafen kann.|Ich mache die Musik leiser, um mein Bruder schlafen kann.|Ich mache die Musik leiser, um mein Bruder kann schlafen.|Ziel, andere Person (ich, mein Bruder): damit. Nach damit steht das Verb am Ende: schlafen kann.
+Weil der Rasen gefroren war, fiel das Spiel aus.|Weil der Rasen war gefroren, fiel das Spiel aus.|Weil der Rasen war gefroren, das Spiel fiel aus.|Nach weil steht das Verb am Ende: gefroren war. Steht dieser Satz vorne, kommt nach dem Komma sofort das Verb: fiel das Spiel aus.
+Heute ist Lara sehr glücklich, denn sie hat den Wettlauf gewonnen.|Heute ist Lara sehr glücklich, denn sie den Wettlauf gewonnen hat.|Heute ist Lara sehr glücklich, denn sie den Wettlauf hat gewonnen.|Nach denn bleibt alles wie im normalen Satz: sie hat den Wettlauf gewonnen.
+Der Aufzug war kaputt, deshalb mussten wir die Treppe nehmen.|Der Aufzug war kaputt, deshalb wir mussten die Treppe nehmen.|Der Aufzug war kaputt, deshalb wir die Treppe nehmen mussten.|Ergebnis: deshalb. Danach kommt sofort das Verb: deshalb mussten wir.
+Nachdem der Schiedsrichter gepfiffen hatte, liefen alle Spieler los.|Nachdem der Schiedsrichter hatte gepfiffen, liefen alle Spieler los.|Nachdem der Schiedsrichter hatte gepfiffen, alle Spieler liefen los.|Der Satz mit nachdem ist schon vorher passiert. Nach nachdem steht das Verb am Ende: gepfiffen hatte. Steht dieser Satz vorne, kommt nach dem Komma sofort das Verb: liefen alle Spieler los.
+Während Oma das Essen kochte, deckten wir den Tisch.|Während Oma kochte das Essen, deckten wir den Tisch.|Während Oma kochte das Essen, den Tisch deckten wir.|Nach während steht das Verb am Ende: das Essen kochte. Steht dieser Satz vorne, kommt nach dem Komma sofort das Verb: deckten wir.
+Opa spielte mit uns Karten, obwohl er eigentlich schlafen wollte.|Opa spielte mit uns Karten, obwohl er wollte eigentlich schlafen.|Opa spielte mit uns Karten, obwohl wollte er eigentlich schlafen.|Es passiert, auch wenn etwas dagegen spricht: obwohl. Nach obwohl steht das Verb am Ende: schlafen wollte.
+Mein Fahrrad hatte einen Platten. Deshalb musste ich zu Fuß gehen.|Mein Fahrrad hatte einen Platten. Deshalb ich musste zu Fuß gehen.|Mein Fahrrad hatte einen Platten. Deshalb ich zu Fuß gehen musste.|Ergebnis: Deshalb. Danach kommt sofort das Verb: Deshalb musste ich.
+Der Test war sehr schwer. Trotzdem bekam Ida eine gute Note.|Der Test war sehr schwer. Trotzdem Ida bekam eine gute Note.|Der Test war sehr schwer. Trotzdem Ida eine gute Note bekam.|Es passiert, auch wenn etwas dagegen spricht: Trotzdem. Danach kommt sofort das Verb: Trotzdem bekam Ida.
+Sonntags stehe ich früh auf, um mit Papa eine Runde zu joggen.|Sonntags stehe ich früh auf, um mit Papa zu joggen eine Runde.|Sonntags stehe ich früh auf, um mit Papa joggen eine Runde.|Ziel, gleiche Person in beiden Teilen (ich): meistens um … zu. Am Ende steht zu joggen.
+Bevor der Unterricht anfing, aß Paul ein Brötchen.|Bevor der Unterricht anfing, Paul aß ein Brötchen.|Bevor der Unterricht fing an, Paul aß ein Brötchen.|Nach bevor steht das Verb am Ende: anfing. Steht dieser Satz vorne, kommt nach dem Komma sofort das Verb: aß Paul.`},
+ {stage:90, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Ich setze meine Mütze auf, [den] draußen ist es eiskalt.|denn|obwohl|deshalb|Grund: denn, mit zwei n. Nach denn bleibt alles wie im normalen Satz: draußen ist es eiskalt.|
+Unsere Katze ist ziemlich dick, [weil] sie nur wenig frisst.|obwohl|um|aber|Wenig fressen spricht gegen dick sein. Es passiert, auch wenn etwas dagegen spricht: obwohl.|obgleich;auch wenn;obschon;wenngleich
+Bevor wir ins Becken springen, müssen wir duschen.|-|||Der Satz ist richtig. Der Teil mit bevor passiert später. Nach dem Komma kommt sofort das Verb: müssen wir.
+Ich leihe Jan mein Ladekabel, [um] er seine Mutter anrufen kann.|damit|dann|aber|Ziel, andere Person (ich, Jan): damit. Nach damit steht das Verb am Ende: anrufen kann.|sodass;so dass
+Der Bus war sehr voll. [Trotz] stiegen wir noch ein.|Trotzdem|Weil|Obwohl|Nach trotz steht ein Nomen. Hier spricht etwas dagegen, und danach kommt sofort das Verb: Trotzdem stiegen wir ein.|Dennoch;Nichtsdestotrotz
+Noah ging früh ins Bett, [obwohl] er sehr müde war.|weil|um|denn|Noah war müde. Das ist der Grund: weil.|da
+Unser Torwart hatte am Samstag hohes Fieber. [Deshalb] hielt er fast jeden Ball.|Trotzdem|Trotz|Obwohl|Fieber spricht gegen ein gutes Spiel. Es passiert, auch wenn etwas dagegen spricht: Trotzdem hielt er.|Dennoch;Nichtsdestotrotz
+Wir trainieren heute in der Halle, denn der Rasen ist zu nass.|-|||Der Satz ist richtig. Grund: denn. Nach denn bleibt alles wie im normalen Satz: der Rasen ist.
+Der Akku war leer, [weil] konnte ich nicht zurückschreiben.|deshalb|obwohl|denn|Ergebnis: deshalb. Nach deshalb kommt sofort das Verb: konnte ich.|deswegen;darum;daher;also
+Wir machen im Kino die Handys aus, [weil] sich niemand ärgert.|damit|um|denn|Ziel, andere Person (wir, niemand): damit. Nach damit steht das Verb am Ende: ärgert.|sodass;so dass`},
+ {stage:91, kind:"cloze", hint:"Plusquamperfekt: Welche Form passt?", data:`Mama war sauer auf mich. Ich hatte zu lange {_}.|(telefonieren)|telefoniert|telefonierte|telefonieren|Zuerst telefoniert, dann war Mama sauer: Plusquamperfekt mit hatte + Partizip. telefonieren → telefoniert.||
+Nachdem die Fans lange gewartet {_}, kamen die Spieler aus der Kabine.|(hatte oder war?)|hatten|waren|hatte|warten hat im Perfekt haben. die Fans (sie): hatten gewartet.|war|
+Nachdem der Schiedsrichter gepfiffen hatte, {_} Felix den Elfmeter.|(schießen)|schoss|schießt|schießen|Zuerst gepfiffen (Plusquamperfekt), dann geschossen: Präteritum. schießen → schoss.||
+Bevor wir verreisten, {_} wir die Blumen zur Nachbarin gebracht.|(hatte oder war?)|hatten|waren|hattest|Mit bevor kann der andere Teil im Plusquamperfekt stehen: Er passiert zuerst. bringen hat im Perfekt haben. wir: hatten gebracht.|warst|
+Als ich am Bahnhof ankam, {_} der Zug schon abgefahren.|(hatte oder war?)|war|hatte|waren|Zuerst fuhr der Zug ab, dann kam ich an. abfahren hat im Perfekt sein. der Zug (er): war abgefahren.|hatten|
+Ben kannte das Ende des Films schon. Sein Bruder hatte es ihm {_}.|(erzählen)|erzählt|erzählte|erzählen|Zuerst erzählt, dann kannte Ben das Ende: Plusquamperfekt mit hatte + Partizip. erzählen → erzählt.||
+Du konntest kaum noch laufen, weil du zwei Stunden trainiert {_}.|(hatte oder war?)|hattest|warst|hatte|trainieren hat im Perfekt haben. du: hattest trainiert. Nach weil steht hattest am Ende.|war|
+Papa wollte noch vorlesen, aber meine kleine Schwester war schon {_}.|(einschlafen)|eingeschlafen|schlief ein|einschlafen|Zuerst eingeschlafen, dann wollte Papa vorlesen: war + Partizip. einschlafen → eingeschlafen.||
+Nachdem wir die Fenster geputzt hatten, {_} Mama uns ein Eis.|(kaufen)|kaufte|kauft|kaufen|Zuerst geputzt (Plusquamperfekt), dann das Eis: Präteritum. kaufen → kaufte.||
+Wir {_} den Kuchen schon gegessen, als Papa nach Hause kam.|(hatte oder war?)|hatten|waren|hatte|Zuerst gegessen, dann kam Papa: Plusquamperfekt. essen hat im Perfekt haben. wir: hatten gegessen.|war|
+Wir räumten allein die Küche auf, weil Oma schon nach Hause gefahren {_}.|(hatte oder war?)|war|hatte|wart|fahren (nach Hause) hat im Perfekt sein. Oma: war gefahren. Nach weil steht war am Ende.|hattet|
+Am Samstag kamen zwölf Kinder zur Party. Sara hatte die ganze Klasse {_}.|(einladen)|eingeladen|lud ein|einladen|Zuerst eingeladen, dann kamen die Kinder: hatte + Partizip. einladen → eingeladen.||
+Ich hatte mein Handy zu Hause gelassen. Deshalb {_} ich gestern meine Mutter nicht anrufen.|(können)|konnte|kann|können|A steht im Plusquamperfekt (hatte gelassen), B im Präteritum: konnte.||
+Als Noah ins Kino kam, {_} sein Freund die Karten schon gekauft.|(hatte oder war?)|hatte|war|hattest|kaufen hat im Perfekt haben. sein Freund (er): hatte gekauft.|warst|
+Tante Eva freute sich sehr. Wir hatten sie lange nicht {_}.|(besuchen)|besucht|besuchte|besuchen|Zuerst lange nicht besucht, dann die Freude: hatte + Partizip. besuchen → besucht.||
+Der Trainer erzählte uns, dass Elias zu einem anderen Verein gegangen {_}.|(hatte oder war?)|war|hatte|warst|gehen hat im Perfekt sein. Elias (er): war gegangen. Nach dass steht war am Ende.|hattest|
+Nachdem Paula ihre Brille {_}, konnte sie endlich weiterlesen.|(finden, Plusquamperfekt)|gefunden hatte|fand|gefunden war|Zuerst gefunden, dann weitergelesen: nachdem + Plusquamperfekt. finden hat im Perfekt haben: gefunden hatte.||
+Als es zu schneien anfing, {_} wir schon auf den Schulhof gelaufen.|(hatte oder war?)|waren|hatten|war|Zuerst gelaufen, dann fing es an zu schneien. laufen hat im Perfekt sein. wir: waren gelaufen.|hatte|
+Nachdem Lara aufgestanden war, {_} sie mit dem Hund raus.|(gehen)|ging|geht|gehen|Zuerst aufgestanden (Plusquamperfekt), dann raus: Präteritum. gehen → ging.||
+Emma bekam von allen viel Lob. Sie hatte die Geschichte ganz allein {_}.|(schreiben)|geschrieben|schrieb|schreiben|Zuerst geschrieben, dann das Lob: hatte + Partizip. schreiben → geschrieben.||
+Als ich aufwachte, {_} mein Opa schon aufgestanden.|(hatte oder war?)|war|hatte|waren|aufstehen hat im Perfekt sein. mein Opa (er): war aufgestanden.|hatten|
+Bevor die Nachbarn kamen, hatte Oma einen Apfelkuchen {_}.|(backen)|gebacken|backte|backen|Mit bevor kann der andere Teil im Plusquamperfekt stehen: Er passiert zuerst. hatte + Partizip. backen → gebacken.||
+Nachdem wir das Finale gewonnen hatten, {_} der Trainer eine kurze Rede.|(halten)|hielt|hält|halten|Zuerst gewonnen (Plusquamperfekt), dann die Rede: Präteritum. halten → hielt.||
+Ich durfte zu Paul gehen, weil ich mein Zimmer aufgeräumt {_}.|(hatte oder war?)|hatte|war|hatten|aufräumen hat im Perfekt haben. ich: hatte aufgeräumt. Nach weil steht hatte am Ende.|waren|
+Der Ball lag auf dem Garagendach. Mein Bruder hatte ihn zu hoch {_}.|(werfen)|geworfen|warf|werfen|Zuerst geworfen, dann lag der Ball oben: hatte + Partizip. werfen → geworfen.||
+Am Abend erzählte Papa, dass er unseren alten Lehrer getroffen {_}.|(hatte oder war?)|hatte|war|hattet|treffen hat im Perfekt haben. Papa (er): hatte getroffen. Nach dass steht hatte am Ende.|wart|
+Jan hatte seine Tasche gepackt. Danach {_} er zur Bushaltestelle.|(laufen)|lief|läuft|laufen|A (gepackt) steht im Plusquamperfekt, B im Präteritum. laufen → lief.||
+Mama wusste schon alles über das Spiel. Der Trainer hatte sie {_}.|(anrufen)|angerufen|rief an|anrufen|Zuerst angerufen, dann wusste Mama alles: hatte + Partizip. anrufen → angerufen.||
+Nachdem die Gäste gegangen {_}, spielten wir noch ein Brettspiel.|(hatte oder war?)|waren|hatten|warst|gehen hat im Perfekt sein. die Gäste (sie): waren gegangen.|hattest|`},
+ {stage:91, kind:"order", hint:"Welcher Satz ist richtig?", data:`Nachdem Opa angekommen war, packten wir die Geschenke aus.|Nachdem Opa angekommen hatte, packten wir die Geschenke aus.|Nachdem Opa angekommen hatte, wir packten die Geschenke aus.|ankommen hat im Perfekt sein: war angekommen. Nach dem Komma kommt sofort das Verb: packten wir.
+Lena konnte nicht schlafen, weil sie zu viel Cola getrunken hatte.|Lena konnte nicht schlafen, weil sie zu viel Cola getrunken war.|Lena konnte nicht schlafen, weil sie war zu viel Cola getrunken.|trinken hat im Perfekt haben: hatte getrunken. Nach weil steht hatte ganz am Ende.
+Weil Jan die Pizza schon bestellt hatte, deckten wir den Tisch.|Weil Jan die Pizza schon bestellt hatte, wir deckten den Tisch.|Weil Jan die Pizza schon hatte bestellt, wir deckten den Tisch.|Nach weil steht hatte am Ende. Nach dem Komma kommt sofort das Verb: deckten wir.
+Der Trainer schimpfte, weil Ben zu spät gekommen war.|Der Trainer schimpfte, weil Ben war zu spät gekommen.|Der Trainer schimpfte, weil Ben hatte zu spät gekommen.|kommen hat im Perfekt sein: war gekommen. Nach weil steht war ganz am Ende.
+Nachdem meine Freunde gegangen waren, räumte ich mein Zimmer auf.|Nachdem meine Freunde gegangen hatten, räumte ich mein Zimmer auf.|Nachdem meine Freunde gegangen hatten, ich räumte mein Zimmer auf.|gehen hat im Perfekt sein. meine Freunde (sie): waren gegangen. Nach dem Komma kommt sofort das Verb.
+Beim Bäcker merkte Tom, dass er sein Geld vergessen hatte.|Beim Bäcker merkte Tom, dass er hatte sein Geld vergessen.|Beim Bäcker merkte Tom, dass er war sein Geld vergessen.|vergessen hat im Perfekt haben: hatte vergessen. Nach dass steht hatte ganz am Ende.
+Nachdem der Hausmeister den Schlüssel gefunden hatte, öffnete er die Turnhalle.|Nachdem der Hausmeister den Schlüssel gefunden hatte, er öffnete die Turnhalle.|Nachdem der Hausmeister den Schlüssel fand, er öffnete die Turnhalle.|Zuerst gefunden, dann geöffnet: nachdem + Plusquamperfekt (gefunden hatte). Nach dem Komma kommt sofort das Verb.
+Die Mannschaft feierte, weil sie das Turnier gewonnen hatte.|Die Mannschaft feierte, weil sie hatte das Turnier gewonnen.|Die Mannschaft feierte, weil sie war das Turnier gewonnen.|gewinnen hat im Perfekt haben: hatte gewonnen. Nach weil steht hatte ganz am Ende.
+Nachdem Mama den Rasen gemäht hatte, grillten wir im Garten.|Nachdem Mama den Rasen gemäht hatte, wir grillten im Garten.|Nachdem Mama den Rasen gemäht hatten, wir grillten im Garten.|hatte passt zur Person: Mama hatte gemäht. Nach dem Komma kommt sofort das Verb im Präteritum: grillten wir.`},
+ {stage:91, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Nachdem wir die Sandburg gebaut [waren], gingen wir schwimmen.|hatten|hattet|wart|bauen hat im Perfekt haben. wir: hatten gebaut.|
+Hannah konnte wieder mit dem Rad fahren, weil Papa den Reifen geflickt hatte.|-|||Der Satz ist richtig. flicken hat im Perfekt haben: hatte geflickt. Nach weil steht hatte am Ende.
+Nachdem Anna ins Bett gegangen [hatte], rief ihre Freundin an.|war|warst|hattest|gehen (ins Bett) hat im Perfekt sein. Anna: war gegangen.|
+Als Mama in die Küche kam, hatte Lara das Geschirr schon [spülte].|gespült|spült|spülen|Nach hatte steht das Partizip: spülen → gespült.|
+Meine Eltern [hatte] den Tisch schon gedeckt, als ich vom Training kam.|hatten|hattet|habt|hatte und war passen zur Person. meine Eltern (sie): hatten gedeckt.|
+Nina erzählte viel von den Ferien. Sie war bei ihrer Oma am Bodensee gewesen.|-|||Der Satz ist richtig. sein hat im Perfekt sein: war gewesen.
+Felix war froh, weil er sein Trikot unter dem Bett gefunden [war].|hatte|hattest|warst|finden hat im Perfekt haben. Felix (er): hatte gefunden.|
+Mein Onkel [hatte] schon losgefahren, als wir ankamen.|war|wart|hattest|losfahren hat im Perfekt sein. mein Onkel (er): war losgefahren.|
+Als der Unterricht begann, war Moritz noch nicht angekommen.|-|||Der Satz ist richtig. ankommen hat im Perfekt sein: war angekommen.
+Nachdem Jakob ins Freibad gefahren [waren], kaufte er Pommes.|war|warst|wart|hatte und war passen zur Person. Jakob (er): war gefahren.|`},
+ {stage:92, kind:"cloze", hint:"Welche Form passt?", data:`Wenn es nicht regnen würde, {_} ich mehr Lust auf den Ausflug.|(haben)|hätte|hättest|hätten|Nicht wirklich so (es regnet). Nach dem wenn-Satz mit würde: ich hätte.|
+Ich habe kein Geld dabei. Ich {_} dir jetzt so gern ein Eis kaufen.|(werden)|würde|wurde|würdest|Nur ein Wunsch, ich habe kein Geld dabei: ich würde + Infinitiv (kaufen).|wurdest|
+Gestern {_} mein Bruder Bauchweh und ging früh ins Bett.|(haben)|hatte|hätte|hat|Das ist gestern wirklich passiert: Präteritum, er hatte.|hätten
+Deine Schuhe sind ganz kaputt. Du {_} dir neue kaufen.|(sollen, als Rat)|solltest|sollte|sollten|Einen Rat geben: sollen → du solltest.|
+Wenn du ein Fahrrad hättest, {_} du viel schneller zur Schule kommen.|(werden)|würdest|würde|würden|Nur vorgestellt (du hast kein Fahrrad): du würdest + Infinitiv (kommen).|
+Entschuldigung, wir {_} gern einen Tisch für vier Personen.|(haben)|hätten|hatten|hättet|Höflich bitten: wir hätten gern …|hattet|
+Wenn ihr in unserer Mannschaft spielen würdet, {_} wir viel stärker.|(sein)|wären|wäre|wärst|Nur vorgestellt, ihr spielt nicht bei uns. Bei wir: wären.|
+Ich habe keinen großen Bruder. Wenn ich einen {_}, würde er mich zum Training fahren.|(haben)|hätte|hatte|hättest|Nicht wirklich so (kein großer Bruder). Im wenn-Satz steht das Verb am Ende: ich hätte.|hattest
+Wir haben schon wieder verloren. Wir {_} öfter zusammen trainieren.|(sollen, als Rat)|sollten|solltet|sollte|Einen Rat geben: sollen → wir sollten.|
+Wenn Papa am Wochenende frei hätte, {_} er bei meinem Spiel dabei.|(sein)|wäre|war|wären|Nicht wirklich so (Papa hat nicht frei). Bei er (Papa): wäre.|waren|wär
+Draußen schneit es. Sonst {_} wir jetzt im Garten Fußball spielen.|(werden)|würden|wurden|würdet|Es schneit wirklich, das Spielen ist nur vorgestellt: wir würden + Infinitiv (spielen).|wurdet|
+Wenn unser Trainer heute da wäre, {_} wir bestimmt besser spielen.|(werden)|würden|würde|würdet|Nicht wirklich so (der Trainer ist nicht da): wir würden + Infinitiv (spielen).|
+Mein Training fällt morgen vielleicht aus. Wenn ich dann Zeit {_}, komme ich zu deinem Spiel.|(haben)|habe|hätte|hatte|Kann wirklich passieren (das Training fällt vielleicht aus), danach steht komme im Präsens: ich habe.|
+Mein Cousin ist erst acht. Wenn er älter wäre, {_} er länger aufbleiben.|(dürfen)|dürfte|durfte|dürftest|Nicht wirklich so (er ist erst acht): dürfen → er dürfte.|durftest|
+Wenn du mehr trinken würdest, {_} du nicht so oft Kopfschmerzen.|(haben)|hättest|hätte|hättet|Nur vorgestellt, du trinkst zu wenig. Bei du: hättest.|
+Meine Tante wohnt weit weg. Wenn sie uns besuchen {_}, könnten wir zusammen backen.|(werden)|würde|wurde|würdest|Nur vorgestellt (sie wohnt weit weg). Im wenn-Satz steht würde am Ende: besuchen würde.|wurdest|
+Es ist so kalt. Wenn es jetzt wärmer {_}, würden wir im See baden.|(sein)|wäre|war|wären|Nicht wirklich so (es ist kalt). Im wenn-Satz steht das Verb am Ende: wäre.|waren|wär
+Wenn wir morgen Schule hätten, {_} ich jetzt noch Mathe üben.|(müssen)|müsste|musste|müsstest|Nicht wirklich so (morgen ist keine Schule): müssen → ich müsste.|musstest
+Letzten Sonntag {_} mein Onkel mit uns im Stadion. Unser Verein gewann 2:0.|(sein)|war|wäre|ist|Das ist letzten Sonntag wirklich passiert: Präteritum, er war.|wären
+Mein Bruder hat noch kein Handy. Er {_} so gern eins.|(haben)|hätte|hatte|hatten|Ein Wunsch, er hat wirklich keins. Bei er: hätte.|
+Ihr habt morgen leider keine Zeit. Ihr {_} bestimmt gern zu unserem Spiel kommen.|(werden)|würdet|würden|würde|Nur ein Wunsch, ihr habt keine Zeit: ihr würdet + Infinitiv (kommen).|
+Der Ball ist über den Zaun geflogen. {_} du ihn mir bitte zurückwerfen?|(werden)|Würdest|Wurdest|Würde|Höflich bitten: Würdest du bitte …?|Wurde
+Ihr seid leider nicht im Verein. Wenn ihr im Verein {_}, könntet ihr beim Turnier mitspielen.|(sein)|wärt|wart|wären|Nicht wirklich so (ihr seid nicht im Verein). Bei ihr: wärt.|waren|wäret
+Wenn unser Torwart nicht krank wäre, {_} wir bessere Chancen.|(haben)|hätten|hätte|hättet|Nicht wirklich so (der Torwart ist krank). Bei wir: hätten.|
+Am Samstag soll die Sonne scheinen. Wenn das Wetter dann schön {_}, grillen wir im Garten.|(sein)|ist|wäre|war|Kann wirklich passieren (die Sonne soll scheinen), danach steht grillen im Präsens: ist.|
+Gestern {_} meine Cousine zwölf Jahre alt. Wir feierten mit einer großen Torte.|(werden)|wurde|würde|wird|Das ist gestern wirklich passiert: Präteritum, sie wurde.|
+Deine Eltern sagen leider Nein. Wenn sie nichts dagegen hätten, {_} du bei uns übernachten.|(können)|könntest|konntest|könnten|Nur vorgestellt, deine Eltern sind dagegen: können → du könntest.|konnten|
+Ihr seid ganz nass vom Regen. Ihr {_} euch schnell umziehen.|(sollen, als Rat)|solltet|sollten|sollte|Einen Rat geben: sollen → ihr solltet.|
+Wenn du kein Fieber hättest, {_} du heute beim Turnier dabei.|(sein)|wärst|wäre|wärt|Nicht wirklich so (du hast Fieber). Bei du: wärst.||wärest
+Ihr spielt nur am Handy. Wenn ihr den Tisch decken {_}, wären wir schneller fertig.|(werden)|würdet|wurdet|würden|Nur vorgestellt (ihr deckt den Tisch nicht). Im wenn-Satz steht würde am Ende: decken würdet.|wurden|
+Wenn du jetzt Ferien hättest, {_} du dann jeden Tag lange schlafen?|(werden)|würdest|wurdest|würden|Nur vorgestellt (jetzt sind keine Ferien): du würdest + Infinitiv (schlafen).|wurden
+Mein Opa kann nicht gut sehen. Wenn er besser sehen {_}, würde er wieder Auto fahren.|(können)|könnte|könntest|könnten|Nicht wirklich so (er sieht schlecht). Im wenn-Satz steht das Verb am Ende: könnte.|
+Guten Morgen! Ich {_} gern zwei Brezeln, bitte.|(haben)|hätte|hatte|hättest|Höflich bitten: ich hätte gern …|hattest
+Ihr geht immer spät ins Bett. Wenn ihr früher schlafen gehen würdet, {_} ihr morgens mehr Energie.|(haben)|hättet|hattet|hätten|Nur vorgestellt, ihr geht spät ins Bett. Bei ihr: hättet.|hatten
+Letzten Samstag {_} wir ein Turnier und kamen erst abends nach Hause.|(haben)|hatten|hätten|haben|Das ist letzten Samstag wirklich passiert: Präteritum, wir hatten.|hätte
+Mein Freund hat kein Ticket. Er {_} jetzt gern mit uns ins Stadion gehen.|(werden)|würde|würdest|würden|Ein Wunsch, er hat wirklich kein Ticket: er würde + Infinitiv (gehen).|`},
+ {stage:92, kind:"order", hint:"Welcher Satz ist richtig?", data:`Wenn Oma einen Garten hätte, würden wir Tomaten pflanzen.|Wenn Oma hätte einen Garten, würden wir Tomaten pflanzen.|Wenn Oma hätte einen Garten, wir würden Tomaten pflanzen.|Im wenn-Satz steht das Verb am Ende (hätte). Danach kommt sofort das Verb: würden wir.
+Mein Bruder würde mehr Tore schießen, wenn er schneller wäre.|Mein Bruder würde schießen mehr Tore, wenn er schneller wäre.|Mein Bruder würde schießen mehr Tore, wenn er wäre schneller.|Mit würde steht der Infinitiv am Ende (schießen). Im wenn-Satz steht das Verb am Ende (wäre).
+Wir würden draußen essen, wenn Papa einen Grill hätte.|Wir wurden draußen essen, wenn Papa einen Grill hätte.|Wir wurden draußen essen, wenn Papa hätte einen Grill.|Nur vorgestellt: wir würden + Infinitiv (wurden ohne ü ist Präteritum). Im wenn-Satz steht das Verb am Ende (hätte).
+Wenn die Pause länger wäre, könnten wir Fußball spielen.|Wenn die Pause wäre länger, wir könnten Fußball spielen.|Wenn die Pause wäre länger, könnten wir spielen Fußball.|Im wenn-Satz steht das Verb am Ende (wäre). Danach kommt sofort das Verb: könnten wir.
+Unsere Klasse würde nach Berlin fahren, wenn die Schule das Geld hätte.|Unsere Klasse würde fahren nach Berlin, wenn die Schule das Geld hätte.|Unsere Klasse würde fahren nach Berlin, wenn die Schule hätte das Geld.|Mit würde steht der Infinitiv am Ende (fahren). Im wenn-Satz steht das Verb am Ende (hätte).
+Wenn du mitfahren würdest, hätte ich viel mehr Spaß.|Wenn du mitfahren würdest, ich hätte viel mehr Spaß.|Wenn du würdest mitfahren, ich hätte viel mehr Spaß.|Im wenn-Satz steht das Verb am Ende (würdest). Danach kommt sofort das Verb: hätte ich.
+Wenn mein Freund hier wäre, würde er mich trösten.|Wenn mein Freund hier wäre, er würde mich trösten.|Wenn mein Freund hier wäre, er würde trösten mich.|Nach dem wenn-Satz kommt sofort das Verb (würde er). Mit würde steht der Infinitiv am Ende (trösten).
+Meine Schwester würde jeden Tag reiten, wenn wir ein Pferd hätten.|Meine Schwester wurde jeden Tag reiten, wenn wir hätten ein Pferd.|Meine Schwester würde jeden Tag reiten, wenn wir hatten ein Pferd.|Nur vorgestellt: sie würde, wir hätten (wurde ohne ü und hatten ohne ä sind Präteritum). Im wenn-Satz steht das Verb am Ende (hätten).`},
+ {stage:92, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Wenn mein Akku nicht leer wäre, [wurde] ich Mama sofort anrufen.|würde|würden|wurdest|Nur vorgestellt, der Akku ist leer: ich würde + Infinitiv (anrufen).|könnte;müsste
+Letzte Woche [hätte] mein Opa Geburtstag. Wir feierten alle zusammen.|hatte|hätten|hattet|Das ist letzte Woche wirklich passiert: Präteritum, er hatte.|
+Du hustest so stark. Du solltest heute nicht zum Training gehen.|-|||Der Satz ist richtig. Einen Rat geben: du solltest.
+Wenn mein Zimmer größer wäre, [hatte] ich Platz für ein Sofa.|hätte|hatten|habe|Nicht wirklich so (das Zimmer ist klein): ich hätte.|
+Es ist dunkel. Unser Platz hat kein Flutlicht. Wenn wir jetzt Licht [hatten], könnten wir weiterspielen.|hätten|hättet|hattet|Nicht wirklich so (kein Flutlicht): wir hätten.|
+Würdest du mir bitte deinen Radiergummi leihen?|-|||Der Satz ist richtig. Höflich bitten: Würdest du …?
+Wenn wir einen Ball hätten, würden wir jeden Tag Basketball [gespielt].|spielen|spielten|spielt|Nach würde steht der Infinitiv am Ende: spielen.|
+Der Rasen ist ganz nass. Wenn er jetzt trocken [war], könnten wir draußen trainieren.|wäre|wären|waren|Nicht wirklich so (der Rasen ist nass). Bei er (der Rasen): wäre.|wär
+Vorgestern [wäre] ich mit Mama beim Zahnarzt. Das dauerte lange.|war|waren|wart|Das ist vorgestern wirklich passiert: Präteritum, ich war.|
+Unser Hund ist schon sehr alt. Wenn er jünger [war], würde er mit mir Ball spielen.|wäre|wären|wärst|Nicht wirklich so (der Hund ist alt). Bei er: wäre.|wär
+Wenn mein Bruder Zeit hätte, könnte er mir das Fahrrad reparieren.|-|||Der Satz ist richtig. Nicht wirklich so: hätte, könnte.
+Wenn unsere Lehrerin nicht krank wäre, [wurden] wir heute einen Test schreiben.|würden|würde|wurde|Nicht wirklich so (die Lehrerin ist krank): wir würden + Infinitiv (schreiben).|müssten;könnten`},
+ {stage:94, kind:"order", hint:"Komma: Welcher Satz ist richtig?", exakt:true, data:`Für das Picknick kaufen wir Brot, Käse, Tomaten und Saft.|Für das Picknick kaufen wir Brot Käse, Tomaten und Saft.|Für das Picknick kaufen wir Brot Käse Tomaten und Saft.|In einer Aufzählung steht zwischen den Teilen ein Komma. Vor dem Wort „und“ steht kein Komma.
+Gestern hat mein Bruder während des Essens telefoniert.|Gestern hat mein Bruder, während des Essens telefoniert.|Gestern, hat mein Bruder, während des Essens telefoniert.|Ohne Satz kein Komma: während des Essens. Nach der Zeitangabe am Satzanfang auch keins.
+Das Pony, das bei meiner Tante lebt, heißt Blitz.|Das Pony, das bei meiner Tante lebt heißt Blitz.|Das Pony, das bei meiner Tante, lebt heißt Blitz.|Der Satz mit das steht in der Mitte: Komma davor und danach.
+Die Eisdiele, die neben dem Rathaus liegt, ist im Winter geschlossen.|Die Eisdiele, die neben dem Rathaus liegt ist im Winter geschlossen.|Die Eisdiele die neben dem Rathaus liegt ist im Winter geschlossen.|Der Satz mit die steht in der Mitte: Komma davor und danach.
+Nach dem Training wollte ich duschen, aber das Wasser war kalt.|Nach dem Training, wollte ich duschen, aber das Wasser war kalt.|Nach dem Training, wollte ich duschen aber das Wasser war kalt.|Vor aber steht ein Komma, nach der Zeitangabe am Satzanfang keins.
+Weil mein Wecker nicht klingelte, verpasste ich den Bus.|Weil mein Wecker nicht klingelte verpasste ich den Bus.|Weil mein Wecker nicht, klingelte verpasste ich den Bus.|Steht der Satz mit weil vorne, kommt das Komma danach: klingelte, verpasste …
+Am Dienstag, als wir den Mathetest schrieben, ging der Feueralarm los.|Am Dienstag als wir den Mathetest schrieben, ging der Feueralarm los.|Am Dienstag als wir den Mathetest schrieben ging der Feueralarm los.|Nach der Zeitangabe kommt ein Satz mit als in der Mitte: Komma davor und danach.
+Beim Turnier spielen wir gegen Fürth, Erlangen und Bamberg.|Beim Turnier spielen wir gegen Fürth, Erlangen, und Bamberg.|Beim Turnier spielen wir gegen Fürth Erlangen, und Bamberg.|In einer Aufzählung steht zwischen den Teilen ein Komma. Vor dem Wort „und“ steht kein Komma.
+Während der Ferien besuchen wir Oma und Opa in Kiel.|Während der Ferien, besuchen wir Oma und Opa in Kiel.|Während der Ferien, besuchen wir Oma, und Opa in Kiel.|Nach einer Zeitangabe am Satzanfang kommt kein Komma. Vor dem Wort „und“ steht kein Komma.
+Wir fahren früher los, um einen guten Platz zu bekommen.|Wir fahren früher los um einen guten Platz zu bekommen.|Wir fahren früher los um, einen guten Platz zu bekommen.|Vor um … zu steht ein Komma: los, um …
+Die Suppe war lecker, aber viel zu heiß.|Die Suppe war lecker aber viel zu heiß.|Die Suppe war lecker aber, viel zu heiß.|Vor aber steht ein Komma: lecker, aber …
+Gestern hat mir mein Opa gezeigt, wie man Pfannkuchen macht.|Gestern, hat mir mein Opa gezeigt wie man Pfannkuchen macht.|Gestern, hat mir mein Opa gezeigt, wie man Pfannkuchen macht.|Vor wie steht ein Komma, nach der Zeitangabe am Satzanfang keins.
+Das Spiel fällt morgen aus, weil der Schiedsrichter krank ist.|Das Spiel fällt morgen aus weil der Schiedsrichter krank, ist.|Das Spiel fällt morgen aus, weil der Schiedsrichter krank, ist.|Vor weil steht ein Komma: aus, weil …
+Heute fehlt Tom in der Schule, denn er hat Fieber.|Heute, fehlt Tom in der Schule denn er hat Fieber.|Heute fehlt Tom in der Schule denn er hat Fieber.|Vor denn steht ein Komma, nach der Zeitangabe am Satzanfang keins.
+Nach der Schule esse ich ein Brot, einen Apfel und einen Joghurt.|Nach der Schule esse ich ein Brot, einen Apfel, und einen Joghurt.|Nach der Schule, esse ich ein Brot, einen Apfel, und einen Joghurt.|Vor dem Wort „und“ steht kein Komma, nach der Zeitangabe am Satzanfang auch keins.
+Papa kocht das Abendessen, während ich den Tisch decke.|Papa kocht das Abendessen während ich den Tisch decke.|Papa kocht das Abendessen während, ich den Tisch decke.|Vor während steht ein Komma: Abendessen, während …
+Nach dem Abendessen spielen Papa und ich noch Karten.|Nach dem Abendessen, spielen Papa und ich noch Karten.|Nach dem Abendessen, spielen Papa, und ich noch Karten.|Nach einer Zeitangabe am Satzanfang kommt kein Komma. Vor dem Wort „und“ steht kein Komma.
+Die Spielerin, die bei uns im Tor steht, ist erst elf.|Die Spielerin die bei uns im Tor steht, ist erst elf.|Die Spielerin die bei uns im Tor steht ist erst elf.|Der Satz mit die steht in der Mitte: Komma davor und danach.
+Im Kühlschrank sind Milch und Käse, aber keine Butter.|Im Kühlschrank sind Milch, und Käse, aber keine Butter.|Im Kühlschrank sind Milch, und Käse aber keine Butter.|Vor aber steht ein Komma. Vor dem Wort „und“ steht kein Komma.
+Letzte Woche haben wir erfahren, dass unser Trainer aufhört.|Letzte Woche, haben wir erfahren, dass unser Trainer aufhört.|Letzte Woche, haben wir erfahren dass unser Trainer aufhört.|Vor dass steht ein Komma, nach der Zeitangabe am Satzanfang keins.
+Morgen besuchen wir einen Bauernhof, der viele Kühe hat.|Morgen besuchen wir einen Bauernhof der viele Kühe hat.|Morgen besuchen wir einen Bauernhof der, viele Kühe hat.|Vor der steht ein Komma, weil der Satz mehr über den Bauernhof sagt.
+Seit Oktober ist mein Cousin schneller als sein Vater.|Seit Oktober ist mein Cousin schneller, als sein Vater.|Seit Oktober, ist mein Cousin schneller, als sein Vater.|Ohne Satz kein Komma: schneller als sein Vater. Nach der Zeitangabe am Satzanfang auch keins.
+Am Samstag war das Kino schon voll, als wir ankamen.|Am Samstag war das Kino schon voll als wir ankamen.|Am Samstag, war das Kino schon voll als wir ankamen.|Vor als steht ein Komma, nach der Zeitangabe am Satzanfang keins.
+Am Wochenende haben wir gewonnen, obwohl zwei Spieler fehlten.|Am Wochenende, haben wir gewonnen obwohl zwei Spieler fehlten.|Am Wochenende, haben wir gewonnen, obwohl zwei Spieler fehlten.|Vor obwohl steht ein Komma, nach der Zeitangabe am Satzanfang keins.
+Unsere Klasse hat eine neue Lehrerin, die Englisch und Spanisch spricht.|Unsere Klasse hat eine neue Lehrerin, die Englisch, und Spanisch spricht.|Unsere Klasse hat eine neue Lehrerin die Englisch, und Spanisch spricht.|Vor die steht ein Komma, weil der Satz mehr über die Lehrerin sagt. Vor dem Wort „und“ steht kein Komma.
+Gestern Abend, als ich schon im Bett lag, rief mein Onkel an.|Gestern Abend, als ich schon im Bett, lag rief mein Onkel an.|Gestern Abend als ich schon im Bett, lag rief mein Onkel an.|Nach „Gestern Abend“ kommt ein Satz mit als in der Mitte: Komma davor und danach.
+Mama freut sich, weil Lena und Paul das Bad geputzt haben.|Mama freut sich, weil Lena, und Paul das Bad geputzt haben.|Mama freut sich weil Lena, und Paul das Bad geputzt haben.|Vor weil steht ein Komma. Vor dem Wort „und“ steht kein Komma.
+In den Ferien waren wir in Rom, Florenz, Pisa und Venedig.|In den Ferien waren wir in Rom, Florenz Pisa und Venedig.|In den Ferien waren wir in Rom, Florenz Pisa, und Venedig.|In einer Aufzählung steht zwischen den Teilen ein Komma. Vor dem Wort „und“ steht kein Komma.
+Ich packe Wasser und zwei Bananen ein, denn das Turnier dauert lange.|Ich packe Wasser, und zwei Bananen ein denn das Turnier dauert lange.|Ich packe Wasser, und zwei Bananen ein, denn das Turnier dauert lange.|Vor denn steht ein Komma. Vor dem Wort „und“ steht kein Komma.
+Wir gehen in die Bibliothek, um Bücher für das Referat zu holen.|Wir gehen in die Bibliothek um Bücher für das Referat, zu holen.|Wir gehen in die Bibliothek, um Bücher für das Referat, zu holen.|Vor um … zu steht ein Komma: Bibliothek, um …
+Nachdem wir die Küche aufgeräumt hatten, durften wir fernsehen.|Nachdem wir die Küche aufgeräumt hatten durften wir fernsehen.|Nachdem wir die Küche aufgeräumt, hatten durften wir fernsehen.|Steht der Satz mit nachdem vorne, kommt das Komma danach: aufgeräumt hatten, durften …
+Jeden Mittwoch übt meine Schwester Geige und Klavier.|Jeden Mittwoch übt meine Schwester Geige, und Klavier.|Jeden Mittwoch, übt meine Schwester Geige, und Klavier.|Nach einer Zeitangabe am Satzanfang kommt kein Komma. Vor dem Wort „und“ steht kein Komma.
+Nach dem Spiel gab es Muffins, die eine Mutter mitgebracht hatte.|Nach dem Spiel, gab es Muffins, die eine Mutter mitgebracht hatte.|Nach dem Spiel, gab es Muffins die eine Mutter mitgebracht hatte.|Vor die steht ein Komma, nach der Zeitangabe am Satzanfang keins.
+Ich schreibe mir die Hausaufgaben auf, damit ich sie nicht vergesse.|Ich schreibe mir die Hausaufgaben auf damit ich sie nicht vergesse.|Ich schreibe mir die Hausaufgaben, auf damit ich sie nicht vergesse.|Vor damit steht ein Komma: auf, damit …
+Mein kleiner Bruder hat Angst vor Spinnen, Wespen, Mäusen und Gewittern.|Mein kleiner Bruder hat Angst vor Spinnen, Wespen, Mäusen, und Gewittern.|Mein kleiner Bruder hat Angst vor Spinnen Wespen, Mäusen, und Gewittern.|In einer Aufzählung steht zwischen den Teilen ein Komma. Vor dem Wort „und“ steht kein Komma.
+Weißt du, wo meine Fußballschuhe sind?|Weißt du wo meine Fußballschuhe sind?|Weißt du wo, meine Fußballschuhe sind?|Vor wo steht ein Komma: du, wo …
+Wenn unser Team ein Tor schießt, jubeln alle Eltern.|Wenn unser Team ein Tor, schießt, jubeln alle Eltern.|Wenn unser Team ein Tor, schießt jubeln alle Eltern.|Steht der Satz mit wenn vorne, kommt das Komma danach: schießt, jubeln …
+Nach der Klassenfahrt hatten alle Hunger und Durst.|Nach der Klassenfahrt, hatten alle Hunger, und Durst.|Nach der Klassenfahrt hatten alle Hunger, und Durst.|Nach einer Zeitangabe am Satzanfang kommt kein Komma. Vor dem Wort „und“ steht kein Komma.
+Mein Bruder hofft, dass es morgen nicht regnet.|Mein Bruder hofft dass es morgen nicht regnet.|Mein Bruder hofft dass, es morgen nicht regnet.|Vor dass steht ein Komma: hofft, dass …
+Ich hole schnell meine Mütze und meinen Schal, bevor wir losgehen.|Ich hole schnell meine Mütze, und meinen Schal, bevor wir losgehen.|Ich hole schnell meine Mütze, und meinen Schal bevor wir losgehen.|Vor bevor steht ein Komma. Vor dem Wort „und“ steht kein Komma.`},
+ {stage:95, kind:"cloze", hint:"Welches Wort passt?", data:`Die {_} nach dem Ball im Gebüsch dauerte sehr lange.|(suchen)|Suche|Suchen|Sucher|suchen → die Suche. Suchen hat den Artikel das, der Sucher ist eine Person.
+An der Kletterwand ist {_} oberste Griff am schwersten.||der|die|das|greifen → der Griff, also der oberste Griff.||dieser
+Im {_} zum Auswärtsspiel war kein Platz mehr frei.|(ziehen)|Zug|Ziehen|Züge|ziehen → der Zug, mit anderem Vokal. Züge ist die Mehrzahl.
+Der {_} über die Alpen war ein tolles Erlebnis.|(fliegen)|Flug|Fliegen|Flüge|fliegen → der Flug, mit anderem Vokal. Fliegen hat den Artikel das, Flüge ist die Mehrzahl.||Hinflug;Rückflug;Rundflug
+Das {_} mit dem Fahrrad im Regen macht keinen Spaß.|(fahren)|Fahren|Fahrt|Fahrer|Vor der Lücke steht das, also das Fahren. Es heißt die Fahrt und der Fahrer.
+Meine Oma mag das {_} nicht, sie fährt lieber mit dem Auto.|(fliegen)|Fliegen|Flug|Flüge|Vor der Lücke steht das, also das Fliegen. Es heißt der Flug, Flüge ist die Mehrzahl.
+Die {_} der Ameisen im Schulgarten hat eine ganze Stunde gedauert.|(beobachten)|Beobachtung|Beobachten|Beobachter|beobachten → die Beobachtung. Nomen mit -ung haben den Artikel die.
+Unter meinem Bett ist {_} Versteck für die Süßigkeiten.||das|der|die|verstecken → das Versteck.||mein;dein;sein;ihr;unser;euer;ein;kein
+Im Training üben wir oft das {_} aufs Tor.|(schießen)|Schießen|Schuss|Schüsse|Vor der Lücke steht das, also das Schießen. Es heißt der Schuss, Schüsse ist die Mehrzahl.
+Die {_} am Turnier kostet fünf Euro pro Kind.|(teilnehmen)|Teilnahme|Teilnehmen|Teilnehmer|teilnehmen → die Teilnahme. Der Teilnehmer ist eine Person.
+Von unseren Plätzen im Stadion war die {_} super.|(sehen)|Sicht|Sehen|Seher|sehen → die Sicht. Das Sehen hat den Artikel das, der Seher ist eine Person.||Aussicht
+Am Freitag ist {_} Ankunft an der Schule gegen fünf Uhr geplant.||die|der|das|ankommen → die Ankunft.||meine;deine;seine;ihre;unsere;eure;eine;keine
+Der {_} über den Bach war für meinen kleinen Bruder zu weit.|(springen)|Sprung|Springen|Sprünge|springen → der Sprung, mit anderem Vokal. Springen hat den Artikel das, Sprünge ist die Mehrzahl.
+Morgen machen wir mit der Klasse eine {_} an den Ammersee.|(fahren)|Fahrt|Fahren|Fahrer|Vor der Lücke steht eine, also die Fahrt. Der Fahrer ist eine Person.|Fähre|Busfahrt;Zugfahrt;Klassenfahrt;Radfahrt;Autofahrt
+Das Turnier in Italien war {_} schönste Erlebnis in diesem Jahr.||das|der|die|erleben → das Erlebnis, also das schönste Erlebnis.
+Der {_} des Turniers ist am Samstag um neun Uhr.|(beginnen)|Beginn|Beginnen|Beginner|beginnen → der Beginn. Beginnen hat den Artikel das.||Anfang;Start
+Unser Trainer hat viel {_} für verletzte Spieler.|(verstehen)|Verständnis|Verstehen|Verstand|verstehen → das Verständnis. Man sagt: viel Verständnis haben.
+Das war {_} längste Flug in meinem ganzen Leben.||der|die|das|fliegen → der Flug, also der längste Flug.
+Für meinen Opa ist das {_} in der Nacht zu anstrengend.|(fahren)|Fahren|Fahrt|Fahrer|Vor der Lücke steht das, also das Fahren. Es heißt die Fahrt und der Fahrer.||Autofahren;Radfahren;Fahrradfahren;Busfahren;Zugfahren
+Am Sonntag macht meine Familie eine lange {_} in den Bergen.|(wandern)|Wanderung|Wandern|Wanderer|wandern → die Wanderung. Der Wanderer ist eine Person.||Bergwanderung
+Das lange {_} nach meinem Handy hat mich sehr genervt.|(suchen)|Suchen|Suche|Sucher|Vor der Lücke steht das, also das Suchen. Es heißt die Suche und der Sucher.
+Der {_} meiner alten Fußballschuhe hat im Internet gut geklappt.|(verkaufen)|Verkauf|Verkäufe|Verkäufer|verkaufen → der Verkauf. Verkäufe ist die Mehrzahl, der Verkäufer ist eine Person.
+Vor dem Spiel ist {_} richtige Aufwärmen sehr wichtig.||das|der|die|Das Verb als Nomen hat immer den Artikel das: das Aufwärmen.
+Die {_} in Englisch war leichter als gedacht.|(prüfen)|Prüfung|Prüfen|Prüfer|prüfen → die Prüfung. Nomen mit -ung haben den Artikel die.
+Das {_} vom Dreimeterbrett macht mir ein bisschen Angst.|(springen)|Springen|Sprung|Springer|Vor der Lücke steht das, also das Springen. Es heißt der Sprung und der Springer.
+Nach der {_} unserer Lehrerin konnte ich die Aufgabe endlich lösen.|(erklären)|Erklärung|Erklären|Erklärer|erklären → die Erklärung. Nomen mit -ung haben den Artikel die, der Erklärer ist eine Person.
+Hast du schon {_} Erlaubnis von deinem Vater bekommen?||die|der|das|erlauben → die Erlaubnis.||eine
+Der {_} vom Barren im Sportunterricht sah gefährlich aus.|(stürzen)|Sturz|Stürzen|Stürze|stürzen → der Sturz, mit anderem Vokal. Stürzen hat den Artikel das, Stürze ist die Mehrzahl.
+Die {_} für die Geburtstagsparty hat viel Zeit gekostet.|(planen)|Planung|Planen|Planer|planen → die Planung. Nomen mit -ung haben den Artikel die.
+Zum {_} der Sterne nimmt mein Vater ein Fernglas mit.|(beobachten)|Beobachten|Beobachtung|Beobachtungen|Nach zum wird aus dem Verb ein Nomen: zum Beobachten. Die Beobachtung hat den Artikel die.
+Der {_} im Keller war eine alte Kiste mit Münzen.|(finden)|Fund|Funde|Finder|finden → der Fund, mit anderem Vokal. Funde ist die Mehrzahl, der Finder ist eine Person.
+Wann ist {_} genaue Beginn des Spiels?||der|die|das|beginnen → der Beginn, also der genaue Beginn.
+Der {_} des Films war sehr traurig.|(schließen)|Schluss|Schließen|Schloss|schließen → der Schluss, mit anderem Vokal. Das Schloss hat den Artikel das.
+Die {_} zum Turnier nach Nürnberg war sehr lustig.|(fahren)|Fahrt|Fahren|Fahrer|Vor der Lücke steht die, also die Fahrt. Das Fahren hat den Artikel das.||Busfahrt;Zugfahrt;Hinfahrt;Rückfahrt;Autofahrt;Radfahrt
+Bei unserer {_} ins Hotel war es schon dunkel.|(zurückkehren)|Rückkehr|Zurückkehren|Rückkehrer|zurückkehren → die Rückkehr. Das Nomen beginnt mit Rück.
+Die {_} des Schiedsrichters war ganz klar falsch.|(entscheiden)|Entscheidung|Entscheiden|Entscheider|entscheiden → die Entscheidung. Nomen mit -ung haben den Artikel die.`},
+ {stage:95, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Gestern kam [der] Einladung zu Ninas Geburtstag.|die|das|den|Nomen mit -ung haben den Artikel die: die Einladung.|eine;keine;meine;deine;seine;ihre;unsere;eure
+Unsere [Fahrer] an den Gardasee war lang und langweilig.|Fahrt|Fahren|Fahrten|Der Fahrer ist eine Person. Gemeint ist die Fahrt: fahren → die Fahrt.|Reise;Autofahrt;Busfahrt;Zugfahrt;Radfahrt;Hinfahrt;Rückfahrt;Anreise;Hinreise;Rückreise
+Nach dem Abpfiff war die Freude über den Sieg riesig.|-|||Der Satz ist richtig: siegen → der Sieg.
+Für den Wettbewerb an der Schule hat Ben eine tolle [Erfinden] gemacht.|Erfindung|Erfinder|Erfindern|erfinden → die Erfindung. Davor steht „eine“, also passt die Erfindung. Das Erfinden passt hier nicht.|Entdeckung
+Beim Spielen im Garten hatte Max [die] beste Versteck.|das|der|den|verstecken → das Versteck, also das beste Versteck.
+Die Fahrt mit dem Zug zum Stadion hat viel Spaß gemacht.|-|||Der Satz ist richtig: fahren → die Fahrt.
+Nach dem [Sieger] im Halbfinale stehen wir im Endspiel.|Sieg|Siegerin|Sieges|Der Sieger ist eine Person. Gemeint ist der Sieg: siegen → der Sieg.|
+Ohne die [Erlaubtnis] seiner Mutter darf Tim nicht ins Freibad.|Erlaubnis|Erlauben|Erlaubtes|erlauben → die Erlaubnis, ohne t vor -nis.|Zustimmung
+Für Oma war [der] lange Reise nach Kanada sehr anstrengend.|die|das|den|reisen → die Reise.|eine;diese;ihre;meine;deine;seine;unsere;eure
+Im Museum liegt [die] wichtigste Fund aus unserer Stadt.|der|das|den|finden → der Fund, also der wichtigste Fund.|
+Der Trainer hatte nach dem Spiel eine gute Erklärung für die Niederlage.|-|||Der Satz ist richtig: erklären → die Erklärung.
+Im Sportunterricht machte Jonas einen weiten [Springen].|Sprung|Sprünge|Springer|springen → der Sprung, mit anderem Vokal. Davor steht „einen weiten“, also passt der Sprung. Das Springen passt hier nicht.|Satz;Hüpfer`},
  // Joyce Teil 1 (Mike 2026-12-17): Stufe = 95 + Nummer ihrer Themenliste (Joyce ab 96); keine Saetze und Fehlschreibungen von Joyce (Mike: „Ja, gilt auch“)
  {stage:96, kind:"cloze", hint:"Präposition und Fall: Welches Wort passt?", data:`Herr Wagner stellt den Beamer nach der Stunde in {_} Schrank im Lehrerzimmer.||den|dem|der|Wohin? Akkusativ: in den Schrank.||meinen;deinen;seinen;ihren;unseren;euren;einen;diesen
 In den Pfingstferien verbringt Selin eine Woche bei {_} Großmutter in Passau.||ihrer|ihre|ihren|Bei + Dativ: bei ihrer Großmutter.||der;einer;meiner;deiner;seiner;unserer;eurer

@@ -99,6 +99,10 @@ const GROUP={
    "Bericht"
   ],
   [
+   84,
+   "Verben mit Dativ"
+  ],
+  [
    85,
    "mich oder mir? ihn oder ihm?"
   ],
@@ -111,8 +115,36 @@ const GROUP={
    "Wo? Wohin?"
   ],
   [
+   88,
+   "Genitiv"
+  ],
+  [
+   89,
+   "Sätze mit der, den, dem"
+  ],
+  [
+   90,
+   "Sätze verbinden"
+  ],
+  [
+   91,
+   "Plusquamperfekt"
+  ],
+  [
+   92,
+   "würde, wäre, hätte"
+  ],
+  [
    93,
    "das oder dass"
+  ],
+  [
+   94,
+   "Komma"
+  ],
+  [
+   95,
+   "Nomen aus Verben"
   ]
  ],
  "zh": false,
@@ -189,6 +221,11 @@ const GROUP={
   ],
   [
    [
+    84
+   ]
+  ],
+  [
+   [
     85
    ]
   ],
@@ -204,11 +241,54 @@ const GROUP={
   ],
   [
    [
+    88
+   ]
+  ],
+  [
+   [
+    89
+   ]
+  ],
+  [
+   [
+    90
+   ]
+  ],
+  [
+   [
+    91
+   ]
+  ],
+  [
+   [
+    92
+   ]
+  ],
+  [
+   [
     93
+   ]
+  ],
+  [
+   [
+    94
+   ]
+  ],
+  [
+   [
+    95
    ]
   ]
  ],
  "topicWeights": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
   2,
   2,
   2,
@@ -420,10 +500,18 @@ const STAGES=[   // Liam (Mike 2026-12-17): Themen aus seinem Fehlerbild und den
  {id:81,name:"Satzzeichen",desc:"Punkt, wörtliche Rede, Komma beim als-Satz"},
  {id:82,name:"Groß oder klein",desc:"der Ball, beim Laufen, schnell, Liebe Oma, wie geht es dir?"},
  {id:83,name:"Bericht",desc:"fand statt, nahm teil, Anschließend …, bevor, nachdem"},
+ {id:84,name:"Verben mit Dativ",desc:"Ich helfe dem Trainer. Ich gebe dem Kind den Ball."},
  {id:85,name:"mich oder mir? ihn oder ihm?",desc:"für dich, mit dir, Ich sehe ihn. Ich helfe ihm."},
  {id:86,name:"Artikel und Endungen",desc:"der Ball, den Ball, mit dem Ball, mit den Bällen"},
  {id:87,name:"Wo? Wohin?",desc:"Das Buch liegt auf dem Tisch. Ich lege es auf den Tisch."},
- {id:93,name:"das oder dass",desc:"das Tor · das Tor, das wir schossen · Ich weiß, dass …"}
+ {id:88,name:"Genitiv",desc:"das Handy des Lehrers, wegen des Regens"},
+ {id:89,name:"Sätze mit der, den, dem",desc:"Das ist der Ball, den ich suche."},
+ {id:90,name:"Sätze verbinden",desc:"weil, obwohl, deshalb, trotzdem, damit, um … zu"},
+ {id:91,name:"Plusquamperfekt",desc:"Er hatte schon gegessen. Sie war schon gegangen."},
+ {id:92,name:"würde, wäre, hätte",desc:"Wenn ich Zeit hätte, würde ich mitspielen."},
+ {id:93,name:"das oder dass",desc:"das Tor · das Tor, das wir schossen · Ich weiß, dass …"},
+ {id:94,name:"Komma",desc:"Aufzählung, aber, weil, dass, der/die/das"},
+ {id:95,name:"Nomen aus Verben",desc:"suchen → die Suche, finden → der Fund"}
 ];
 const INTRO={   // kurz, in Zeilen (<br>), einfaches Deutsch; Beispiele hier kommen in keiner Karte vor
  70:"Das Verb passt immer zur Person. Frag: Wer macht es? Einer oder mehrere?<br>ich spiele, du spielst, er/sie/es spielt, wir spielen, ihr spielt, sie spielen<br>Einer: der Torwart, die Klasse, das Team, jeder, niemand → spielt, spielte<br>Mehrere: die Spieler, Ben und Ida, alle → spielen, spielten<br>Das gilt in jeder Zeit und bei jedem Verb: er hat, sie haben; er war, sie waren; er kam, sie kamen; er konnte, sie konnten.<br>Manche Verben ändern bei du und er den Vokal (a, e, i, o, u): ich fahre, du fährst, er fährt.<br>Die Zeitangabe zeigt die Zeit: jetzt, morgen → Präsens; gestern, letzte Woche → Präteritum.",
@@ -440,10 +528,18 @@ const INTRO={   // kurz, in Zeilen (<br>), einfaches Deutsch; Beispiele hier kom
  81:"Am Satzende steht ein Punkt, ein ? oder ein !.<br>Wer spricht, steht vorne: Doppelpunkt, dann „ … “: Mein Vater sagte: „Wir fahren gleich los.“<br>Der Punkt, das ? oder das ! steht dann in der Rede, vor “.<br>Wer spricht, steht hinten, die Rede endet ohne ? oder !: Am Ende der Rede steht kein Punkt. Nach „ … “ kommt ein Komma: „Wir fahren gleich los“, sagte mein Vater.<br>Wer spricht, steht hinten, die Rede endet mit ? oder !: ? oder ! bleibt. Nach „ … “ kommt ein Komma: „Fahren wir gleich los?“, fragte ich.<br>Der als-Satz hat immer Kommas: vorne → Komma danach, hinten → Komma davor, in der Mitte → davor und danach: Am Abend, als es dunkel wurde, gingen wir heim.<br>Bei weil und dass genauso: Wir blieben drinnen, weil es regnete.<br>Nach einer Zeitangabe am Satzanfang kommt kein Komma: Am Abend gingen wir heim. Folgt ein als-Satz, steht das Komma vor als.",
  82:"Groß: das erste Wort im Satz, Nomen und Namen: Unser Hund heißt Bello.<br>Nomen haben einen Artikel: der Hund, die Freude, das Buch. Auch ohne Artikel groß: zu Hause, viel Glück.<br>Merke: Nach beim, das, nach dem, zum, vom wird aus dem Verb ein Nomen und wird großgeschrieben: beim Kochen, das Singen, zum Malen.<br>Auch nach im, am, ein, kein und nach einem Adjektiv: im Laufen, ein lautes Schreien.<br>Adjektive werden Nomen nach etwas, nichts, viel, alles: etwas Neues, alles Gute. Auch nach das, wenn kein Nomen folgt: Das ist das Beste. Aber: das beste Spiel.<br>Klein: Verben und Adjektive im Satz, auch du, dich, dir, dein: Sie singt laut. Hast du Zeit? Im Brief darfst du Du und Dir auch groß schreiben.<br>Wörtliche Rede: Nach dem Doppelpunkt beginnt die Rede groß: Opa sagte: „Bald gibt es Kuchen.“<br>Steht der Sprecher hinten, geht es nach dem Komma klein weiter, auch nach ? oder !: „Bald gibt es Kuchen“, sagte Opa. „Wo bist du?“, rief Mama.<br>Im Brief steht nach der Anrede ein Komma. Danach geht es klein weiter, außer bei Nomen und Namen: Lieber Tom, danke für dein Paket.<br>Sie, Ihnen und Ihr für eine Person, die du siezt (Lehrerin, Trainer, fremde Erwachsene), schreibt man groß: Haben Sie morgen Zeit?<br>sie, ihnen und ihr für andere Personen bleiben klein: Meine Eltern sagen, sie kommen später.",
  83:"Ein Bericht ist sachlich und steht im Präteritum. Im Bericht stehen keine Gefühle, keine Wörter wie super, echt, total, zum Glück und keine wörtliche Rede.<br>Berichtssprache:<br>es gab ein Fest → das Fest fand statt<br>mitmachen → teilnehmen (nahm teil)<br>etwas kriegen → etwas erhalten (erhielt)<br>der Beste sein → siegen (siegte)<br>es war klar → es stand fest<br>Hallo sagen → begrüßen (begrüßte)<br>Weitere Berichtsverben: bestehen aus (bestand aus), feststehen (stand fest), vorstellen (stellte vor), vorlesen (las vor), bewerten (bewertete), messen (maß), entscheiden (entschied), beginnen (begann).<br>Das Verb passt zur Person: Einer (die Jury): bewertete. Mehrere (die Lehrer): bewerteten.<br>Satzanfänge im Bericht: Zunächst, Anschließend, Daraufhin, Danach, Zum Schluss, Am Ende. Für etwas Zusätzliches: Zudem. Dahinter kommt sofort das Verb: Anschließend sangen alle ein Lied.<br>bevor: Was nach bevor steht, passiert später. Wir aßen, bevor wir losfuhren. (Zuerst aßen wir. Dann fuhren wir los.)<br>nachdem: Was nach nachdem steht, ist schon fertig. Ganz hinten stehen das Partizip (die Form aus dem Perfekt) und hatte/war (Plusquamperfekt): Nachdem wir gegessen hatten, fuhren wir los.<br>hatte oder war: wie haben oder sein im Perfekt: Nachdem der Bus abgefahren war, gingen wir zu Fuß.<br>Nach bevor und nachdem steht das Verb am Ende. Nach danach kommt sofort das Verb: Wir aßen. Danach fuhren wir los.",
+ 84:"Manche Verben brauchen den Dativ (Wem?): Ich helfe meiner Oma. Das Fahrrad gehört dem Nachbarn.<br>Verben mit Dativ: helfen, danken, antworten, gratulieren, gefallen, gehören, passen, schmecken, fehlen, folgen, glauben, vertrauen, zuhören, zustimmen, begegnen, wehtun.<br>Bei gefallen, gehören, passen, schmecken, fehlen steht die Sache im Nominativ (Wer? Was?): Das Buch gefällt mir. Der Kuchen schmeckt dem Opa.<br>Viele Verben brauchen den Akkusativ (Wen? Was?): fragen, anrufen, besuchen, sehen, hören, suchen, treffen, brauchen, trösten. Ich frage den Lehrer. Ich besuche ihn.<br>Wörter für Personen im Akkusativ: mich, dich, ihn, sie, es, uns, euch, sie (Mehrzahl). Aber: Ich antworte dem Lehrer.<br>hören + Akkusativ: Ich höre den Trainer. zuhören + Dativ: Ich höre der Lehrerin zu.<br>Person und Sache in einem Satz (bei geben, schenken, zeigen, erklären, schicken, schreiben, bringen, kaufen, leihen, erzählen, sagen, empfehlen): Im Satz steht zuerst der Dativ (Person), dann der Akkusativ (Sache): Der Vater erklärt dem Sohn die Aufgabe. (Wem? dem Sohn. Was? die Aufgabe.)<br>Ist die Sache ein kleines Wort (es, ihn, sie), steht sie vor der Person: Ich gebe es dir. Ich leihe es meinem Bruder.<br>Dativ: dem / einem / meinem (bei Nomen mit der und das), der / einer / meiner (bei Nomen mit die), den + n am Nomen (Mehrzahl): Wir gratulieren den Siegern.<br>Wörter für Personen im Dativ: mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen (höflich, zu Sie): Das Spiel gefällt ihm.<br>Im Hinweis heißt m. der, f. die, n. das: (Trainer, m.) = der Trainer.",
  85:"Nominativ (Wer?) / Akkusativ (Wen?) / Dativ (Wem?)<br>ich / mich / mir<br>du / dich / dir<br>er / ihn / ihm<br>es / es / ihm<br>sie / sie / ihr<br>wir / uns / uns<br>ihr / euch / euch<br>sie (mehrere) / sie / ihnen<br>Sie (höflich, z. B. zu Lehrern) / Sie / Ihnen<br>Akkusativ nach für, ohne, gegen, um und nach Verben wie sehen, fragen, besuchen, anrufen, suchen, kennen, treffen, verstehen, abholen, einladen, mitnehmen: für dich, Ich rufe ihn an.<br>Dativ nach mit, bei, von, zu, aus, nach. Dativ auch nach Verben wie helfen, danken, antworten, glauben, gratulieren, gefallen, gehören, passen, zuhören, schmecken: mit mir, Das Rad gehört ihr.<br>Bei denken an und warten auf: Akkusativ: Ich denke an dich. Wir warten auf ihn.<br>Person und Sache in einem Satz (bei sagen, geben, zeigen, bringen, schenken, schicken, kaufen): Zuerst steht der Dativ (Person), dann der Akkusativ (Sache): Ich zeige dir den Weg.<br>Ist die Sache ein kleines Wort (es, ihn, sie), steht sie vor der Person: Ich gebe es dir. Ich gebe es dem Kind. Ich schicke sie dir.",
  86:"In der Klammer steht das Nomen, oft mit m., f., n. oder mit Artikel: (Ball, m.) = der Ball, (der Stuhl) = der Stuhl, (Tasche, f.) = die Tasche, (Heft, n.) = das Heft.<br>Nominativ (Wer? Was?): der / ein Ball, die / eine Tasche, das / ein Heft, die Bälle. Auch nach sein: Das ist der Trainer.<br>Akkusativ (Wen? Was?): den / einen Ball, die / eine Tasche, das / ein Heft, die Bälle. Nur bei der und ein (Ball) ändert sich der Artikel: der → den, ein → einen.<br>Dativ (Wem?): dem / einem Ball, der / einer Tasche, dem / einem Heft, den Bällen. In der Mehrzahl: den + n am Nomen. Endet das Nomen schon auf -n oder -s, kommt kein n dazu: den Mädchen, den Autos.<br>Genauso mein, dein, sein, unser, kein: Unser Ball ist weg. Ich suche meinen Ball. Mein Pulli liegt auf meiner Tasche.<br>Akkusativ nach haben, brauchen, sehen, es gibt und nach für, ohne, gegen, um, durch. Dativ nach mit, von, zu, bei, aus, nach, seit und nach helfen, danken, gehören, zuhören, folgen, gefallen: Ich höre dem Lehrer zu.<br>Bei geben und schenken: Wem? Dativ. Was? Akkusativ: Ich schenke meiner Schwester eine Kette.<br>Vor dem Nomen steht nur ein Artikel: mit dem Ball. Falsch: mit dem den Ball.<br>Steht ein Adjektiv in der Klammer, z. B. (alt), schreibst du es mit der richtigen Endung: mit dem alten Ball.<br>Adjektiv nach der, die, das (Nominativ, bei die und das auch Akkusativ): -e: der rote Ball, die rote Tasche, das rote Heft.<br>Adjektiv nach den (Akkusativ), nach dem, der (Dativ) und nach die (Mehrzahl): -en: den roten Ball, mit dem roten Ball, mit der roten Tasche, die roten Bälle, mit den roten Bällen.<br>Adjektiv nach ein im Nominativ: ein roter Ball, eine rote Tasche, ein rotes Heft. Im Akkusativ: einen roten Ball, eine rote Tasche, ein rotes Heft.<br>Adjektiv nach einem und einer (Dativ): -en: mit einem roten Ball, mit einer roten Tasche.",
  87:"in, an, auf, unter, über, vor, hinter, neben, zwischen: Wo? Dann Dativ. Wohin? Dann Akkusativ.<br>Die Artikel: Wo? der Tisch → dem Tisch, das Bett → dem Bett, die Tür → der Tür, die Bälle → den Bällen. Wohin? der Tisch → den Tisch, die Tür → die Tür, das Bett → das Bett, die Bälle → die Bälle.<br>Wo? (Dativ): liegen, stehen, sitzen, hängen, sein. Das Handy liegt auf dem Bett.<br>Wohin? (Akkusativ): legen, stellen, setzen, hängen, werfen. Ich lege das Handy auf das Bett.<br>legen → liegen, stellen → stehen, setzen → sitzen. Wer etwas legt, macht etwas. Was liegt, bleibt da.<br>hängen geht für beides: Ich hänge die Jacke an den Haken (Wohin?). Die Jacke hängt am Haken (Wo?).<br>in dem = im, in das = ins, an dem = am, zu dem = zum, zu der = zur, bei dem = beim, von dem = vom.<br>Wohin? zu + Dativ, bei Personen und vielen Orten: zum Arzt, zu Oma. Wo? bei + Dativ: beim Arzt, bei Oma.<br>Städte und Länder ohne Artikel: Wohin? nach (nach Berlin). Wo? in (in Berlin). Woher? aus (aus Berlin).<br>Manche Länder haben einen Artikel, z. B. (Schweiz, f.) = die Schweiz: Wohin? in die Schweiz. Wo? in der Schweiz. Woher? aus der Schweiz.<br>Wohin? nach Hause. Wo? zu Hause.<br>Woher? aus + Dativ (aus der Schule). Bei Personen von + Dativ (vom Arzt, von Oma).",
- 93:"das mit einem s: der Artikel vor einem Nomen: das Fenster.<br>das mit einem s steht auch für ein Nomen, das du schon kennst: Das Fenster, das kaputt ist, wird repariert.<br>Oder es steht für eine Sache, die jemand gerade gesagt hat: „Morgen ist frei.“ „Das stimmt.“<br>Kommt gleich nach das ein Verb, schreibst du das: Mama meint, das reicht.<br>Probe: Kannst du dieses, welches oder es sagen? Dann schreibst du das. Passt keins davon, schreibst du dass.<br>dass mit ss: Es verbindet zwei Sätze, oft nach sagen, wissen, glauben, denken, hoffen, sehen, merken, versprechen: Ich hoffe, dass du kommst.<br>Auch nach so …: Es regnete so stark, dass wir drinnen blieben.<br>Nach dass steht das Verb am Ende. Vor dass steht meistens ein Komma."
+ 88:"Genitiv (Wessen?): Wem gehört etwas? Das Handy des Lehrers. Das Handy der Lehrerin.<br>Der Genitiv steht hinter dem Nomen, zu dem er gehört: die Farbe des Trikots, das Ende der Pause.<br>Nomen mit der und das: des, eines, meines. Ans Nomen kommt -s oder -es: der Trainer → des Trainers, das Spiel → des Spiels, das Haus → des Hauses.<br>Nomen auf -s, -ß, -z bekommen -es: der Preis → des Preises, der Fuß → des Fußes. Nach kurzem a, e, i, o, u wird das s doppelt: das Ergebnis → des Ergebnisses. Nach langem a, e, i, o, u bleibt ein s: das Gras → des Grases.<br>Bei kurzen Nomen geht oft beides: des Hundes / des Hunds.<br>Manche Nomen mit der bekommen -n statt -s. Das sind vor allem Nomen für Menschen und Tiere, die auf -e enden: der Junge → des Jungen, der Kollege → des Kollegen. Auch: der Nachbar → des Nachbarn.<br>Nomen mit die: der, einer, meiner. Das Nomen bleibt gleich: die Mannschaft → der Mannschaft.<br>Mehrzahl: der, meiner. Das Nomen bleibt gleich: die Spieler → der Spieler.<br>Nach wegen, während, trotz und statt steht der Genitiv: wegen des Schnees, während der Fahrt, trotz des Fiebers, statt eines Apfels.<br>Beim Sprechen sagt man oft von + Dativ: das Handy vom (von dem) Lehrer. Das ist auch richtig. Beim Schreiben ist der Genitiv besser.<br>Ein Adjektiv nach des, der, eines, meines … endet auf -en: wegen des starken Windes, das Ende der langen Pause.<br>Bei Namen kommt meistens nur -s ans Ende, ohne Apostroph: Tims Ball, Lenas Trikot.",
+ 89:"Mit der, die, das kannst du mehr über ein Nomen sagen. So baust du den Satz: Komma + der, die, das (oder mit dem, bei dem …) + Verb am Ende: Wir haben einen Trainer, der sehr streng ist.<br>Der Satzteil steht meist direkt hinter seinem Nomen. Steht er in der Mitte, kommt auch danach ein Komma: Der Bus, der zur Schule fährt, ist voll.<br>Welches Wort? Schau zuerst auf das Nomen: der Ball → der, die Jacke → die, das Heft → das, Mehrzahl (die Schuhe) → die.<br>Dann frag im Satzteil nach dem Komma: Wer? Wen? Wem? Den Fall bestimmt nur der Teil nach dem Komma.<br>Nominativ (Wer?): der / die / das / die (Mehrzahl): Das ist der Junge, der in meiner Klasse ist.<br>Akkusativ (Wen? Was?): den / die / das / die: Das ist der Junge, den ich morgen besuche.<br>Dativ (Wem?): dem / der / dem / denen (Mehrzahl): Das ist der Junge, dem ich mein Rad leihe. Das sind die Fans, denen ich zuwinke.<br>Mit Präposition: Die Präposition steht vorne: mit dem, bei dem, in der, auf den, mit denen. Der Fall kommt von der Präposition: mit und bei → Dativ, für → Akkusativ. Bei in, an, auf: Wo? → Dativ (in der). Bei Verben mit Präposition bestimmt die Präposition des Verbs den Fall: sich freuen auf + Akkusativ → auf den. Das ist die Halle, in der wir trainieren.<br>Genitiv (Wessen?): dessen (Nomen mit der und das), deren (Nomen mit die und Mehrzahl). Danach kommt sofort ein Nomen: Das ist die Nachbarin, deren Katze oft bei uns ist.<br>Nach einem Nomen steht der, die, das. was steht nach alles, etwas, nichts: Das ist alles, was ich weiß.",
+ 90:"weil und denn: der Grund. Ich bleibe zu Hause, weil ich krank bin. Ich bleibe zu Hause, denn ich bin krank.<br>deshalb: das Ergebnis. Ich bin krank. Deshalb bleibe ich zu Hause.<br>obwohl und trotzdem: Es passiert, auch wenn etwas dagegen spricht. Ich gehe raus, obwohl es regnet. Es regnet. Trotzdem gehe ich raus.<br>damit und um … zu: das Ziel. Gleiche Person in beiden Teilen: meistens um … zu. Ich übe, um besser zu werden. Andere Person: damit. Mama weckt mich, damit ich den Bus nicht verpasse.<br>während: zur gleichen Zeit. bevor: Der Teil mit bevor passiert später. nachdem: Der Satz mit nachdem ist schon vorher passiert (in der Vergangenheit mit hatte oder war): Nachdem wir gegessen hatten, spielten wir.<br>Nach weil, obwohl, damit, während, bevor, nachdem steht das Verb am Ende: …, weil das Spiel spannend war.<br>Steht dieser Satz vorne, kommt nach dem Komma sofort das Verb: Weil es kalt war, blieben wir drinnen.<br>Steht deshalb oder trotzdem vorne, kommt sofort das Verb: Deshalb blieben wir drinnen. Trotzdem spielten wir draußen.<br>Nach und, aber, oder, denn bleibt alles wie im normalen Satz: Wir blieben drinnen, denn es war kalt.<br>Achtung: trotz steht vor einem Nomen (trotz des Regens). Vor einem Verb steht trotzdem: Trotzdem spielten wir.<br>Achtung: denn (Grund) schreibt man mit zwei n. den ist ein Artikel: den Ball.",
+ 91:"Das Plusquamperfekt zeigt: Etwas ist vor etwas anderem in der Vergangenheit passiert.<br>So bildest du es: hatte oder war + Partizip (die Form aus dem Perfekt) am Ende: ich hatte gespielt, er war gegangen.<br>hatte oder war: wie haben oder sein im Perfekt. Er hat gewartet → Er hatte gewartet. Sie ist gefahren → Sie war gefahren. war nimmst du bei Verben wie gehen, fahren, laufen, kommen und bei sein, bleiben, werden: Er war krank gewesen.<br>hatte und war passen zur Person: ich hatte / war, du hattest / warst, er hatte / war, wir hatten / waren, ihr hattet / wart, sie hatten / waren.<br>Zuerst passiert A, dann B. A steht im Plusquamperfekt, B im Präteritum: Wir hatten den Bus verpasst. Deshalb kamen wir zu spät.<br>Nachdem + Plusquamperfekt, dann Komma + Präteritum: Nachdem wir die Schuhe angezogen hatten, liefen wir los.<br>Nach nachdem, weil und dass steht hatte oder war ganz am Ende: Er war müde, weil er schlecht geschlafen hatte.<br>Mit als und schon: Als ich nach Hause kam, war Papa schon weggegangen.<br>Mit bevor kann der andere Teil im Plusquamperfekt stehen. Er ist zuerst passiert: Bevor das Spiel begann, hatten wir uns aufgewärmt.<br>Steht der Satz mit nachdem oder weil vorne, kommt nach dem Komma sofort das Verb: Nachdem wir gegessen hatten, spielten wir Fußball.<br>Das Partizip findest du wie beim Perfekt: gemacht, gelesen, eingekauft, repariert.",
+ 92:"Mit würde, wäre, hätte sprichst du über etwas, das nicht wirklich so ist. Du stellst es dir nur vor oder wünschst es dir.<br>So ist es wirklich: Ich bin nicht reich. Ich arbeite jeden Tag. Vorgestellt: Wenn ich reich wäre, würde ich nicht mehr arbeiten.<br>Kann passieren: Wenn ich irgendwann mal viel Geld habe, reise ich um die Welt. Ist nicht so: Wenn ich jetzt viel Geld hätte, würde ich um die Welt reisen.<br>haben → hätte: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten.<br>sein → wäre: ich wäre, du wärst, er wäre, wir wären, ihr wärt, sie wären.<br>werden → würde: ich würde, du würdest, er würde, wir würden, ihr würdet, sie würden.<br>können → könnte, müssen → müsste, dürfen → dürfte, sollen → sollte: Ich könnte dir helfen.<br>Die Endungen sind wie bei hätte: ich könnte, du könntest, er könnte, wir könnten, ihr könntet, sie könnten (genauso: müsste, dürfte, sollte).<br>Bei den anderen Verben: würde + Infinitiv am Ende: Ich würde gern mitspielen. Das geht auch im wenn-Satz: Wenn Papa mich abholen würde, wäre ich schneller da.<br>Höflich fragen und bitten: Könntest du mir helfen? Würdest du bitte das Fenster schließen? Ich hätte gern ein Glas Wasser.<br>Einen Rat geben: Du solltest mehr schlafen.<br>Im wenn-Satz steht das Verb am Ende. Steht der wenn-Satz vorne, kommt nach dem Komma sofort das Verb: Wenn ich Zeit hätte, würde ich mitkommen. Er kann auch hinten stehen: Ich würde mitkommen, wenn ich Zeit hätte.<br>Achtung: hatte, war, wurde ohne ä oder ü sind Präteritum (wirklich passiert): Gestern hatte ich Fieber. Gestern war ich krank.",
+ 93:"das mit einem s: der Artikel vor einem Nomen: das Fenster.<br>das mit einem s steht auch für ein Nomen, das du schon kennst: Das Fenster, das kaputt ist, wird repariert.<br>Oder es steht für eine Sache, die jemand gerade gesagt hat: „Morgen ist frei.“ „Das stimmt.“<br>Kommt gleich nach das ein Verb, schreibst du das: Mama meint, das reicht.<br>Probe: Kannst du dieses, welches oder es sagen? Dann schreibst du das. Passt keins davon, schreibst du dass.<br>dass mit ss: Es verbindet zwei Sätze, oft nach sagen, wissen, glauben, denken, hoffen, sehen, merken, versprechen: Ich hoffe, dass du kommst.<br>Auch nach so …: Es regnete so stark, dass wir drinnen blieben.<br>Nach dass steht das Verb am Ende. Vor dass steht meistens ein Komma.",
+ 94:"Komma bei Aufzählungen: Ich brauche Schuhe, Socken und ein Trikot. Vor dem Wort „und“ und vor dem Wort „oder“ steht dabei kein Komma.<br>Komma vor aber und vor denn: Ich war müde, aber ich spielte weiter. Ich spielte weiter, denn das Spiel war spannend.<br>Komma vor weil, dass, wenn, als, obwohl, damit, bevor, nachdem, während, wenn danach ein Satz mit dem Verb am Ende kommt: Wir spielten draußen, obwohl es kalt war. Ohne Satz kein Komma: während der Pause, größer als ich.<br>Auch vor ob, wie, wo, wann, wenn danach ein Satz mit dem Verb am Ende kommt: Ich weiß nicht, ob er kommt.<br>Steht dieser Satz vorne, kommt das Komma danach: Obwohl es kalt war, spielten wir draußen.<br>Komma vor der, die, das, wenn sie mehr über ein Nomen sagen und das Verb am Ende steht: Das ist der Ball, den ich gefunden habe.<br>Eingeschobener Satz in der Mitte (mit der, die, das oder mit weil, wenn, als …): Komma davor und danach: Der Ball, den ich gefunden habe, ist neu.<br>Komma vor um … zu: Ich trainiere jeden Tag, um schneller zu werden.<br>Nach einer Zeitangabe (heute, am Montag, nach dem Training) am Satzanfang kommt kein Komma: Am Montag haben wir Training. Aber: Kommt danach ein Satz mit als oder wenn, steht er mit Kommas in der Mitte: Am Abend, als wir heimkamen, regnete es.",
+ 95:"Aus vielen Verben kannst du ein Nomen machen. Nomen schreibst du groß.<br>Mit -ung (das geht bei vielen Verben): beobachten → die Beobachtung, erklären → die Erklärung, einladen → die Einladung, planen → die Planung, erfinden → die Erfindung. Diese Nomen mit -ung haben immer den Artikel die.<br>Das Verb selbst als Nomen: das + Infinitiv, groß: laufen → das Laufen, schwimmen → das Schwimmen. Merke: Nach beim, das, nach dem, zum, vom wird aus dem Verb ein Nomen und wird großgeschrieben: beim Schwimmen.<br>Ohne Endung, oft mit anderem Vokal (a, e, i, o, u): finden → der Fund, springen → der Sprung, fliegen → der Flug, schießen → der Schuss, greifen → der Griff, beginnen → der Beginn, verkaufen → der Verkauf, ziehen → der Zug, schließen → der Schluss, stürzen → der Sturz, verstecken → das Versteck.<br>Weitere Nomen, die du lernen musst: suchen → die Suche, fahren → die Fahrt, reisen → die Reise, ankommen → die Ankunft, teilnehmen → die Teilnahme, erleben → das Erlebnis, erlauben → die Erlaubnis, verstehen → das Verständnis, sehen → die Sicht, zurückkehren → die Rückkehr, abreisen → die Abreise.<br>Achtung: der Fahrer ist eine Person, die fährt. Die Fahrt ist das, was man macht. Genauso: der Sieg und der Sieger.<br>Manche Verben haben zwei Nomen: fahren → die Fahrt / das Fahren. Steht das, beim oder zum davor: das Fahren. Steht die oder eine davor: die Fahrt. Die Fahrt dauerte zwei Stunden. Das Fahren im Schnee ist schwer."
 };
 
 const ADJ_LEAD={nom:["Das ist","Hier ist","Da ist"], akk:["Ich sehe","Ich suche","Mia hat","Olivia braucht","Ich finde"], dat:["Ich erzähle von","Mia träumt von","Olivia spricht von"]};
