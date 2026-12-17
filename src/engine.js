@@ -774,7 +774,28 @@ const TOPIC_SETS=[
  {stage:68, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:lois_wendung_f%%`},
  {stage:69, kind:"cloze", hint:"Welches Wort passt?", data:`%%DATA:lois_ob%%`},
  {stage:69, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:lois_ob_f%%`},
- {stage:69, kind:"order", hint:"Welcher Satz ist richtig?", data:`%%DATA:lois_ob_s%%`}];
+ {stage:69, kind:"order", hint:"Welcher Satz ist richtig?", data:`%%DATA:lois_ob_s%%`},
+ // Liam Teil 1 (Mike 2026-12-17): Stufe = 69 + Nummer seiner Themenliste (Liam 70 bis 95, Joyce ab 96); Satzzeichen (81) nur ganze Saetze mit exakt (immer Auswahl: normAns entfernt Satzzeichen beim Tippen)
+ {stage:70, kind:"cloze", hint:"Welche Form passt zur Person?", data:`%%DATA:liam_person%%`},
+ {stage:70, kind:"fehler", hint:"Fehlerjagd: Passt das Verb zur Person und zur Zeit? Tippe auf das falsche Wort.", data:`%%DATA:liam_person_f%%`},
+ {stage:71, kind:"cloze", hint:"Präteritum: Welche Form passt?", data:`%%DATA:liam_praetreg%%`},
+ {stage:71, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:liam_praetreg_f%%`},
+ {stage:72, kind:"cloze", hint:"Präteritum: Welche Form passt?", data:`%%DATA:liam_praetstark%%`},
+ {stage:72, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:liam_praetstark_f%%`},
+ {stage:74, kind:"cloze", hint:"Trennbare Verben: Welche Form passt?", data:`%%DATA:liam_trennbar%%`},
+ {stage:74, kind:"order", hint:"Welcher Satz ist richtig?", data:`%%DATA:liam_trennbar_s%%`},
+ {stage:74, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:liam_trennbar_f%%`},
+ {stage:77, kind:"cloze", hint:"Welches Wort passt?", data:`%%DATA:liam_verbpraep%%`},
+ {stage:77, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:liam_verbpraep_f%%`},
+ {stage:78, kind:"cloze", hint:"Welches Wort passt?", data:`%%DATA:liam_sich%%`},
+ {stage:78, kind:"order", hint:"Mit sich oder ohne sich? Welcher Satz ist richtig?", data:`%%DATA:liam_sich_s%%`},
+ {stage:78, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:liam_sich_f%%`},
+ {stage:79, kind:"cloze", hint:"Sache oder Person? Welches Wort passt?", data:`%%DATA:liam_wodar%%`},
+ {stage:79, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:liam_wodar_f%%`},
+ {stage:80, kind:"cloze", hint:"Passiv: Welche Form passt?", data:`%%DATA:liam_passiv%%`},
+ {stage:80, kind:"order", hint:"Passiv: Welcher Satz ist richtig?", data:`%%DATA:liam_passiv_s%%`},
+ {stage:80, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:liam_passiv_f%%`},
+ {stage:81, kind:"order", hint:"Satzzeichen: Welcher Satz ist richtig?", exakt:true, data:`%%DATA:liam_satzzeichen_s%%`}];
 // Fehlerjagd (kind "fehler", Lois 2026-12-15): Zeile "Satz mit [falschem Wort]|Korrektur|falsch2|falsch3|Erklaerung|weitere richtige Korrekturen a;b"
 // oder richtiger Satz "Satz ohne Klammern|-|||Erklaerung". Schritt 1: falsches Wort antippen oder "Der Satz ist richtig". Schritt 2: verbessern (Auswahl, ab Box 3 tippen).
 const FEHLER_OK="Der Satz ist richtig.";

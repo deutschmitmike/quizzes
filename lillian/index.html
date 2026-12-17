@@ -707,7 +707,7 @@ const INTRO={   // kurz halten (Mike 2026-09-27): hoechstens zwei kurze Saetze m
 
 const ADJ_LEAD={nom:["Das ist","Hier ist","Da ist"], akk:["Ich sehe","Ich suche","Mia hat","Olivia braucht","Ich finde"], dat:["Ich erzähle von","Mia träumt von","Olivia spricht von"]};
 
-const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-16-3"});
+const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-17-1"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -10193,7 +10193,376 @@ Paul ruft an und fragt, ob wir heute Zeit haben.|Paul ruft an und fragt, wenn wi
 Sophie fragt, ob sie morgen mitkommen darf.|Sophie fragt, dass sie morgen mitkommen darf.|Sophie fragt, dass darf sie morgen mitkommen.|Ja/Nein-Frage → ob. Ganz hinten steht darf: ob sie morgen mitkommen darf.
 Die Nachbarin fragt, warum ihr so laut seid.|Die Nachbarin fragt, warum seid ihr so laut.|Die Nachbarin fragt, wofür seid ihr so laut.|Frage mit warum: warum bleibt. Das Verb steht am Ende: warum ihr so laut seid.
 Die Verkäuferin fragt, welche Größe ich brauche.|Die Verkäuferin fragt, welche Größe brauche ich.|Die Verkäuferin fragt, was für eine Größe brauche ich.|Frage mit welche: welche bleibt. Das Verb steht am Ende: welche Größe ich brauche.
-Ich weiß nicht, ob wir die Hose umtauschen können.|Ich weiß nicht, ob können wir die Hose umtauschen.|Ich weiß nicht, wenn können wir die Hose umtauschen.|Ja/Nein-Frage → ob. Ganz hinten steht können: ob wir die Hose umtauschen können.`}];
+Ich weiß nicht, ob wir die Hose umtauschen können.|Ich weiß nicht, ob können wir die Hose umtauschen.|Ich weiß nicht, wenn können wir die Hose umtauschen.|Ja/Nein-Frage → ob. Ganz hinten steht können: ob wir die Hose umtauschen können.`},
+ // Liam Teil 1 (Mike 2026-12-17): Stufe = 69 + Nummer seiner Themenliste (Liam 70 bis 95, Joyce ab 96); Satzzeichen (81) nur ganze Saetze mit exakt (immer Auswahl: normAns entfernt Satzzeichen beim Tippen)
+ {stage:70, kind:"cloze", hint:"Welche Form passt zur Person?", data:`Letzten Sonntag {_} unser Team in Fürth einen wichtigen Punkt.|(holen)|holte|holten|holt|Einer (unser Team): holte.|holen
+Morgen {_} die ganze Mannschaft mit dem Bus nach Augsburg.|(fahren)|fährt|fahren|fährst|Einer (die ganze Mannschaft): fährt.|fahre
+Nächstes Wochenende {_} Paula und Ole zum Turnier mit.|(mitkommen)|kommen|kommt|kommst|Mehrere (Paula und Ole): kommen … mit.|kamen
+Mein Bruder {_} vor zwei Wochen wegen einer Erkältung nicht mitspielen.|(können)|konnte|konnten|kann|Einer (mein Bruder): konnte.|können
+Letzte Woche {_} meine Eltern zwei Tage in Berlin.|(sein)|waren|war|sind|Mehrere (meine Eltern): waren.|wart
+Ihr {_} morgen in der ersten Stunde Sport.|(haben)|habt|hat|haben|Bei ihr: -t: habt.|habe
+Jetzt {_} ich noch schnell meine Sporttasche.|(packen)|packe|packt|packen|Bei ich: -e: packe.|packst
+Letzte Woche {_} wir auf der Klassenfahrt bis zehn Uhr aufbleiben.|(dürfen)|durften|durfte|dürfen|Bei wir (mehrere): -ten: durften.|dürft
+Was ist los? Warum {_} ihr jetzt nichts?|(sagen)|sagt|sagen|sagst|Bei ihr: -t: sagt.|sage
+Jeder in der Klasse {_} gestern sein Sportzeug dabei.|(haben)|hatte|hatten|hat|Einer (jeder): hatte.|haben
+Sei leise! Frau Huber {_} gerade die Hausaufgabe.|(erklären)|erklärt|erklären|erklärst|Einer (Frau Huber): erklärt.|erkläre
+Morgen {_} meine Oma und mein Opa auf einer Hochzeit in München.|(sein)|sind|ist|seid|Mehrere (meine Oma und mein Opa): sind.|bist
+Letzten Montag {_} mein Onkel vierzig Jahre alt.|(werden)|wurde|wurden|wird|Einer (mein Onkel): wurde.|werden
+Warum {_} du jetzt schon wieder so schnell? Wir haben doch Zeit.|(laufen)|läufst|läuft|laufen|Bei du: -st: läufst.|lauft
+Gestern {_} Noah und Elif zusammen für den Mathetest.|(lernen)|lernten|lernte|lernen|Mehrere (Noah und Elif): lernten.|lernt
+So, jetzt {_} ihr eure Trikots anziehen.|(müssen)|müsst|muss|müssen|Bei ihr: -t: müsst.|musst
+Meine Schwester {_} morgen zum ersten Mal im Tor.|(stehen)|steht|stehen|stehst|Einer (meine Schwester): steht.|stehe
+Jakob und Nele {_} letzten Freitag nach der Schule ins Kino gehen.|(wollen)|wollten|wollte|wollen|Mehrere (Jakob und Nele): wollten.|will
+Es ist schon spät. Jetzt {_} niemand mehr richtig zu.|(zuhören)|hört|hören|hörst|Einer (niemand): hört … zu.|höre
+Die Klasse {_} morgen ein Lied für das Schulfest.|(üben)|übt|üben|übst|Einer (die Klasse): übt.|übe
+Vorgestern {_} Moritz und Can zwei Stunden auf dem nassen Platz.|(trainieren)|trainierten|trainierte|trainieren|Mehrere (Moritz und Can): trainierten.|trainiert
+Letzten Samstag {_} die Fans nach dem Spiel noch lange im Stadion.|(jubeln)|jubelten|jubelte|jubeln|Mehrere (die Fans): jubelten.|jubeltet`},
+ {stage:70, kind:"fehler", hint:"Fehlerjagd: Passt das Verb zur Person und zur Zeit? Tippe auf das falsche Wort.", data:`Jetzt [isst] ich erst mal mein Käsebrot.|esse|esst|aß|Bei ich: -e, der Vokal bleibt: esse.|
+Gestern war mein Bruder in der Stadt und [kauft] einen neuen Rucksack.|kaufte|kauften|kaufen|Gestern ist vorbei, also Präteritum: kaufte.|
+Gestern im Schwimmbad wollte niemand aus dem Wasser gehen.|-|||Der Satz ist richtig. Einer (niemand): wollte.
+Mats und Lara [putzte] gestern Abend zusammen die Küche.|putzten|putzt|putzen|Mehrere (Mats und Lara): putzten.|
+Meine Tante und mein Onkel [wohnt] jetzt in Regensburg.|wohnen|wohnst|wohnte|Mehrere (meine Tante und mein Onkel): wohnen.|
+Achtung, Frau Berger [pfeifen] gleich das Spiel an.|pfeift|pfiff|pfeife|Einer (Frau Berger): pfeift.|
+Morgen [hilft] du Papa im Garten, oder?|hilfst|helft|helfen|Bei du: -st: hilfst.|
+Morgen schreiben Emre und Hannah einen Test in Englisch.|-|||Der Satz ist richtig. Mehrere (Emre und Hannah): schreiben.
+Meine Eltern [läuft] morgen beim Stadtlauf mit.|laufen|läufst|lief|Mehrere (meine Eltern): laufen.|
+Letzten Sonntag waren wir in Passau und [besuchen] unsere Cousine.|besuchten|besuchte|besucht|Letzten Sonntag ist vorbei, also Präteritum: besuchten.|
+Unser Trainer hat jeden Freitag eine neue Idee für das Training.|-|||Der Satz ist richtig. Einer (unser Trainer): hat.
+Gestern [kam] die Kinder nach der Pause zu spät ins Klassenzimmer.|kamen|kommt|kommen|Mehrere (die Kinder): kamen.|`},
+ {stage:71, kind:"cloze", hint:"Präteritum: Welche Form passt?", data:`Gestern {_} ich als Einziger richtig auf die Quizfrage.|(antworten)|antwortete|antworte|antworteten|Vor -en steht t (antworten): Es kommt ein e dazu: ich antwortete.|antwortet
+Gestern {_} Papa für das ganze Wochenende ein.|(einkaufen)|kaufte|kauft|kauften|einkaufen ist trennbar: Papa kaufte … ein.|kaufen
+Die Zuschauer {_} gestern jedes Tor mit lauter Musik.|(feiern)|feierten|feierte|feiern|Mehrere (die Zuschauer): feierten.|feiert
+Gestern {_} die Feuerwehr eine Katze vom Baum.|(retten)|rettete|rettet|retteten|Vor -en steht t (retten): Es kommt ein e dazu: rettete.|rettest
+Gestern {_} die Kinder im Garten ein Zelt auf.|(aufbauen)|bauten|bauen|baute|aufbauen ist trennbar. Mehrere (die Kinder): bauten … auf.|baut
+Meine Eltern {_} vor fünfzehn Jahren in Rosenheim.|(heiraten)|heirateten|heiraten|heiratete|Vor -en steht t (heiraten): Es kommt ein e dazu: heirateten.|heiratet
+Letzten Sonntag {_} ich mich mit Paul zum Schwimmen.|(verabreden)|verabredete|verabrede|verabredeten|Vor -en steht d (verabreden): Es kommt ein e dazu: ich verabredete.|verabredet
+Vor zwei Tagen {_} das Training erst um acht Uhr auf.|(aufhören)|hörte|hört|hörten|aufhören ist trennbar: Das Training hörte … auf.|hören
+Damals {_} meine Großeltern auf einem Bauernhof in Niederbayern.|(wohnen)|wohnten|wohnen|wohnte|Mehrere (meine Großeltern): wohnten.|wohnt
+Vorgestern {_} Hannah und ihr Vater die Sterne.|(beobachten)|beobachteten|beobachten|beobachtete|Vor -en steht t (beobachten): Es kommt ein e dazu: beobachteten.|beobachtet
+Letzte Woche {_} der Hausmeister die kaputte Tür der Turnhalle.|(reparieren)|reparierte|repariert|reparierten|Einer (der Hausmeister): reparierte.|reparieren
+Mein Vater {_} letzte Woche jeden Tag bis acht Uhr im Büro.|(arbeiten)|arbeitete|arbeitet|arbeiteten|Vor -en steht t (arbeiten): Es kommt ein e dazu: arbeitete.|arbeitest
+Gestern Abend {_} meine Brüder den Fernseher erst um zehn aus.|(ausschalten)|schalteten|schalten|schaltete|ausschalten ist trennbar. Vor -en steht t: Es kommt ein e dazu: schalteten … aus.|schaltet
+Letzten Samstag {_} wir eine Fahrradtour an den Chiemsee.|(machen)|machten|machen|machte|Bei wir (mehrere): -ten: machten.|macht
+Damals im Zeltlager {_} ihr jeden Abend am Lagerfeuer.|(lachen)|lachtet|lacht|lachten|Bei ihr (mehrere): -tet: lachtet.|lachte
+Letzte Woche {_} wir im Sportunterricht unsere Ausdauer.|(testen)|testeten|testen|testete|Vor -en steht t (testen): Es kommt ein e dazu: testeten.|testet
+Gestern {_} ich erst um halb acht auf.|(aufwachen)|wachte|wache|wachten|aufwachen ist trennbar: ich wachte … auf.|wachen
+Das Flugzeug aus London {_} gestern eine Stunde zu spät.|(landen)|landete|landet|landeten|Vor -en steht d (landen): Es kommt ein e dazu: landete.|landen
+Gestern nach dem Sturz {_} mein Knie ziemlich stark.|(bluten)|blutete|blutet|bluteten|Vor -en steht t (bluten): Es kommt ein e dazu: blutete.|bluten
+Letzten Samstag {_} meine Cousinen auf meine kleine Schwester auf.|(aufpassen)|passten|passen|passte|aufpassen ist trennbar: Meine Cousinen passten … auf.|passt
+Früher {_} meine Oma jeden Morgen im See.|(baden)|badete|badet|badeten|Vor -en steht d (baden): Es kommt ein e dazu: badete.|baden
+Mein Fußball {_} damals nur zehn Euro.|(kosten)|kostete|kostet|kosteten|Vor -en steht t (kosten): Es kommt ein e dazu: kostete.|kosten`},
+ {stage:71, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Mein Freund [meldet] sich gestern endlich und erzählte von seinem Urlaub.|meldete|meldeten|meldetest|Vor -en steht d (melden): Es kommt ein e dazu: meldete.|
+Letzte Woche [malte] die Kinder ein großes Bild für den Flur.|malten|malt|malen|Mehrere (die Kinder): malten.|
+Früher sammelte mein Bruder Fußballsticker.|-|||Der Satz ist richtig. Einer (mein Bruder): sammelte.
+Gestern [lerne] ich zwei Stunden und war danach sehr müde.|lernte|lernten|lerntest|Gestern ist vorbei, also Präteritum mit -te: ich lernte.|
+Gestern beendete die Lehrerin den Unterricht fünf Minuten früher.|-|||Der Satz ist richtig. Vor -en steht d (beenden): Es kommt ein e dazu: beendete.
+Letzten Sonntag [backten] meine Tante Pizza für die ganze Familie.|backte|backt|backen|Einer (meine Tante): backte.|buk
+Das Rennen [startet] letzten Samstag erst um zehn, weil es stark schneite.|startete|starteten|starten|Letzten Samstag ist vorbei, also Präteritum. Vor -en steht t (starten): Es kommt ein e dazu: startete.|begann
+Letzte Woche übten wir jeden Tag für den Englischtest.|-|||Der Satz ist richtig. Bei wir (mehrere): -ten: übten.
+Gestern [sucht] mein Opa lange seine Brille, aber er fand sie nicht.|suchte|suchten|suchtet|Gestern ist vorbei, also Präteritum mit -te: suchte.|
+Letzte Woche [leitet] Frau Huber unser Training, weil der Trainer krank war.|leitete|leiteten|leiten|Vor -en steht t (leiten): Es kommt ein e dazu: leitete.|`},
+ {stage:72, kind:"cloze", hint:"Präteritum: Welche Form passt?", data:`Gestern {_} wir unseren Trainer im Supermarkt.|(treffen)|trafen|traf|traften|treffen ist stark, also kein -te. Bei wir: -en: trafen.|trafte
+Gestern Abend {_} die Katze leise in die Küche.|(schleichen)|schlich|schlichen|schleichte|schleichen ist stark, also kein -te. Einer (die Katze): schlich.|schleichten
+Gestern nach der Schule {_} ihr direkt ins Schwimmbad.|(gehen)|gingt|gingen|gehtet|gehen ändert sich stark. Bei ihr: -t: gingt.|gehten
+Gestern {_} die Kinder vor dem großen Hund auf das Klettergerüst.|(fliehen)|flohen|floh|fliehten|fliehen ist stark, also kein -te. Mehrere (die Kinder): flohen.|fliehte
+Gestern {_} mein Vater den Bus zur Arbeit.|(nehmen)|nahm|nahmen|nehmte|nehmen ist stark, also kein -te. Einer (mein Vater): nahm.|nehmten
+Letzte Woche beim Elfmeter {_} der Torwart sofort nach dem Ball.|(greifen)|griff|grief|griffen|greifen ist stark: kurzer Vokal, doppelter Buchstabe. Einer (der Torwart): griff.|griefen
+Letzte Woche {_} wir in Mathe eine Schulaufgabe.|(schreiben)|schrieben|schrieb|schreibten|schreiben ist stark, also kein -te. Bei wir: -en: schrieben.|schreibte
+Gestern im Stadion {_} du mich nicht.|(sehen)|sahst|sah|sehtest|sehen ist stark, also kein -te. Bei du: -st: sahst.|sahtest
+Letzten Sonntag {_} meine Schwester den ganzen Tag im Bett.|(liegen)|lag|lagen|liegte|liegen ist stark, also kein -te. Einer (meine Schwester): lag.|liegten
+Gestern in der Pause {_} zwei Jungen laut auf dem Schulhof.|(schreien)|schrien|schrie|schreien|schreien ist stark. Mehrere (zwei Jungen): schrien.|schreit
+Letztes Jahr zu Weihnachten {_} meine Brüder neue Fahrräder.|(bekommen)|bekamen|bekam|bekommten|bekommen ist stark, also kein -te. Mehrere (meine Brüder): bekamen.|bekommte
+Nach dem Turnier {_} ich letzten Samstag zwölf Stunden.|(schlafen)|schlief|schliefen|schlafte|schlafen ist stark, also kein -te. Bei ich: ohne Endung: schlief.|schlaften
+Letzten Mittwoch {_} ihr im Hallenbad zehn Bahnen.|(schwimmen)|schwammt|schwamm|schwimmtet|schwimmen ist stark, also kein -te. Bei ihr: -t: schwammt.|schwimmte
+Gestern {_} der Postbote ein Paket für mich.|(bringen)|brachte|brachten|bringte|bringen hat -te und einen neuen Vokal. Einer (der Postbote): brachte.|bringten
+Im Zug {_} ich gestern ein ganzes Comicheft.|(lesen)|las|lasen|lesete|lesen ist stark, also kein -te. Bei ich: ohne Endung: las.|leseten
+Wegen des Regens {_} wir gestern zu Hause.|(bleiben)|blieben|blieb|bleibten|bleiben ist stark, also kein -te. Bei wir: -en: blieben.|bliebt
+Gestern {_} du zehn Minuten zu spät zum Training.|(kommen)|kamst|kam|kommtest|kommen ist stark, also kein -te. Bei du: -st: kamst.|kommte
+Im Finale {_} unsere Stürmer letzte Woche drei Tore.|(schießen)|schossen|schoss|schießten|schießen ist stark, also kein -te. Mehrere (unsere Stürmer): schossen.|schießte
+Letzte Woche {_} Oma meine alten Fußballschuhe im Keller.|(finden)|fand|fanden|findete|finden ist stark, also kein -te. Einer (Oma): fand.|findeten
+Beim letzten Spiel {_} alle Spieler, dass der Ball im Aus war.|(denken)|dachten|dachte|denkten|denken hat -te und einen neuen Vokal. Mehrere (alle Spieler): dachten.|denkte
+Letzten Freitag beim Konzert {_} wir ganz vorne.|(stehen)|standen|stand|stehten|stehen ändert sich stark, also kein -te. Bei wir: -en: standen.|stehte
+Gestern im Kino {_} ich neben meinem Opa.|(sitzen)|saß|saßen|sitzte|sitzen ändert sich stark, also kein -te. Bei ich: ohne Endung: saß.|sitzten
+Bei meinem Schuss {_} der Ball gestern weit über das Tor.|(fliegen)|flog|flogen|fliegte|fliegen ist stark, also kein -te. Einer (der Ball): flog.|fliegten
+Letzten Montag {_} viele Schüler ihre Sportsachen.|(vergessen)|vergaßen|vergaß|vergessten|vergessen ist stark, also kein -te. Mehrere (viele Schüler): vergaßen.|vergesste
+Gestern im Sportunterricht {_} ihr am weitesten.|(springen)|sprangt|sprangen|springtet|springen ist stark, also kein -te. Bei ihr: -t: sprangt.|springte
+Vor einem Jahr {_} ich in der neuen Klasse noch niemanden.|(kennen)|kannte|kannten|kennte|kennen hat -te und einen neuen Vokal. Bei ich: kannte.|kennten
+In den Sommerferien {_} wir letztes Jahr mit dem Zug nach Italien.|(fahren)|fuhren|fuhr|fahren|fahren ist stark. Bei wir: -en: fuhren.|fahrt
+Gestern {_} uns der Lehrer keine Hausaufgaben.|(geben)|gab|gaben|gebte|geben ist stark, also kein -te. Einer (der Lehrer): gab.|gebten
+Letzte Woche {_} unsere Mannschaft das Spiel mit 0:3.|(verlieren)|verlor|verloren|verlierte|verlieren ist stark, also kein -te. Einer (unsere Mannschaft): verlor.|verlierten
+Beim Training {_} wir letzten Dienstag zehn Runden um den Platz.|(laufen)|liefen|lief|laufte|laufen ist stark, also kein -te. Bei wir: -en: liefen.|lauften
+Nach dem Lauf {_} du gestern zwei Flaschen Wasser.|(trinken)|trankst|trank|trinktest|trinken ist stark, also kein -te. Bei du: -st: trankst.|trinkte
+Vorgestern {_} mich meine Mutter dreimal zum Essen.|(rufen)|rief|riefen|rufte|rufen ist stark, also kein -te. Einer (meine Mutter): rief.|ruften
+Gestern {_} meine Freunde die Aufgabe in Mathe nicht.|(verstehen)|verstanden|verstand|verstehten|verstehen ist stark, also kein -te. Mehrere (meine Freunde): verstanden.|verstehte
+Gestern nach dem Schlusspfiff {_} die Spieler zu ihren Fans.|(rennen)|rannten|rannte|rennten|rennen hat -te und einen neuen Vokal. Mehrere (die Spieler): rannten.|rennte
+Gestern {_} das Training eine halbe Stunde später.|(beginnen)|begann|begannen|beginnte|beginnen ist stark, also kein -te. Einer (das Training): begann.|beginnten
+Gestern {_} mein Handy aus der Jackentasche.|(fallen)|fiel|fielen|fallte|fallen ist stark, also kein -te. Einer (mein Handy): fiel.|fallten
+Letzten Samstag {_} wir den Tabellenersten mit 2:0.|(schlagen)|schlugen|schlug|schlagten|schlagen ist stark, also kein -te. Bei wir: -en: schlugen.|schlagte
+Letztes Jahr {_} meine Klasse das Fußballturnier der Schule.|(gewinnen)|gewann|gewannen|gewinnte|gewinnen ist stark, also kein -te. Einer (meine Klasse): gewann.|gewinnten
+Gestern {_} mir mein Bruder beim Aufräumen.|(helfen)|half|halfen|helfte|helfen ist stark, also kein -te. Einer (mein Bruder): half.|helften
+Nach dem Training {_} wir gestern zusammen Pizza.|(essen)|aßen|aß|essten|essen ist stark, also kein -te. Bei wir: -en: aßen.|esste`},
+ {stage:72, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Gestern beim Training [pfif] unser Trainer dreimal.|pfiff|pfeifte|pfiffen|pfeifen ist stark: kurzes i und zwei f, also pfiff.|
+Gestern [streiteten] meine Brüder um die Fernbedienung.|stritten|stritt|streitete|streiten ist stark, also kein -te. Mehrere (meine Brüder): stritten.|
+Nach dem Spiel sprach der Trainer gestern lange mit uns.|-|||Der Satz ist richtig: sprechen ist stark. Einer (der Trainer): sprach.
+Gestern nach der langen Wanderung [wurde] die Kinder sehr müde.|wurden|wurdet|werdeten|Mehrere (die Kinder): wurden.|waren
+Beim Spaziergang [ziehte] unser Hund gestern stark an der Leine.|zog|zogen|zieht|ziehen ändert sich stark, also kein -te. Einer (unser Hund): zog.|
+Gestern trugen die Spieler zum ersten Mal die neuen Trikots.|-|||Der Satz ist richtig: tragen ist stark. Mehrere (die Spieler): trugen.
+Letzten Montag beim Test [wisste] ich die Antwort nicht.|wusste|wussten|wissten|wissen hat -te und den neuen Vokal u. Bei ich: wusste.|kannte
+Gestern [fang] mein Bruder im See einen großen Fisch.|fing|fingen|fangte|fangen ist stark, der Vokal wird i. Einer (mein Bruder): fing.|angelte
+Im Elfmeterschießen [hielten] unser Torwart gestern zwei Bälle.|hielt|hält|haltete|halten ist stark. Einer (unser Torwart): hielt.|parierte;fing
+Gestern Abend schloss Papa alle Fenster.|-|||Der Satz ist richtig: schließen ist stark. Einer (Papa): schloss.
+Mein kleiner Bruder [lügte] gestern, weil er Angst hatte.|log|lügt|lügten|lügen ist stark, also kein -te. Einer (mein kleiner Bruder): log.|
+Letzte Nacht [stehlte] jemand mein Fahrrad vor der Schule.|stahl|stahlen|stehlten|stehlen ist stark, also kein -te. Einer (jemand): stahl.|klaute
+Letzten Samstag ließ uns der Trainer länger spielen.|-|||Der Satz ist richtig: lassen ist stark. Einer (der Trainer): ließ.
+Letzten Sonntag im Park [warf] die Nachbarskinder Schneebälle auf mich.|warfen|werften|werfte|werfen ist stark, also kein -te. Mehrere (die Nachbarskinder): warfen.|schmissen`},
+ {stage:74, kind:"cloze", hint:"Trennbare Verben: Welche Form passt?", data:`Als ich am Samstag {_}, schien schon die Sonne.|(aufwachen)|aufwachte|wachte auf|wachte|Nach als steht das Verb am Ende. Dann ist es wieder ein Wort: aufwachte.
+Gestern {_} der Bus ohne uns ab.|(abfahren)|fuhr|abfuhr|fuhren|Im normalen Satz steht der erste Teil (ab) am Ende. Einer (der Bus): fuhr.|abfuhren
+Morgen {_} meine Eltern für die Party ein.|(einkaufen)|kaufen|einkaufen|kauft|Im normalen Satz steht der erste Teil (ein) am Ende. Mehrere (meine Eltern): kaufen.|einkauft
+Ich bin froh, dass mich Papa morgen vom Training {_}.|(abholen)|abholt|holt ab|abholen|Nach dass steht das Verb am Ende. Dann ist es wieder ein Wort. Einer (Papa): abholt.|holen ab
+Als das Spiel endlich {_}, regnete es plötzlich stark.|(anfangen)|anfing|fing an|fing|Nach als steht das Verb am Ende. Dann ist es wieder ein Wort: anfing.
+Morgen {_} eine Schiedsrichterin unser Spiel an.|(anpfeifen)|pfeift|anpfeift|pfeifen|Im normalen Satz steht der erste Teil (an) am Ende. Einer (eine Schiedsrichterin): pfeift.|anpfeifen
+Gestern {_} ich zum ersten Mal meine neuen Fußballschuhe an.|(anziehen)|zog|anzog|zogen|Im normalen Satz steht der erste Teil (an) am Ende. Bei ich: ohne Endung: zog.|anzogen
+Weißt du schon, dass das Training morgen {_}?|(ausfallen)|ausfällt|fällt aus|fällt|Nach dass steht das Verb am Ende. Dann ist es wieder ein Wort: ausfällt.
+Ich bin oft müde, weil ich so spät {_}.|(einschlafen)|einschlafe|schlafe ein|einschläfst|Nach weil steht das Verb am Ende. Dann ist es wieder ein Wort: einschlafe.|schläfst ein
+Letzte Woche {_} unsere Klasse an einem Lesewettbewerb teil.|(teilnehmen)|nahm|teilnahm|nahmen|Im normalen Satz steht der erste Teil (teil) am Ende. Einer (unsere Klasse): nahm.|teilnahmen
+Als wir am Rathaus {_}, wartete Oma schon auf uns.|(aussteigen)|ausstiegen|stiegen aus|stiegen|Nach als steht das Verb am Ende. Dann ist es wieder ein Wort: ausstiegen.
+Es ist kalt. Mama {_} jetzt das Fenster zu.|(zumachen)|macht|zumacht|machen|Im normalen Satz steht der erste Teil (zu) am Ende. Einer (Mama): macht.|zumachen
+Beim Tor {_} gestern alle Fans von ihren Sitzen auf.|(aufspringen)|sprangen|aufsprangen|sprang|Im normalen Satz steht der erste Teil (auf) am Ende. Mehrere (alle Fans): sprangen.|aufsprang
+Ruf mich bitte an, wenn der Zug in Nürnberg {_}.|(ankommen)|ankommt|kommt an|ankommen|Nach wenn steht das Verb am Ende. Dann ist es wieder ein Wort: ankommt.`},
+ {stage:74, kind:"order", hint:"Welcher Satz ist richtig?", data:`Als meine Schwester am Tennisturnier teilnahm, gewann sie einen Pokal.|Als meine Schwester am Tennisturnier nahm, gewann sie einen Pokal.|Als meine Schwester am Tennisturnier nahm, sie gewann einen Pokal.|Den ersten Teil nie vergessen: teilnahm. Nach dem als-Satz kommt sofort das Verb: gewann.
+Mama war froh, dass ich mein Zimmer aufräumte.|Mama war froh, dass ich räumte mein Zimmer auf.|Mama war froh, dass ich räumte mein Zimmer.|Nach dass steht das Verb ganz am Ende und ist ein Wort: aufräumte.
+Wir sahen fern, weil der Ausflug ausfiel.|Wir sahen fern, weil der Ausflug fiel aus.|Wir sahen, weil der Ausflug fiel aus.|Im normalen Satz steht der erste Teil am Ende (sahen fern), nach weil ist das Verb ein Wort: ausfiel.
+Als der Regen aufhörte, spielten wir weiter.|Als der Regen hörte, spielten wir weiter.|Als der Regen hörte, wir spielten weiter.|Den ersten Teil nie vergessen: aufhörte, und nach dem als-Satz kommt sofort das Verb: spielten.
+Als ich den Fernseher einschaltete, lief ein Fußballspiel.|Als ich den Fernseher schaltete, lief ein Fußballspiel.|Als ich den Fernseher schaltete, ein Fußballspiel lief.|Den ersten Teil nie vergessen: einschaltete, und nach dem als-Satz kommt sofort das Verb: lief.
+Der Trainer sagt das Training ab, weil es nach Gewitter aussieht.|Der Trainer sagt das Training ab, weil es nach Gewitter sieht aus.|Der Trainer sagt das Training, weil es nach Gewitter sieht aus.|Im normalen Satz steht der erste Teil (ab) am Ende. Nach weil ist das Verb wieder ein Wort: aussieht.
+Als ich mich im Auto anschnallte, fuhren wir los.|Als ich mich im Auto schnallte, fuhren wir los.|Als ich mich im Auto schnallte, wir fuhren los.|Den ersten Teil nie vergessen: anschnallte. Nach dem als-Satz kommt sofort das Verb: fuhren.
+Opa macht das Radio an, wenn die Bundesliga anfängt.|Opa macht das Radio an, wenn die Bundesliga fängt.|Opa macht das Radio, wenn die Bundesliga fängt.|Den ersten Teil nie vergessen: macht das Radio an, und nach wenn ein Wort am Ende: anfängt.
+Unser Trainer wurde laut, weil niemand mitmachte.|Unser Trainer wurde laut, weil niemand machte.|Unser Trainer wurde laut, weil niemand machte mit.|Nach weil steht das Verb am Ende und ist ein Wort, ohne den ersten Teil zu vergessen: mitmachte.
+Weil es so kalt war, setzte ich meine Mütze auf.|Weil es so kalt war, ich setzte meine Mütze auf.|Weil es so kalt war, ich setzte meine Mütze.|Nach dem weil-Satz und dem Komma kommt sofort das Verb: setzte. Der erste Teil (auf) steht am Ende.
+Wir zogen dicke Jacken an, weil das Spiel trotz Schnee stattfand.|Wir zogen dicke Jacken an, weil das Spiel trotz Schnee fand statt.|Wir zogen dicke Jacken, weil das Spiel trotz Schnee fand statt.|Im normalen Satz steht der erste Teil (an) am Ende. Nach weil ist das Verb wieder ein Wort: stattfand.
+Als der Film anfing, schalteten wir unsere Handys aus.|Als der Film fing, schalteten wir unsere Handys.|Als der Film fing, wir schalteten unsere Handys aus.|Nach als steht das Verb am Ende und ist ein Wort: anfing. Nach dem Komma kommt sofort das Verb: schalteten … aus.
+Als der Strom ausfiel, zündete ich eine Kerze an.|Als der Strom fiel aus, zündete ich eine Kerze an.|Als der Strom fiel aus, zündete ich eine Kerze.|Nach als steht das Verb am Ende. Dann ist es wieder ein Wort: ausfiel. Im normalen Satz steht der erste Teil (an) am Ende.
+Wir packten unsere Sachen ein, weil die Halle zumachte.|Wir packten unsere Sachen ein, weil die Halle machte zu.|Wir packten unsere Sachen, weil die Halle machte zu.|Im normalen Satz steht der erste Teil am Ende (packten ein), nach weil ist das Verb ein Wort: zumachte.`},
+ {stage:74, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Als Oma die Kerzen auf dem Kuchen [blies], klatschten alle.|ausblies|blies aus|bliesen aus|Den ersten Teil nie vergessen. Nach als steht das Verb am Ende. Dann ist es wieder ein Wort: ausblies.|auspustete;auslöschte;löschte;ansteckte;ausmachte;anzündete;anmachte
+Die Lehrerin war sauer, weil die Kinder gestern nicht [zuhörte].|zuhörten|zuhört|hört zu|Das Verb passt zur Person. Mehrere (die Kinder): zuhörten.|aufpassten;mitmachten
+Alle sagen, dass meine neue Jacke toll [sieht].|aussieht|sieht aus|sehen aus|Den ersten Teil nie vergessen. Nach dass steht das Verb am Ende. Dann ist es wieder ein Wort: aussieht.|ist;wirkt;passt;sitzt;aussah;war;wirkte;passte;saß;ausschaut;ausschaute
+Als der Schiedsrichter das Spiel abpfiff, waren alle erleichtert.|-|||Der Satz ist richtig: Nach als steht das Verb am Ende. Dann ist es wieder ein Wort: abpfiff.
+Wenn die Jungs aus meinem Team [anruft], gehe ich sofort ans Handy.|anrufen|anrief|anriefen|Das Verb passt zur Person. Mehrere (die Jungs): anrufen.|schreiben
+Als die Ferien endlich [fingen], fuhren wir ans Meer.|anfingen|anfing|anfängt|Den ersten Teil nie vergessen. Nach als steht das Verb am Ende. Dann ist es wieder ein Wort: anfingen.|begannen;losgingen;kamen;starteten
+Mein Opa schläft fast immer ein, wenn er fernsieht.|-|||Der Satz ist richtig: Im normalen Satz steht der erste Teil (ein) am Ende. Nach wenn ist das Verb wieder ein Wort: fernsieht.
+Papa sagt, dass der Zug gleich abfährt.|-|||Der Satz ist richtig: Nach dass steht das Verb am Ende. Dann ist es wieder ein Wort: abfährt.
+Als meine Brüder am Samstag [aufstand], schlief ich noch.|aufstanden|aufstehen|aufsteht|Das Verb passt zur Person. Mehrere (meine Brüder): aufstanden.|aufwachten
+Weil der Regen nicht [hörte], blieben wir im Zelt.|aufhörte|hörte auf|hörten auf|Den ersten Teil nie vergessen. Nach weil steht das Verb am Ende. Dann ist es wieder ein Wort: aufhörte.|nachließ;stoppte;endete`},
+ {stage:77, kind:"cloze", hint:"Welches Wort passt?", data:`Unsere Nachbarn sind im Urlaub. Ich passe auf {_} Hamster auf.|(ihr Hamster, m.)|ihren|ihrem|ihr|aufpassen auf + Akkusativ: auf ihren Hamster.
+Tim verabredet sich oft {_} seinem besten Freund zum Radfahren.||mit|von|zu|sich verabreden mit + Dativ: mit seinem besten Freund.
+Seit dem Sommer interessiert sich meine Schwester {_} Basketball.||für|auf|an|sich interessieren für + Akkusativ: für Basketball.|über
+Dein kleiner Bruder bleibt zu Hause. Denkst du im Urlaub auch mal an {_}?|(er)|ihn|ihm|er|denken an + Akkusativ: an ihn.
+Moritz liebt Blau. Deshalb hat er sich {_} das blaue Trikot entschieden.||für|auf|an|sich entscheiden für + Akkusativ: für das blaue Trikot.
+Tante Eva hat gerade angerufen. Mama freut sich sehr {_} den Anruf.||über|auf|für|Der Anruf ist schon da: sich freuen über + Akkusativ.
+Mein Onkel erzählt gern {_} seiner Zeit in Brasilien.||von|über|mit|erzählen von + Dativ: von seiner Zeit in Brasilien.||aus
+Unser Kapitän hat gefoult. Der Schiedsrichter spricht kurz mit {_}.|(er)|ihm|ihn|er|sprechen mit + Dativ: mit ihm.
+Beim Abendessen sprechen wir {_} den Urlaub in Italien.||über|für|auf|Der Urlaub ist eine Sache, also sprechen über + Akkusativ: über den Urlaub.
+Mein Opa kommt nie zu spät. Ich kann mich auf {_} verlassen.|(er)|ihn|ihm|er|sich verlassen auf + Akkusativ: auf ihn.
+Die Schüler beschweren sich über {_} kalten Kakao.|(der Kakao)|den|dem|der|sich beschweren über + Akkusativ: über den Kakao.
+Der Torwart bittet den Trainer {_} eine Pause.||um|für|nach|bitten um + Akkusativ: um eine Pause.
+Oma erinnert sich noch gut {_} ihren ersten Schultag.||an|auf|über|sich erinnern an + Akkusativ: an ihren ersten Schultag.
+Du hustest schon seit Tagen. Ich mache mir Sorgen um {_}.|(du)|dich|dir|du|sich Sorgen machen um + Akkusativ: um dich.
+Zum Schluss bedankt sich die Klasse bei {_} Busfahrerin.|(die Busfahrerin)|der|die|den|sich bedanken bei + Dativ: bei der Busfahrerin.
+Vor dem Urlaub informiert sich Papa {_} das Hotel.||über|auf|um|sich informieren über + Akkusativ: über das Hotel.
+Der Spieler entschuldigt sich {_} das harte Foul.||für|bei|über|Das Foul ist eine Sache, also sich entschuldigen für + Akkusativ: für das Foul.
+Unser Stürmer arbeitet jeden Tag {_} seinem Kopfball.||an|von|für|arbeiten an + Dativ: an seinem Kopfball.
+Unsere Mannschaft hat sich schnell an {_} neuen Kunstrasen gewöhnt.|(der Kunstrasen)|den|dem|der|sich gewöhnen an + Akkusativ: an den neuen Kunstrasen.
+Oma hält wenig {_} Handys am Esstisch.||von|über|für|halten von + Dativ: von Handys am Esstisch.
+Wir stehen schon auf dem Platz und warten auf {_} Trainer.|(unser Trainer, m.)|unseren|unserem|unser|warten auf + Akkusativ: auf unseren Trainer.
+Beim Kopfball musst du {_} deinen Gegner achten.||auf|über|vor|achten auf + Akkusativ: auf deinen Gegner.
+Die Fans streiten sich noch lange {_} die Rote Karte.||über|mit|auf|Die Rote Karte ist eine Sache, also sich streiten über + Akkusativ: über die Rote Karte.||um
+Opa gratuliert mir zu {_} Zeugnis.|(mein Zeugnis)|meinem|meinen|mein|gratulieren zu + Dativ: zu meinem Zeugnis.
+Nach der Saison lädt der Trainer alle Spieler {_} einem Grillfest ein.||zu|an|von|einladen zu + Dativ: zu einem Grillfest.
+Mein großer Bruder bewirbt sich um {_} Job im Freibad.|(ein Job, m.)|einen|einem|ein|sich bewerben um + Akkusativ: um einen Job.
+Wer kümmert sich in den Ferien {_} unseren Goldfisch?||um|für|über|sich kümmern um + Akkusativ: um unseren Goldfisch.
+Mein Freund hat noch nicht {_} meine Einladung geantwortet.||auf|über|nach|antworten auf + Akkusativ: auf meine Einladung.
+Clara träumt schon lange von {_} Pony.|(ein Pony)|einem|einen|ein|träumen von + Dativ: von einem Pony.
+Die Spieler diskutieren lange {_} die neue Taktik.||über|auf|an|diskutieren über + Akkusativ: über die neue Taktik.
+Ich bedanke mich {_} die schönen Fotos vom Ausflug.||für|bei|über|Die Fotos sind eine Sache, also sich bedanken für + Akkusativ: für die Fotos.
+Meine große Schwester bewirbt sich {_} der Feuerwehr.||bei|um|mit|sich bewerben bei + Dativ: bei der Feuerwehr.
+Unser Chor nimmt an {_} Konzert in Augsburg teil.|(ein Konzert)|einem|einen|ein|teilnehmen an + Dativ: an einem Konzert.
+Der Bademeister warnt die Kinder {_} dem tiefen Becken.||vor|mit|von|warnen vor + Dativ: vor dem tiefen Becken.
+Der Trainer ärgert sich {_} die vielen Fehlpässe.||über|auf|vor|sich ärgern über + Akkusativ: über die vielen Fehlpässe.
+Beim Spielen streitet sich Paula oft mit {_} Cousine.|(ihre Cousine)|ihrer|ihre|ihren|sich streiten mit + Dativ: mit ihrer Cousine.
+Die Note hängt auch {_} der Präsentation ab.||von|an|mit|abhängen von + Dativ: von der Präsentation.
+Die Polizistin fragt den Mann {_} seinem Ausweis.||nach|für|von|fragen nach + Dativ: nach seinem Ausweis.
+Die Kinder suchen im Gebüsch nach {_} Ball.|(der Ball)|dem|den|der|suchen nach + Dativ: nach dem Ball.
+Am Wochenende beschäftigt sich unser Nachbar viel {_} seinem Motorrad.||mit|an|bei|sich beschäftigen mit + Dativ: mit seinem Motorrad.
+Bei der Hitze hat keiner Lust {_} das Training.||auf|für|vor|Lust haben auf + Akkusativ: auf das Training.
+Wir lachen noch heute über {_} Fehler vom Schiedsrichter.|(der Fehler)|den|dem|der|lachen über + Akkusativ: über den Fehler.
+Emre hat keine Angst vor {_} Elfmeter.|(der Elfmeter)|dem|den|der|Angst haben vor + Dativ: vor dem Elfmeter.
+Nächsten Samstag fahren wir ins Stadion. Ich freue mich schon {_} das Spiel.||auf|über|für|Das Spiel kommt noch: sich freuen auf + Akkusativ.
+Ida hat das Fenster kaputt gemacht. Sie entschuldigt sich {_} ihrer Nachbarin.||bei|von|zu|Die Nachbarin ist eine Person, also sich entschuldigen bei + Dativ: bei ihrer Nachbarin.
+Am Sonntag trifft sich Opa {_} seinen alten Schulfreunden.||mit|zu|um|sich treffen mit + Dativ: mit seinen alten Schulfreunden.`},
+ {stage:77, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Jeden Sonntag telefoniert Ida [zu] ihrem Onkel in Kanada.|mit|an|für|telefonieren mit + Dativ: mit ihrem Onkel.|
+Lukas meldet sich für das Fußballcamp in den Ferien an.|-|||Der Satz ist richtig. sich anmelden für + Akkusativ: für das Fußballcamp.
+Du schaffst das! Wir glauben alle an [dir].|dich|du|dein|glauben an + Akkusativ: an dich.|
+Am Ende des Films verliebt sich der Held [an] eine Polizistin.|in|für|auf|sich verlieben in + Akkusativ: in eine Polizistin.|
+Beim Elfmeter konzentriert sich der Torwart nur [für] den Ball.|auf|an|über|sich konzentrieren auf + Akkusativ: auf den Ball.|
+Die ganze Mannschaft bereitet sich auf [dem] Endspiel vor.|das|den|der|sich vorbereiten auf + Akkusativ: auf das Endspiel.|ein;dieses;ihr;sein;unser;euer;jedes;mein;dein;kein
+Nach dem Abendessen verabschiedet sich Oma von allen Gästen.|-|||Der Satz ist richtig. sich verabschieden von + Dativ: von allen Gästen.
+Nach den Ferien fing die Mannschaft wieder mit dem Training an.|-|||Der Satz ist richtig. anfangen mit + Dativ: mit dem Training.
+Paul beschwert sich [zu] seiner Lehrerin über die laute Musik.|bei|an|für|sich beschweren bei + Dativ: bei seiner Lehrerin.|
+Beim Frühstück unterhalten wir uns [von] den Ausflug.|über|an|mit|sich unterhalten über + Akkusativ: über den Ausflug.|
+Wegen seiner Verletzung hört Finn mit [den] Fußball auf.|dem|das|der|aufhören mit + Dativ: mit dem Fußball.|seinem;diesem
+Tom bittet seine Eltern [für] mehr Taschengeld.|um|nach|auf|bitten um + Akkusativ: um mehr Taschengeld.|
+Nach dem Spiel bedankt sich unser Trainer bei den Fans.|-|||Der Satz ist richtig. Die Fans sind Personen, also sich bedanken bei + Dativ: bei den Fans.
+Mein Opa kann sich nicht [auf] sein neues Handy gewöhnen.|an|für|über|sich gewöhnen an + Akkusativ: an sein neues Handy.|`},
+ {stage:78, kind:"cloze", hint:"Welches Wort passt?", data:`Du kannst {_} auf deinen großen Bruder verlassen.||dich|mich|sich|sich verlassen auf: du → dich.
+Wir haben {_} sehr beeilt, aber der Zug war schon weg.||uns|euch|sich|sich beeilen: wir → uns.
+Unser Torwart beschwert {_} beim Schiedsrichter über das Foul.||sich|ihn|ihm|sich beschweren: unser Torwart (er) → sich.
+Die neuen Vokabeln kann ich {_} nur schwer merken.||mir|mich|sich|Bei sich etwas merken heißt es mir/dir: ich → mir.
+Für welchen Ausflug habt ihr {_} entschieden?||euch|dich|sich|sich entscheiden: ihr → euch.
+Ich habe {_} bei der Busfahrerin für ihre Hilfe bedankt.||mich|dich|sich|sich bedanken: ich → mich.
+Ich habe {_} beim Fußball im Regen erkältet.||mich|mir|uns|sich erkälten: ich → mich.
+Die Spieler freuen {_} schon auf das Endspiel am Sonntag.||sich|uns|ihnen|sich freuen auf: die Spieler (sie, mehrere) → sich.
+Kümmerst du {_} am Wochenende um unseren Hasen?||dich|mir|dir|sich kümmern um: du → dich.
+Wir verabreden {_} für drei Uhr am Bolzplatz.||uns|mich|euch|sich verabreden: wir → uns.
+Am Wochenende haben wir {_} am See gut erholt.||uns|mich|sich|sich erholen: wir → uns.
+Warum macht ihr {_} so große Sorgen um euren Hund?||euch|dich|sich|sich Sorgen machen: ihr → euch.
+Unsere Lehrerin hat {_} auf der Klassenfahrt im Wald verlaufen.||sich|ihr|sie|sich verlaufen: unsere Lehrerin (sie) → sich.
+Nach dem Eigentor habe ich {_} so geschämt.||mich|sich|uns|sich schämen: ich → mich.
+Ihr müsst {_} jetzt auf die Matheaufgabe konzentrieren.||euch|mir|uns|sich konzentrieren: ihr → euch.
+Du hast {_} schon wieder verspätet!||dich|mir|sich|sich verspäten: du → dich.
+Für das Training habe ich {_} einen neuen Trick ausgedacht.||mir|mich|sich|Bei sich etwas ausdenken heißt es mir/dir: ich → mir.
+Bewerbt ihr {_} auch bei der Schülerzeitung?||euch|sich|ihr|sich bewerben: ihr → euch.`},
+ {stage:78, kind:"order", hint:"Mit sich oder ohne sich? Welcher Satz ist richtig?", data:`Wir haben uns bei der Trainerin bedankt.|Wir haben mich bei der Trainerin bedankt.|Wir haben bei der Trainerin bedankt.|sich bedanken braucht sich: wir → uns.
+Die Fans warten auf den Mannschaftsbus.|Die Fans warten sich auf den Mannschaftsbus.|Die Fans warten uns auf den Mannschaftsbus.|warten auf hat kein sich: Die Fans warten auf den Mannschaftsbus.
+Ich denke oft an meine alte Mannschaft.|Ich denke mich oft an meine alte Mannschaft.|Ich denke mir oft an meine alte Mannschaft.|denken an hat kein sich: Ich denke oft an meine alte Mannschaft.
+Hast du dich schon bei deinem Bruder entschuldigt?|Hast du schon bei deinem Bruder entschuldigt?|Hast du sich schon bei deinem Bruder entschuldigt?|sich entschuldigen braucht sich: du → dich.
+Ich ärgere mich über das späte Gegentor.|Ich ärgere mir über das späte Gegentor.|Ich ärgere über das späte Gegentor.|sich ärgern über braucht sich: ich → mich.
+Wir nehmen an einem großen Turnier teil.|Wir nehmen uns an einem großen Turnier teil.|Wir nehmen sich an einem großen Turnier teil.|teilnehmen an hat kein sich: Wir nehmen an einem großen Turnier teil.
+Interessiert ihr euch auch für Handball?|Interessiert ihr auch für Handball?|Interessiert ihr sich auch für Handball?|sich interessieren für braucht sich: ihr → euch.
+Unser Stürmer träumt von einem Tor im Finale.|Unser Stürmer träumt sich von einem Tor im Finale.|Unser Stürmer träumt uns von einem Tor im Finale.|träumen von hat kein sich: Unser Stürmer träumt von einem Tor im Finale.
+Der Trainer antwortet auf jede Frage.|Der Trainer antwortet sich auf jede Frage.|Der Trainer antwortet mich auf jede Frage.|antworten auf hat kein sich: Der Trainer antwortet auf jede Frage.
+Die Nachbarn kümmern sich um unsere Katze.|Die Nachbarn kümmern um unsere Katze.|Die Nachbarn kümmern uns um unsere Katze.|sich kümmern um braucht sich: die Nachbarn (sie, mehrere) → sich.
+Der Schiedsrichter fragt nach meinem Namen.|Der Schiedsrichter fragt sich nach meinem Namen.|Der Schiedsrichter fragt mir nach meinem Namen.|fragen nach hat kein sich: Der Schiedsrichter fragt nach meinem Namen.
+Ich habe mich mit meinem Cousin verabredet.|Ich habe mir mit meinem Cousin verabredet.|Ich habe mit meinem Cousin verabredet.|sich verabreden braucht sich: ich → mich.
+Meine Schwester bewirbt sich um einen Ferienjob.|Meine Schwester bewirbt um einen Ferienjob.|Meine Schwester bewirbt mich um einen Ferienjob.|sich bewerben braucht sich: meine Schwester (sie) → sich.
+Meine Oma hat Angst vor großen Hunden.|Meine Oma hat sich Angst vor großen Hunden.|Meine Oma hat mich Angst vor großen Hunden.|Angst haben vor hat kein sich: Meine Oma hat Angst vor großen Hunden.`},
+ {stage:78, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Nach dem Spiel haben Ben und ich [mich] beim Schiedsrichter bedankt.|uns|euch|sich|sich bedanken: Ben und ich (wir) → uns.|
+Seit Montag freue ich [sich] auf die Klassenfahrt.|mich|dir|uns|sich freuen auf: ich → mich.|
+Mein Bruder hat sich bei meiner Mutter entschuldigt.|-|||Der Satz ist richtig. sich entschuldigen: mein Bruder (er) → sich.
+Warum habt ihr [dich] nicht beeilt?|euch|uns|ihr|sich beeilen: ihr → euch.|
+Das ist ein tolles Spiel! Hast du [dich] das selbst ausgedacht?|dir|mich|sich|Bei sich etwas ausdenken heißt es mir/dir: du → dir.|
+Du hast [sich] beim Elfmeter gut konzentriert.|dich|mir|dir|sich konzentrieren: du → dich.|
+Am Samstag nimmt meine Schwester an einem Schwimmwettkampf teil.|-|||Der Satz ist richtig. teilnehmen an hat kein sich.
+Habt ihr [dich] auf dem Weg zum Stadion verlaufen?|euch|mich|sich|sich verlaufen: ihr → euch.|`},
+ {stage:79, kind:"cloze", hint:"Sache oder Person? Welches Wort passt?", data:`{_} denkst du gerade? An das Spiel am Samstag.||Woran|An wen|Wovon|Das Spiel ist eine Sache: Woran, mit r.
+{_} hast du dich gestern gestritten? Mit meiner Banknachbarin.||Mit wem|Womit|Mit wen|Die Banknachbarin ist eine Person: Mit wem (mit + Dativ).
+Das Training ist morgen schon um sieben. Denk bitte {_}!||daran|an es|an ihm|Das Training ist eine Sache: daran, mit r.||dran
+{_} hat sich der Trainer geärgert? Über unseren Torwart.||Über wen|Worüber|Über wem|Der Torwart ist eine Person: Über wen (über + Akkusativ).
+Hast du dich an die neue Mathelehrerin gewöhnt? Ja, ich habe mich schon {_} gewöhnt.||an sie|daran|an ihr|Die Lehrerin ist eine Person: an sie (an + Akkusativ).
+{_} interessiert sich deine Tante? Für alte Autos.||Wofür|Für wen|Für wem|Autos sind eine Sache: Wofür, ohne r.
+{_} beschäftigst du dich in den Ferien? Mit meinem neuen Computerspiel.||Womit|Mit wem|Mit wen|Das Computerspiel ist eine Sache: Womit, ohne r.
+Kennst du die neue Nachbarin schon? Ja, ich habe gestern kurz {_} gesprochen.||mit ihr|damit|mit sie|Die Nachbarin ist eine Person: mit ihr (mit + Dativ).||über sie;von ihr
+Meine Oma hat ein neues Puzzle. Sie beschäftigt sich den ganzen Tag {_}.||damit|davon|mit es|Das Puzzle ist eine Sache: damit, ohne r.|mit ihn
+{_} hat Nele Angst? Vor dem Nikolaus.||Vor wem|Wovor|Woran|Der Nikolaus ist eine Person: Vor wem (vor + Dativ).
+{_} hat dich die Lehrerin gefragt? Nach meinem Hausaufgabenheft.||Wonach|Nach wem|Nach wen|Das Heft ist eine Sache: Wonach, ohne r.
+Ich wünsche mir so sehr ein Baumhaus. Ich träume fast jede Nacht {_}.||davon|darüber|von es|Das Baumhaus ist eine Sache: davon, ohne r.|von ihn
+Wartest du auf deine Tante? Ja, ich warte am Bahnhof {_}.||auf sie|darauf|daran|Die Tante ist eine Person: auf sie (auf + Akkusativ).
+{_} fragt der Mann an der Tür? Nach meiner Mutter.||Nach wem|Wonach|Nach wen|Die Mutter ist eine Person: Nach wem (nach + Dativ).
+Der Film war sehr lustig. Wir haben lange {_} gelacht.||darüber|über es|darauf|Der Film ist eine Sache: darüber, mit r.||drüber
+{_} informierst du dich gerade? Über neue Fußballschuhe.||Worüber|Über wen|Über wem|Fußballschuhe sind eine Sache: Worüber, mit r.
+{_} kümmert sich Oma heute? Um die Zwillinge von nebenan.||Um wen|Worum|Um wem|Die Zwillinge sind Personen: Um wen (um + Akkusativ).
+Morgen springen wir vom Dreimeterbrett. Hast du Angst {_}?||davor|vor es|darauf|Das Springen ist eine Sache: davor.
+Der neue Torwart ist nett. Ich habe mich schon {_} verabredet.||mit ihm|damit|davon|Der Torwart ist eine Person: mit ihm (mit + Dativ).
+{_} wartest du hier? Auf meinen Vater.||Auf wen|Worauf|Woran|Der Vater ist eine Person: Auf wen (auf + Akkusativ).
+Bald beginnt das Zeltlager. Ich freue mich schon sehr {_}.||darauf|dafür|auf es|Das Zeltlager ist eine Sache und kommt noch: darauf.||drauf
+Lacht die Klasse über den neuen Schüler? Nein, keiner lacht {_}.||über ihn|darüber|daran|Der Schüler ist eine Person: über ihn (über + Akkusativ).`},
+ {stage:79, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Mein neues Trikot ist noch nicht da. Ich warte schon seit einer Woche [darüber].|darauf|dafür|daran|warten auf: Das Trikot ist eine Sache, also darauf.|drauf
+Morgen ist das Finale. Ich denke schon die ganze Woche daran.|-|||Der Satz ist richtig. Das Finale ist eine Sache: daran.
+Mit [was] hast du dich nach der Schule verabredet? Mit zwei Freunden aus dem Verein.|wem|wen|wer|Die Freunde sind Personen: Mit wem (mit + Dativ).|
+Auf [ven] freust du dich am meisten? Auf meine Freundin aus Berlin.|wen|wem|wer|Die Freundin ist eine Person. sich freuen auf + Akkusativ: Auf wen.|
+Ich kenne den Weg zum Stadion nicht. Ich frage einen Polizisten [dannach].|danach|darnach|daran|danach schreibt man mit einem n und ohne r: da + nach.|
+Mit wem fährst du in die Ferien? Mit meinem Onkel.|-|||Der Satz ist richtig. Der Onkel ist eine Person: Mit wem.
+Unser Kapitän ist krank. Alle machen sich Sorgen um [ihm].|ihn|er|sein|Der Kapitän ist eine Person. sich Sorgen machen um + Akkusativ: um ihn.|
+[Wovon] hattest du im Freizeitpark Angst? Vor der großen Achterbahn.|Wovor|Woran|Womit|Die Achterbahn ist eine Sache. Angst haben vor: Wovor.|
+Mein Nachbar hat mein Fahrrad repariert. Ich habe mich bei ihm bedankt.|-|||Der Satz ist richtig. Der Nachbar ist eine Person: bei ihm.
+In [was] hat sich Opa damals verliebt? In eine Kellnerin aus Italien.|wen|wem|wer|Die Kellnerin ist eine Person: In wen (in + Akkusativ).|`},
+ {stage:80, kind:"cloze", hint:"Passiv: Welche Form passt?", data:`Letzten Freitag beim Sportfest {_} unsere Klasse von vielen Eltern angefeuert.||wurde|wurden|wird|Präteritum Passiv (letzten Freitag): wurde + Partizip. Einer (unsere Klasse): wurde.|werden
+Unsere Mannschaft ist am Samstag für die Zeitung {_} worden.|(fotografieren)|fotografiert|gefotografiert|fotografieren|Verben auf -ieren haben im Partizip kein ge-: fotografiert.|fotografiere
+Vor dem Spiel am Samstag wird der Platz neu markiert {_} sein.||worden|geworden|werden|Futur II Passiv: wird + Partizip + worden sein (ohne ge-).
+Wir warten noch. Die Duschen {_} im Moment von der Putzfirma geputzt.||werden|wird|wurden|Präsens Passiv: werden + Partizip. Mehrere Dinge (die Duschen): werden.
+Am Sonntag werden wir {_} Trainerin zum Turnier gefahren werden.|(die Trainerin)|von der|von die|vom|Nach von steht der Dativ: die Trainerin → von der Trainerin.||von unserer;von einer;von meiner;von seiner;von ihrer;von deiner;von eurer;von dieser;von jeder
+Als ich ins Klassenzimmer kam, {_} die Tests schon ausgeteilt worden.|(Plusquamperfekt)|waren|hatten|wurden|Plusquamperfekt Passiv: waren + Partizip + worden. Mehrere Dinge (die Tests): waren.|werden
+Vor jeder Schulaufgabe werden alle Handys {_}.|(einsammeln)|eingesammelt|geeinsammelt|einsammelt|Trennbares Verb im Partizip: ein + ge + sammelt = eingesammelt.
+Nach dem Foul musste der Spieler vom Arzt untersucht {_}.||werden|worden|geworden|Modalverb + Passiv: musste + Partizip + werden am Ende.
+Wir können jetzt wieder trainieren. Das kaputte Netz {_} gerade repariert worden.||ist|hat|wird|Perfekt Passiv braucht ist: ist + Partizip + worden.|hatte
+Letzte Woche wurde unser Pokal {_} Rektor in die Vitrine gestellt.|(der Rektor)|vom|von den|von der|Nach von steht der Dativ: der Rektor → vom Rektor (von dem Rektor).||von dem;von unserem;von einem;von meinem;von seinem;von ihrem;von deinem;von eurem;von diesem;von jedem
+Unser verlorener Ball wird bestimmt bald {_} werden.|(finden)|gefunden|gefindet|gefinden|Futur I Passiv: wird + Partizip + werden. Das Partizip von finden ist gefunden.
+Nachdem die Nationalhymne gesungen worden {_}, begann das Spiel.|(Plusquamperfekt)|war|hatte|wurde|Plusquamperfekt Passiv: war + Partizip + worden. Nach nachdem steht war am Ende.
+Bis morgen Abend {_} alle Trikots gewaschen worden sein.|(Futur II)|werden|wird|sind|Futur II Passiv: werden + Partizip + worden sein. Mehrere Dinge (alle Trikots): werden.
+Mein Bruder ist gestern zum Kapitän gewählt {_}.||worden|geworden|werden|Perfekt Passiv: ist + Partizip + worden (ohne ge-).
+Komm mit in die Halle! Jetzt {_} die Siegerin geehrt.||wird|werden|wurde|Präsens Passiv: wird + Partizip. Einer (die Siegerin): wird.
+Beim Training am Dienstag wurden viele Elfmeter {_}.|(schießen)|geschossen|geschießt|schießt|Passiv: wurden + Partizip. Das Partizip von schießen ist geschossen.
+Bei Heimspielen werden die Getränke {_} Eltern verkauft.|(die Eltern)|von den|von die|vom|Nach von steht der Dativ. Mehrere (die Eltern): von den Eltern.||von unseren;von meinen;von deinen;von euren;von seinen;von ihren;von diesen;von allen;von beiden;von vielen;von
+Nächsten Montag {_} unser Team im Rathaus empfangen werden.|(Futur I)|wird|werden|wurde|Futur I Passiv: wird + Partizip + werden. Einer (unser Team): wird.
+Bis zu den Ferien wird jedes Heft {_} worden sein.|(zurückgeben)|zurückgegeben|zurückgegebt|zurückgibt|Trennbares Verb im Partizip: zurück + ge + geben = zurückgegeben.
+Die Bühne für das Schulfest war schon am Tag davor {_} worden.|(aufbauen)|aufgebaut|geaufbaut|aufbaut|Trennbares Verb im Partizip: auf + ge + baut = aufgebaut.
+Gestern {_} meine Schwester und ich von unserer Nachbarin um Hilfe gebeten.||wurden|wurde|werden|Präteritum Passiv (gestern): wurden + Partizip. Mehrere (meine Schwester und ich): wurden.|wird
+Am Mittwoch wird unser Finale im Internet übertragen {_}.||werden|worden|geworden|Futur I Passiv: wird + Partizip + werden am Ende.
+Die Hausaufgabe muss bis Freitag {_} werden.|(abgeben)|abgegeben|abgegebt|abgibt|Modalverb + Passiv: muss + Partizip + werden. Trennbares Verb: abgeben → abgegeben.
+Schau mal, unsere Tore {_} neu gestrichen worden!||sind|haben|werden|Perfekt Passiv: sind + Partizip + worden. Mehrere Dinge (unsere Tore): sind.`},
+ {stage:80, kind:"order", hint:"Passiv: Welcher Satz ist richtig?", data:`Am Wochenende ist unser Klassenzimmer geputzt worden.|Am Wochenende hat unser Klassenzimmer geputzt geworden.|Am Wochenende hat unser Klassenzimmer worden geputzt.|Perfekt Passiv braucht ist: ist + Partizip + worden. worden steht am Ende.
+Letzten Samstag wurden wir vom Schiedsrichter verwarnt.|Letzten Samstag werden wir vom Schiedsrichter verwarnt.|Letzten Samstag werden wir von der Schiedsrichter verwarnt.|Präteritum Passiv (letzten Samstag), bei wir: wurden + Partizip. Nach von steht der Dativ: vom Schiedsrichter.
+Bis zum Abend wird jedes Zimmer kontrolliert worden sein.|Bis zum Abend ist jedes Zimmer kontrolliert geworden sein.|Bis zum Abend wird jedes Zimmer geworden kontrolliert sein.|Futur II Passiv: wird + Partizip + worden sein (ohne ge-).
+Jetzt werden die Medaillen verteilt.|Jetzt wird die Medaillen verteilt.|Jetzt wird die Medaillen verteilen.|Präsens Passiv: werden + Partizip. Mehrere Dinge (die Medaillen): werden.
+Als das Training begann, waren alle Hütchen aufgestellt worden.|Als das Training begann, wurden alle Hütchen aufgestellt worden.|Als das Training begann, wurden alle Hütchen worden aufgestellt.|Plusquamperfekt Passiv: waren + Partizip + worden. worden steht am Ende.
+Nächstes Jahr wird unser Sportplatz vergrößert werden.|Nächstes Jahr wird unser Sportplatz vergrößert worden.|Nächstes Jahr wurde unser Sportplatz vergrößert worden.|Futur I Passiv: wird + Partizip + werden. werden steht am Ende.
+Vorgestern wurde unsere Klasse gelobt.|Vorgestern wird unsere Klasse gelobt.|Vorgestern wird gelobt unsere Klasse.|Präteritum Passiv (vorgestern): wurde + Partizip. Das Partizip steht am Ende.
+Bis Sonntag wird die ganze Garage aufgeräumt worden sein.|Bis Sonntag wird die ganze Garage aufgeräumt geworden sein.|Bis Sonntag wird die ganze Garage geworden aufgeräumt sein.|Futur II Passiv: wird + Partizip + worden sein (ohne ge-).
+Gerade wird mein Opa operiert.|Gerade werden mein Opa operiert.|Gerade werden mein Opa geoperiert.|Präsens Passiv: wird + Partizip. Einer (mein Opa): wird. Verben auf -ieren haben kein ge-.
+Gestern ist unser Kapitän gefoult worden.|Gestern ist unser Kapitän gefoult geworden.|Gestern wird unser Kapitän gefoult geworden.|Perfekt Passiv: ist + Partizip + worden (ohne ge-). worden steht am Ende.
+Morgen wird unser neuer Trainer vorgestellt werden.|Morgen wurde unser neuer Trainer vorgestellt werden.|Morgen wurde unser neuer Trainer werden vorgestellt.|Futur I Passiv (morgen): wird + Partizip + werden. werden steht am Ende.
+Nachdem der Pokal übergeben worden war, feierten wir.|Nachdem der Pokal übergeben worden hatte, feierten wir.|Nachdem der Pokal worden übergeben hatte, feierten wir.|Plusquamperfekt Passiv braucht war: war + Partizip + worden. Nach nachdem steht war am Ende.`},
+ {stage:80, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Nach dem Training werden die Hütchen von zwei Spielern [wegräumt].|weggeräumt|gewegräumt|wegräumen|Trennbares Verb im Partizip: weg + ge + räumt = weggeräumt.
+Unsere Katze wurde letzte Woche vom Tierarzt geimpft.|-|||Der Satz ist richtig. Präteritum Passiv: wurde + Partizip. Nach von steht der Dativ: vom Tierarzt.
+Mein Handy ist in der Pause von einem Mitschüler versteckt [geworden].|worden|werden|wurde|Perfekt Passiv: ist + Partizip + worden (ohne ge-).
+Vor einer Woche [wurde] zwei neue Spieler in unser Team aufgenommen.|wurden|werden|worden|Präteritum Passiv. Mehrere (zwei neue Spieler): wurden.
+Am ersten Schultag wurden wir von [die] Klassenlehrerin begrüßt.|der|den|dem|Nach von steht der Dativ: die Klassenlehrerin → von der Klassenlehrerin.|unserer;einer;meiner;deiner;eurer;seiner;ihrer;dieser;jeder;keiner
+Unser Stürmer sitzt jetzt auf der Bank. Er [hat] ausgewechselt worden.|ist|wurde|hatte|Perfekt Passiv braucht ist: ist + Partizip + worden.
+Bevor die Gäste kamen, war der Tisch schon gedeckt worden.|-|||Der Satz ist richtig. Plusquamperfekt Passiv: war + Partizip + worden.
+Nach dem Turnier sollen für alle Spieler Würstchen [grillt] werden.|gegrillt|gegrillen|grillen|Modalverb + Passiv: sollen + Partizip + werden. Das Partizip von grillen ist gegrillt.
+Wir mussten draußen warten, weil die Halle noch nicht aufgeschlossen [geworden] war.|worden|werden|wurde|Plusquamperfekt Passiv: war + Partizip + worden (ohne ge-). Nach weil steht war am Ende.
+Im Urlaub ist unser Hund von [die] Großeltern gefüttert worden.|den|der|dem|Nach von steht der Dativ. Mehrere (die Großeltern): von den Großeltern.|unseren;meinen;deinen;euren;seinen;ihren;diesen;allen;beiden
+Bis zum Herbst wird die neue Tribüne gebaut worden sein.|-|||Der Satz ist richtig. Futur II Passiv: wird + Partizip + worden sein.
+Hörst du den Lärm? Draußen [wird] gerade die Bäume geschnitten.|werden|wurde|worden|Präsens Passiv. Mehrere Dinge (die Bäume): werden.`},
+ {stage:81, kind:"order", hint:"Satzzeichen: Welcher Satz ist richtig?", exakt:true, data:`„Das Training fällt heute aus“, sagte der Trainer.|„Das Training fällt heute aus.“, sagte der Trainer.|„Das Training fällt heute aus.“ sagte der Trainer.|Wer spricht, steht hinten, die Rede endet ohne ? oder !: Am Ende der Rede steht kein Punkt, nach “ kommt ein Komma.
+Unsere Torhüterin rief: „Ich habe den Ball!“|Unsere Torhüterin rief: „Ich habe den Ball“!|Unsere Torhüterin rief „Ich habe den Ball“!|Wer spricht, steht vorne: Doppelpunkt, dann „ … “, und das ! steht vor “.
+Als der Schiedsrichter pfiff, rannten alle Spieler los.|Als der Schiedsrichter pfiff rannten alle Spieler los.|Als der Schiedsrichter pfiff rannten alle Spieler los|Nach dem als-Satz steht ein Komma, am Satzende ein Punkt.
+Nach dem Training waren alle müde, weil es sehr heiß war.|Nach dem Training, waren alle müde, weil es sehr heiß war.|Nach dem Training, waren alle müde weil es sehr heiß war.|Nach einer Zeitangabe am Satzanfang kommt kein Komma, vor weil steht ein Komma.
+„Hast du meine Trinkflasche gesehen?“, fragte der kleine Junge.|„Hast du meine Trinkflasche gesehen“?, fragte der kleine Junge.|„Hast du meine Trinkflasche gesehen“? fragte der kleine Junge.|Wer spricht, steht hinten, die Rede endet mit ?: Das ? steht vor “, nach “ kommt ein Komma.
+Vorgestern, als wir im Zoo waren, regnete es den ganzen Tag.|Vorgestern als wir im Zoo waren, regnete es den ganzen Tag.|Vorgestern als wir im Zoo waren regnete es den ganzen Tag.|Vor und nach dem als-Satz steht ein Komma.
+„Der Film war langweilig“, sagte Lena leise.|„Der Film war langweilig.“, sagte Lena leise.|„Der Film war langweilig.“ sagte Lena leise.|Wer spricht, steht hinten, die Rede endet ohne ? oder !: Am Ende der Rede steht kein Punkt, nach “ kommt ein Komma.
+Mein Opa fragte: „Wer hat das Tor geschossen?“|Mein Opa fragte: „Wer hat das Tor geschossen“?|Mein Opa fragte, „Wer hat das Tor geschossen“?|Wer spricht, steht vorne: Doppelpunkt, dann „ … “, und das ? steht vor “.
+Wir haben das Spiel gewonnen. Am Sonntag feiern wir mit dem ganzen Team.|Wir haben das Spiel gewonnen. Am Sonntag, feiern wir mit dem ganzen Team.|Wir haben das Spiel gewonnen Am Sonntag, feiern wir mit dem ganzen Team.|Nach dem ersten Satz steht ein Punkt, und nach der Zeitangabe am Satzanfang kommt kein Komma.
+Am Samstag waren wir alle nervös, als das Elfmeterschießen begann.|Am Samstag, waren wir alle nervös, als das Elfmeterschießen begann.|Am Samstag, waren wir alle nervös als das Elfmeterschießen begann.|Vor dem als-Satz steht ein Komma, nach der Zeitangabe am Satzanfang keins.
+In der Pause spielen wir immer Fußball.|In der Pause, spielen wir immer Fußball.|In der Pause, spielen wir immer Fußball|Nach einer Zeitangabe am Satzanfang kommt kein Komma, am Satzende steht ein Punkt.
+„Schieß endlich!“, riefen die Zuschauer.|„Schieß endlich!“ riefen die Zuschauer.|„Schieß endlich,“ riefen die Zuschauer.|Wer spricht, steht hinten, die Rede endet mit !: Das ! bleibt, nach “ kommt ein Komma.
+Gestern, als ich zum Training fuhr, ging mein Fahrrad kaputt.|Gestern, als ich zum Training fuhr ging mein Fahrrad kaputt.|Gestern als ich zum Training fuhr ging mein Fahrrad kaputt.|Vor und nach dem als-Satz steht ein Komma.
+„Die Pizza schmeckt super“, meinte mein Opa.|„Die Pizza schmeckt super.“ meinte mein Opa.|„Die Pizza schmeckt super.“, meinte mein Opa.|Wer spricht, steht hinten, die Rede endet ohne ? oder !: Am Ende der Rede steht kein Punkt, nach “ kommt ein Komma.
+Der Busfahrer sagte: „Die nächste Haltestelle ist der Bahnhof.“|Der Busfahrer sagte „Die nächste Haltestelle ist der Bahnhof.“|Der Busfahrer sagte „Die nächste Haltestelle ist der Bahnhof“.|Wer spricht, steht vorne: Doppelpunkt, dann „ … “, und der Punkt steht vor “.
+Am Montag kam Paul zu spät, weil sein Bus im Stau stand.|Am Montag, kam Paul zu spät, weil sein Bus im Stau stand.|Am Montag, kam Paul zu spät weil sein Bus im Stau stand.|Vor weil steht ein Komma, nach der Zeitangabe am Satzanfang keins.
+Mein Bruder hat Fieber. Morgen bleibt er zu Hause.|Mein Bruder hat Fieber. Morgen, bleibt er zu Hause.|Mein Bruder hat Fieber Morgen, bleibt er zu Hause.|Nach dem ersten Satz steht ein Punkt, und nach der Zeitangabe am Satzanfang kommt kein Komma.
+„Wo sind meine Fußballschuhe?“, fragte Jakob.|„Wo sind meine Fußballschuhe?“ fragte Jakob.|„Wo sind meine Fußballschuhe“ fragte Jakob.|Wer spricht, steht hinten, die Rede endet mit ?: Das ? bleibt, nach “ kommt ein Komma.
+„Morgen schreiben wir einen Test“, sagte unsere Lehrerin.|„Morgen schreiben wir einen Test“ sagte unsere Lehrerin.|„Morgen schreiben wir einen Test.“ sagte unsere Lehrerin.|Wer spricht, steht hinten, die Rede endet ohne ? oder !: Am Ende der Rede steht kein Punkt, nach “ kommt ein Komma.
+Gestern klingelte mein Handy, als wir Mathe hatten.|Gestern klingelte mein Handy als wir Mathe hatten.|Gestern, klingelte mein Handy als wir Mathe hatten.|Vor dem als-Satz steht ein Komma, nach der Zeitangabe am Satzanfang keins.
+Als ich nach Hause kam, war meine Schwester schon da.|Als ich nach Hause kam war meine Schwester schon da.|Als ich nach Hause, kam war meine Schwester schon da.|Das Komma steht nach dem ganzen als-Satz: Als ich nach Hause kam, war …
+Papa rief aus dem Garten: „Kommt schnell her!“|Papa rief aus dem Garten: „Kommt schnell her“!|Papa rief aus dem Garten, „Kommt schnell her“!|Wer spricht, steht vorne: Doppelpunkt, dann „ … “, und das ! steht vor “.
+Letzten Sonntag besuchten wir meine Tante. Sie wohnt in München.|Letzten Sonntag, besuchten wir meine Tante. Sie wohnt in München.|Letzten Sonntag, besuchten wir meine Tante. Sie wohnt in München|Nach der Zeitangabe am Satzanfang kommt kein Komma, und nach jedem Satz steht ein Punkt.
+„Das ist unfair!“, rief Felix wütend.|„Das ist unfair“! rief Felix wütend.|„Das ist unfair“!, rief Felix wütend.|Wer spricht, steht hinten, die Rede endet mit !: Das ! steht vor “, nach “ kommt ein Komma.
+Letzte Woche, als Oma Geburtstag hatte, backte Mama einen Kuchen.|Letzte Woche, als Oma Geburtstag hatte backte Mama einen Kuchen.|Letzte Woche als Oma Geburtstag hatte backte Mama einen Kuchen.|Vor und nach dem als-Satz steht ein Komma.
+Gestern hat der Trainer gesagt, dass wir früher kommen müssen.|Gestern hat der Trainer gesagt dass wir früher kommen müssen.|Gestern, hat der Trainer gesagt dass wir früher kommen müssen.|Vor dass steht ein Komma, nach der Zeitangabe am Satzanfang keins.
+Meine Schwester flüsterte: „Ich kann nicht schlafen.“|Meine Schwester flüsterte, „Ich kann nicht schlafen“.|Meine Schwester flüsterte: „Ich kann nicht schlafen“.|Wer spricht, steht vorne: Doppelpunkt, dann „ … “, und der Punkt steht vor “.
+Um sechs Uhr beginnt das Training. Wir dürfen nicht zu spät kommen.|Um sechs Uhr, beginnt das Training. Wir dürfen nicht zu spät kommen.|Um sechs Uhr, beginnt das Training. Wir dürfen nicht zu spät kommen|Nach der Zeitangabe am Satzanfang kommt kein Komma, und nach jedem Satz steht ein Punkt.
+„Ich bin total müde“, murmelte Paul.|„Ich bin total müde,“ murmelte Paul.|„Ich bin total müde.“ murmelte Paul.|Wer spricht, steht hinten, die Rede endet ohne ? oder !: Am Ende der Rede steht kein Punkt, nach “ kommt ein Komma.
+Vorhin flog der Ball über den Zaun. Wir mussten ihn lange suchen.|Vorhin, flog der Ball über den Zaun. Wir mussten ihn lange suchen.|Vorhin, flog der Ball über den Zaun. Wir mussten ihn lange suchen|Nach vorhin kommt kein Komma. Nach dem ersten Satz und am Ende steht ein Punkt.`}];
 // Fehlerjagd (kind "fehler", Lois 2026-12-15): Zeile "Satz mit [falschem Wort]|Korrektur|falsch2|falsch3|Erklaerung|weitere richtige Korrekturen a;b"
 // oder richtiger Satz "Satz ohne Klammern|-|||Erklaerung". Schritt 1: falsches Wort antippen oder "Der Satz ist richtig". Schritt 2: verbessern (Auswahl, ab Box 3 tippen).
 const FEHLER_OK="Der Satz ist richtig.";

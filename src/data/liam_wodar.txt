@@ -1,0 +1,22 @@
+{_} denkst du gerade? An das Spiel am Samstag.||Woran|An wen|Wovon|Das Spiel ist eine Sache: Woran, mit r.
+{_} hast du dich gestern gestritten? Mit meiner Banknachbarin.||Mit wem|Womit|Mit wen|Die Banknachbarin ist eine Person: Mit wem (mit + Dativ).
+Das Training ist morgen schon um sieben. Denk bitte {_}!||daran|an es|an ihm|Das Training ist eine Sache: daran, mit r.||dran
+{_} hat sich der Trainer geärgert? Über unseren Torwart.||Über wen|Worüber|Über wem|Der Torwart ist eine Person: Über wen (über + Akkusativ).
+Hast du dich an die neue Mathelehrerin gewöhnt? Ja, ich habe mich schon {_} gewöhnt.||an sie|daran|an ihr|Die Lehrerin ist eine Person: an sie (an + Akkusativ).
+{_} interessiert sich deine Tante? Für alte Autos.||Wofür|Für wen|Für wem|Autos sind eine Sache: Wofür, ohne r.
+{_} beschäftigst du dich in den Ferien? Mit meinem neuen Computerspiel.||Womit|Mit wem|Mit wen|Das Computerspiel ist eine Sache: Womit, ohne r.
+Kennst du die neue Nachbarin schon? Ja, ich habe gestern kurz {_} gesprochen.||mit ihr|damit|mit sie|Die Nachbarin ist eine Person: mit ihr (mit + Dativ).||über sie;von ihr
+Meine Oma hat ein neues Puzzle. Sie beschäftigt sich den ganzen Tag {_}.||damit|davon|mit es|Das Puzzle ist eine Sache: damit, ohne r.|mit ihn
+{_} hat Nele Angst? Vor dem Nikolaus.||Vor wem|Wovor|Woran|Der Nikolaus ist eine Person: Vor wem (vor + Dativ).
+{_} hat dich die Lehrerin gefragt? Nach meinem Hausaufgabenheft.||Wonach|Nach wem|Nach wen|Das Heft ist eine Sache: Wonach, ohne r.
+Ich wünsche mir so sehr ein Baumhaus. Ich träume fast jede Nacht {_}.||davon|darüber|von es|Das Baumhaus ist eine Sache: davon, ohne r.|von ihn
+Wartest du auf deine Tante? Ja, ich warte am Bahnhof {_}.||auf sie|darauf|daran|Die Tante ist eine Person: auf sie (auf + Akkusativ).
+{_} fragt der Mann an der Tür? Nach meiner Mutter.||Nach wem|Wonach|Nach wen|Die Mutter ist eine Person: Nach wem (nach + Dativ).
+Der Film war sehr lustig. Wir haben lange {_} gelacht.||darüber|über es|darauf|Der Film ist eine Sache: darüber, mit r.||drüber
+{_} informierst du dich gerade? Über neue Fußballschuhe.||Worüber|Über wen|Über wem|Fußballschuhe sind eine Sache: Worüber, mit r.
+{_} kümmert sich Oma heute? Um die Zwillinge von nebenan.||Um wen|Worum|Um wem|Die Zwillinge sind Personen: Um wen (um + Akkusativ).
+Morgen springen wir vom Dreimeterbrett. Hast du Angst {_}?||davor|vor es|darauf|Das Springen ist eine Sache: davor.
+Der neue Torwart ist nett. Ich habe mich schon {_} verabredet.||mit ihm|damit|davon|Der Torwart ist eine Person: mit ihm (mit + Dativ).
+{_} wartest du hier? Auf meinen Vater.||Auf wen|Worauf|Woran|Der Vater ist eine Person: Auf wen (auf + Akkusativ).
+Bald beginnt das Zeltlager. Ich freue mich schon sehr {_}.||darauf|dafür|auf es|Das Zeltlager ist eine Sache und kommt noch: darauf.||drauf
+Lacht die Klasse über den neuen Schüler? Nein, keiner lacht {_}.||über ihn|darüber|daran|Der Schüler ist eine Person: über ihn (über + Akkusativ).
