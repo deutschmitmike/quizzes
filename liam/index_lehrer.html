@@ -305,8 +305,20 @@ const GROUP={
    "Präteritum: starke Verben"
   ],
   [
+   73,
+   "Im Präteritum bleiben"
+  ],
+  [
    74,
    "Trennbare Verben"
+  ],
+  [
+   75,
+   "als, wenn oder wann"
+  ],
+  [
+   76,
+   "Perfekt"
   ],
   [
    77,
@@ -327,6 +339,30 @@ const GROUP={
   [
    81,
    "Satzzeichen"
+  ],
+  [
+   82,
+   "Groß oder klein"
+  ],
+  [
+   83,
+   "Bericht"
+  ],
+  [
+   85,
+   "mich oder mir? ihn oder ihm?"
+  ],
+  [
+   86,
+   "Artikel und Endungen"
+  ],
+  [
+   87,
+   "Wo? Wohin?"
+  ],
+  [
+   93,
+   "das oder dass"
   ]
  ],
  "zh": false,
@@ -348,7 +384,22 @@ const GROUP={
   ],
   [
    [
+    73
+   ]
+  ],
+  [
+   [
     74
+   ]
+  ],
+  [
+   [
+    75
+   ]
+  ],
+  [
+   [
+    76
    ]
   ],
   [
@@ -375,9 +426,48 @@ const GROUP={
    [
     81
    ]
+  ],
+  [
+   [
+    82
+   ]
+  ],
+  [
+   [
+    83
+   ]
+  ],
+  [
+   [
+    85
+   ]
+  ],
+  [
+   [
+    86
+   ]
+  ],
+  [
+   [
+    87
+   ]
+  ],
+  [
+   [
+    93
+   ]
   ]
  ],
  "topicWeights": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
   2,
   2,
   2,
@@ -569,28 +659,46 @@ const STAGES=[   // Liam (Mike 2026-12-17): Themen aus seinem Fehlerbild und den
  {id:70,name:"Verb passt zur Person",desc:"er spielt, sie spielen, die Mannschaft spielt"},
  {id:71,name:"Präteritum mit -te",desc:"er spielte, sie spielten, er wartete"},
  {id:72,name:"Präteritum: starke Verben",desc:"sah, fand, schlief, traf, pfiff"},
+ {id:73,name:"Im Präteritum bleiben",desc:"Er kam. Dann rief er an."},
  {id:74,name:"Trennbare Verben",desc:"Er ruft an. …, als er anrief."},
+ {id:75,name:"als, wenn oder wann",desc:"Als ich klein war, … Wenn es regnet, … Wann kommst du?"},
+ {id:76,name:"Perfekt",desc:"ich habe gespielt, er ist gefahren, sie hat angerufen"},
  {id:77,name:"Verben mit Präpositionen",desc:"warten auf, träumen von, sich freuen über"},
  {id:78,name:"sich oder nicht?",desc:"sich freuen, aber: warten, antworten"},
  {id:79,name:"Worauf? Auf wen?",desc:"Sache: darauf, Person: auf ihn"},
  {id:80,name:"Passiv",desc:"wird, wurde, ist … worden, wird … werden"},
- {id:81,name:"Satzzeichen",desc:"Punkt, wörtliche Rede, Komma beim als-Satz"}
+ {id:81,name:"Satzzeichen",desc:"Punkt, wörtliche Rede, Komma beim als-Satz"},
+ {id:82,name:"Groß oder klein",desc:"der Ball, beim Laufen, schnell, Liebe Oma, wie geht es dir?"},
+ {id:83,name:"Bericht",desc:"fand statt, nahm teil, Anschließend …, bevor, nachdem"},
+ {id:85,name:"mich oder mir? ihn oder ihm?",desc:"für dich, mit dir, Ich sehe ihn. Ich helfe ihm."},
+ {id:86,name:"Artikel und Endungen",desc:"der Ball, den Ball, mit dem Ball, mit den Bällen"},
+ {id:87,name:"Wo? Wohin?",desc:"Das Buch liegt auf dem Tisch. Ich lege es auf den Tisch."},
+ {id:93,name:"das oder dass",desc:"das Tor · das Tor, das wir schossen · Ich weiß, dass …"}
 ];
 const INTRO={   // kurz, in Zeilen (<br>), einfaches Deutsch; Beispiele hier kommen in keiner Karte vor
  70:"Das Verb passt immer zur Person. Frag: Wer macht es? Einer oder mehrere?<br>ich spiele, du spielst, er/sie/es spielt, wir spielen, ihr spielt, sie spielen<br>Einer: der Torwart, die Klasse, das Team, jeder, niemand → spielt, spielte<br>Mehrere: die Spieler, Ben und Ida, alle → spielen, spielten<br>Das gilt in jeder Zeit und bei jedem Verb: er hat, sie haben; er war, sie waren; er kam, sie kamen; er konnte, sie konnten.<br>Manche Verben ändern bei du und er den Vokal (a, e, i, o, u): ich fahre, du fährst, er fährt.<br>Die Zeitangabe zeigt die Zeit: jetzt, morgen → Präsens; gestern, letzte Woche → Präteritum.",
  71:"Viele Verben bekommen im Präteritum -te: spielen → spielte.<br>ich spielte, du spieltest, er/sie/es spielte, wir spielten, ihr spieltet, sie spielten<br>Steht vor -en ein t oder d (warten, reden), kommt ein e dazu: wartete, redete.<br>Trennbare Verben: abholen → er holte ab, aufräumen → sie räumten auf.",
  72:"Starke Verben bekommen im Präteritum kein -te. Der Vokal (a, e, i, o, u) ändert sich: sehen → sah, finden → fand, schlafen → schlief.<br>ich und er/sie/es ohne Endung: ich sah, er sah. Mehrere: wir sahen, sie sahen. du sahst, ihr saht.<br>Manche ändern sich stark: gehen → ging, sitzen → saß, ziehen → zog, werden → wurde.<br>Ein paar haben trotzdem -te und einen neuen Vokal: denken → dachte, bringen → brachte, kennen → kannte, wissen → wusste.<br>Kurzer Vokal, doppelter Buchstabe: pfeifen → pfiff, greifen → griff.",
+ 73:"Eine Geschichte schreibst du im Präteritum: Wir kamen spät an. Dann suchten wir den Schlüssel.<br>Bleib im Präteritum bis zum Ende. Falsch ist ein Wechsel ins Präsens: Dann suchen wir den Schlüssel.<br>Falsch ist auch ein Wechsel ins Perfekt: Dann haben wir den Schlüssel gesucht.<br>Das gilt auch nach weil, als und dass: Wir lachten, weil der Hund bellte.<br>Perfekt → Präteritum: ist gewesen → war, hat gehabt → hatte. Ich war krank. Wir hatten Glück.<br>Auch Modalverben: konnte, musste, wollte, durfte. Starke Verben haben eine eigene Form: laufen → lief, schießen → schoss.<br>Was in „ … “ steht, sagt eine Person. Das ist die wörtliche Rede. Das bleibt so, wie es ist: „Wo ist mein Handy?“, fragte Oma.<br>In der wörtlichen Rede spricht die Person jetzt. Mit jetzt, heute oder morgen steht dort das Präsens: „Morgen habe ich frei“, sagte Papa.<br>Spricht die Person über gestern oder letzte Woche, steht dort bei sein, haben und Modalverben das Präteritum: „Letzte Woche war ich im Urlaub“, sagte Tante Eva. Andere Verben stehen dort oft im Perfekt: „Wir haben im See gebadet“, sagte Lea.",
  74:"Trennbare Verben haben zwei Teile: an|rufen, auf|stehen, mit|kommen, ein|schlafen. Der erste Teil ist an, auf, mit, ein …<br>Im normalen Satz mit nur einem Verb steht der erste Teil am Ende: Ich rufe dich später an. Am Sonntag stand er spät auf.<br>Nach als, weil, dass, wenn steht das Verb am Ende. Dann ist es wieder ein Wort: …, als sie mich anrief. …, weil er spät aufstand.<br>Den ersten Teil nie vergessen.<br>Das Verb passt zur Person: als wir ankamen, als er ankam.<br>Nach dem als-Satz oder weil-Satz und dem Komma kommt sofort das Verb: Als ich einschlief, war es schon spät.",
+ 75:"als: Es ist einmal passiert, in der Vergangenheit. Als wir in den Ferien waren, schrieb ich jeden Tag eine Postkarte.<br>wenn: Es passiert jetzt oder später, oder es passiert immer wieder. Wenn die Sonne scheint, fahre ich mit dem Rad. Immer wenn Opa kam, brachte er Kekse mit.<br>wann: Das ist eine Frage nach der Zeit. Wann beginnt der Film? Ich weiß nicht, wann der Film beginnt.<br>Nach als und wenn steht das Verb am Ende: …, als sie nach Hause kam.<br>Hat der als-Satz zwei Verben mit und, steht jedes Verb am Ende seines Teils: Als das Licht ausging und es laut knallte, schrien alle.<br>Nach wann mitten im Satz steht das Verb auch am Ende: Ich weiß nicht, wann der Film beginnt. In der Frage kommt das Verb sofort nach Wann: Wann beginnt der Film?<br>Steht der als-Satz vorne, kommt nach dem Komma sofort das Verb: Als der Bus kam, stiegen wir ein.",
+ 76:"Perfekt: haben oder sein + Partizip. Das Partizip ist die Form aus dem Perfekt und steht am Ende: Wir haben lange gewartet.<br>sein: Bewegung von einem Ort zu einem anderen (gehen, fahren, kommen, fliegen) und Änderung (aufwachen, aufstehen, einschlafen, werden), dazu sein, bleiben und passieren: Er ist nach Hause gegangen. Sie ist eingeschlafen.<br>haben: fast alle anderen Verben, auch Verben mit sich: Ich habe gelesen. Er hat sich gefreut.<br>haben und sein passen zur Person: ich habe / bin, du hast / bist, er hat / ist, wir haben / sind, ihr habt / seid, sie haben / sind.<br>Nach weil und dass stehen haben oder sein ganz am Ende: …, weil er lange gewartet hat.<br>Partizip mit -t: machen → gemacht. Partizip mit -en: schreiben → geschrieben, trinken → getrunken.<br>Bei vielen Partizipien ändert sich auch der Vokal (a, e, i, o, u), manchmal auch bei -t: denken → gedacht. Diese Formen musst du lernen:<br>Formen lernen, mit haben: denken → gedacht, essen → gegessen, lesen → gelesen, werfen → geworfen, schießen → geschossen, backen → gebacken.<br>Formen lernen, mit sein: sein → gewesen, werden → geworden, gehen → gegangen, laufen → gelaufen, fahren → gefahren, bleiben → geblieben, aufstehen → aufgestanden, einschlafen → eingeschlafen, ankommen → angekommen, umziehen → umgezogen.<br>Formen lernen, trennbar mit haben: anrufen → angerufen, teilnehmen → teilgenommen, einladen → eingeladen.<br>Trennbare Verben: ge in der Mitte: einkaufen → eingekauft, aufräumen → aufgeräumt, mitnehmen → mitgenommen.<br>Ohne ge: Verben mit be-, ver-, ent-, er- und mit -ieren: besuchen → besucht, verlieren → verloren, erzählen → erzählt, telefonieren → telefoniert. Bei vergessen sieht das Partizip aus wie der Infinitiv: Ich habe es vergessen.",
  77:"Mit, nach, von, bei, zu: immer Dativ. Für, um: immer Akkusativ.<br>An, auf, über, vor, in: Das Verb entscheidet. Deshalb das Verb immer zusammen mit Präposition und Kasus lernen.<br>Kasus heißt hier: Akkusativ oder Dativ.<br>Dativ: mit dem Bus, mit der Oma, mit ihm. Akkusativ: für den Hund, für die Oma, für ihn.<br>Akkusativ: denken an, sich erinnern an, sich gewöhnen an, glauben an, sich verlieben in<br>Akkusativ: warten auf, aufpassen auf, achten auf, sich verlassen auf, sich konzentrieren auf, sich vorbereiten auf<br>Akkusativ: sprechen über, lachen über …<br>Akkusativ: sich freuen auf (es kommt noch), sich freuen über (es ist schon da)<br>Dativ: teilnehmen an, arbeiten an, Angst haben vor, warnen vor<br>Manche Verben haben zwei Präpositionen:<br>bei + Person, für + Sache: sich bedanken, sich entschuldigen: Ich bedanke mich bei Oma für die Socken.<br>bei + Person, Firma oder Verein, über + Sache: sich beschweren: Wir beschweren uns beim Hausmeister über den Lärm.<br>bei + Person, Firma oder Verein, um + Sache: sich bewerben: Sie bewirbt sich bei der Bäckerei um eine Stelle.<br>mit + Person, über + Sache: sprechen, sich streiten, sich unterhalten: Ich spreche mit Papa über die Ferien.",
  78:"Manche Verben brauchen sich: sich freuen, sich ärgern, sich kümmern, sich entschuldigen, sich bedanken, sich verabreden, sich bewerben.<br>ich → mich, du → dich, er/sie/es → sich, wir → uns, ihr → euch, sie (mehrere) → sich<br>Viele Verben haben kein sich: warten, denken, träumen, antworten, teilnehmen, fragen, Angst haben.<br>Bei sich Sorgen machen, sich etwas merken, sich etwas ausdenken heißt es mir/dir: ich mache mir Sorgen, merkst du dir das?<br>Lern Verben wie sich freuen und sich interessieren für immer zusammen mit sich.",
  79:"Sache: Frage mit wo(r)- + Präposition, Antwort mit da(r)- + Präposition. Wofür sparst du? Für ein Fahrrad. Ich spare schon lange dafür.<br>Person: Präposition + wen/wem oder + ihn, ihm, sie, ihr. Mit wem telefonierst du? Mit Oma. Ich telefoniere oft mit ihr.<br>Akkusativ: wen, ihn, sie. Dativ: wem, ihm, ihr. Den Kasus sagt das Verb mit Präposition: warten auf + Akkusativ → auf wen, auf ihn.<br>Fängt die Präposition mit a, i, u oder ü an (an, auf, in, um, über), kommt ein r dazu: woran, worauf, darin, worüber.<br>Ohne r: womit, wofür, wovor, davon, danach (da + nach: nur ein n).<br>wen und wem schreibt man mit w.",
  80:"Passiv: Was passiert? Wer es macht, ist nicht so wichtig.<br>Partizip = die Form aus dem Perfekt: gemäht, gefunden, aufgeräumt (trennbar: ge in der Mitte), repariert (-ieren: ohne ge).<br>Präsens: wird + Partizip: Der Rasen wird gemäht.<br>Präteritum: wurde + Partizip: Der Rasen wurde gemäht.<br>Perfekt: ist + Partizip + worden (ohne ge-): Der Rasen ist gemäht worden.<br>Plusquamperfekt: war + Partizip + worden: Der Rasen war gemäht worden.<br>Futur I: wird + Partizip + werden: Der Rasen wird gemäht werden.<br>Futur II: wird + Partizip + worden sein: Der Rasen wird gemäht worden sein.<br>Mit Modalverb (muss, musste, soll, kann …) + Partizip + werden: Das Tor muss repariert werden.<br>Nach als, nachdem, weil steht ist, war, wird oder wurde (Mehrere: sind, waren, werden, wurden) ganz am Ende: …, nachdem der Rasen gemäht worden war.<br>Wer es macht: von + Dativ: vom (= von dem) Hausmeister, von der Lehrerin, von den Kindern. Der Rasen wird vom Hausmeister gemäht.<br>Einer (der Rasen): wird, wurde, ist, war. Mehrere (die Tore, wir, meine Freundin und ich): werden, wurden, sind, waren: Die Tore werden repariert. Wir wurden abgeholt.",
- 81:"Am Satzende steht ein Punkt, ein ? oder ein !.<br>Wer spricht, steht vorne: Doppelpunkt, dann „ … “: Mein Vater sagte: „Wir fahren gleich los.“<br>Der Punkt, das ? oder das ! steht dann in der Rede, vor “.<br>Wer spricht, steht hinten, die Rede endet ohne ? oder !: Am Ende der Rede steht kein Punkt. Nach „ … “ kommt ein Komma: „Wir fahren gleich los“, sagte mein Vater.<br>Wer spricht, steht hinten, die Rede endet mit ? oder !: ? oder ! bleibt. Nach „ … “ kommt ein Komma: „Fahren wir gleich los?“, fragte ich.<br>Der als-Satz hat immer Kommas: vorne → Komma danach, hinten → Komma davor, in der Mitte → davor und danach: Am Abend, als es dunkel wurde, gingen wir heim.<br>Bei weil und dass genauso: Wir blieben drinnen, weil es regnete.<br>Nach einer Zeitangabe am Satzanfang kommt kein Komma: Am Abend gingen wir heim. Folgt ein als-Satz, steht das Komma vor als."
+ 81:"Am Satzende steht ein Punkt, ein ? oder ein !.<br>Wer spricht, steht vorne: Doppelpunkt, dann „ … “: Mein Vater sagte: „Wir fahren gleich los.“<br>Der Punkt, das ? oder das ! steht dann in der Rede, vor “.<br>Wer spricht, steht hinten, die Rede endet ohne ? oder !: Am Ende der Rede steht kein Punkt. Nach „ … “ kommt ein Komma: „Wir fahren gleich los“, sagte mein Vater.<br>Wer spricht, steht hinten, die Rede endet mit ? oder !: ? oder ! bleibt. Nach „ … “ kommt ein Komma: „Fahren wir gleich los?“, fragte ich.<br>Der als-Satz hat immer Kommas: vorne → Komma danach, hinten → Komma davor, in der Mitte → davor und danach: Am Abend, als es dunkel wurde, gingen wir heim.<br>Bei weil und dass genauso: Wir blieben drinnen, weil es regnete.<br>Nach einer Zeitangabe am Satzanfang kommt kein Komma: Am Abend gingen wir heim. Folgt ein als-Satz, steht das Komma vor als.",
+ 82:"Groß: das erste Wort im Satz, Nomen und Namen: Unser Hund heißt Bello.<br>Nomen haben einen Artikel: der Hund, die Freude, das Buch. Auch ohne Artikel groß: zu Hause, viel Glück.<br>Merke: Nach beim, das, nach dem, zum, vom wird aus dem Verb ein Nomen und wird großgeschrieben: beim Kochen, das Singen, zum Malen.<br>Auch nach im, am, ein, kein und nach einem Adjektiv: im Laufen, ein lautes Schreien.<br>Adjektive werden Nomen nach etwas, nichts, viel, alles: etwas Neues, alles Gute. Auch nach das, wenn kein Nomen folgt: Das ist das Beste. Aber: das beste Spiel.<br>Klein: Verben und Adjektive im Satz, auch du, dich, dir, dein: Sie singt laut. Hast du Zeit? Im Brief darfst du Du und Dir auch groß schreiben.<br>Wörtliche Rede: Nach dem Doppelpunkt beginnt die Rede groß: Opa sagte: „Bald gibt es Kuchen.“<br>Steht der Sprecher hinten, geht es nach dem Komma klein weiter, auch nach ? oder !: „Bald gibt es Kuchen“, sagte Opa. „Wo bist du?“, rief Mama.<br>Im Brief steht nach der Anrede ein Komma. Danach geht es klein weiter, außer bei Nomen und Namen: Lieber Tom, danke für dein Paket.<br>Sie, Ihnen und Ihr für eine Person, die du siezt (Lehrerin, Trainer, fremde Erwachsene), schreibt man groß: Haben Sie morgen Zeit?<br>sie, ihnen und ihr für andere Personen bleiben klein: Meine Eltern sagen, sie kommen später.",
+ 83:"Ein Bericht ist sachlich und steht im Präteritum. Im Bericht stehen keine Gefühle, keine Wörter wie super, echt, total, zum Glück und keine wörtliche Rede.<br>Berichtssprache:<br>es gab ein Fest → das Fest fand statt<br>mitmachen → teilnehmen (nahm teil)<br>etwas kriegen → etwas erhalten (erhielt)<br>der Beste sein → siegen (siegte)<br>es war klar → es stand fest<br>Hallo sagen → begrüßen (begrüßte)<br>Weitere Berichtsverben: bestehen aus (bestand aus), feststehen (stand fest), vorstellen (stellte vor), vorlesen (las vor), bewerten (bewertete), messen (maß), entscheiden (entschied), beginnen (begann).<br>Das Verb passt zur Person: Einer (die Jury): bewertete. Mehrere (die Lehrer): bewerteten.<br>Satzanfänge im Bericht: Zunächst, Anschließend, Daraufhin, Danach, Zum Schluss, Am Ende. Für etwas Zusätzliches: Zudem. Dahinter kommt sofort das Verb: Anschließend sangen alle ein Lied.<br>bevor: Was nach bevor steht, passiert später. Wir aßen, bevor wir losfuhren. (Zuerst aßen wir. Dann fuhren wir los.)<br>nachdem: Was nach nachdem steht, ist schon fertig. Ganz hinten stehen das Partizip (die Form aus dem Perfekt) und hatte/war (Plusquamperfekt): Nachdem wir gegessen hatten, fuhren wir los.<br>hatte oder war: wie haben oder sein im Perfekt: Nachdem der Bus abgefahren war, gingen wir zu Fuß.<br>Nach bevor und nachdem steht das Verb am Ende. Nach danach kommt sofort das Verb: Wir aßen. Danach fuhren wir los.",
+ 85:"Nominativ (Wer?) / Akkusativ (Wen?) / Dativ (Wem?)<br>ich / mich / mir<br>du / dich / dir<br>er / ihn / ihm<br>es / es / ihm<br>sie / sie / ihr<br>wir / uns / uns<br>ihr / euch / euch<br>sie (mehrere) / sie / ihnen<br>Sie (höflich, z. B. zu Lehrern) / Sie / Ihnen<br>Akkusativ nach für, ohne, gegen, um und nach Verben wie sehen, fragen, besuchen, anrufen, suchen, kennen, treffen, verstehen, abholen, einladen, mitnehmen: für dich, Ich rufe ihn an.<br>Dativ nach mit, bei, von, zu, aus, nach. Dativ auch nach Verben wie helfen, danken, antworten, glauben, gratulieren, gefallen, gehören, passen, zuhören, schmecken: mit mir, Das Rad gehört ihr.<br>Bei denken an und warten auf: Akkusativ: Ich denke an dich. Wir warten auf ihn.<br>Person und Sache in einem Satz (bei sagen, geben, zeigen, bringen, schenken, schicken, kaufen): Zuerst steht der Dativ (Person), dann der Akkusativ (Sache): Ich zeige dir den Weg.<br>Ist die Sache ein kleines Wort (es, ihn, sie), steht sie vor der Person: Ich gebe es dir. Ich gebe es dem Kind. Ich schicke sie dir.",
+ 86:"In der Klammer steht das Nomen, oft mit m., f., n. oder mit Artikel: (Ball, m.) = der Ball, (der Stuhl) = der Stuhl, (Tasche, f.) = die Tasche, (Heft, n.) = das Heft.<br>Nominativ (Wer? Was?): der / ein Ball, die / eine Tasche, das / ein Heft, die Bälle. Auch nach sein: Das ist der Trainer.<br>Akkusativ (Wen? Was?): den / einen Ball, die / eine Tasche, das / ein Heft, die Bälle. Nur bei der und ein (Ball) ändert sich der Artikel: der → den, ein → einen.<br>Dativ (Wem?): dem / einem Ball, der / einer Tasche, dem / einem Heft, den Bällen. In der Mehrzahl: den + n am Nomen. Endet das Nomen schon auf -n oder -s, kommt kein n dazu: den Mädchen, den Autos.<br>Genauso mein, dein, sein, unser, kein: Unser Ball ist weg. Ich suche meinen Ball. Mein Pulli liegt auf meiner Tasche.<br>Akkusativ nach haben, brauchen, sehen, es gibt und nach für, ohne, gegen, um, durch. Dativ nach mit, von, zu, bei, aus, nach, seit und nach helfen, danken, gehören, zuhören, folgen, gefallen: Ich höre dem Lehrer zu.<br>Bei geben und schenken: Wem? Dativ. Was? Akkusativ: Ich schenke meiner Schwester eine Kette.<br>Vor dem Nomen steht nur ein Artikel: mit dem Ball. Falsch: mit dem den Ball.<br>Steht ein Adjektiv in der Klammer, z. B. (alt), schreibst du es mit der richtigen Endung: mit dem alten Ball.<br>Adjektiv nach der, die, das (Nominativ, bei die und das auch Akkusativ): -e: der rote Ball, die rote Tasche, das rote Heft.<br>Adjektiv nach den (Akkusativ), nach dem, der (Dativ) und nach die (Mehrzahl): -en: den roten Ball, mit dem roten Ball, mit der roten Tasche, die roten Bälle, mit den roten Bällen.<br>Adjektiv nach ein im Nominativ: ein roter Ball, eine rote Tasche, ein rotes Heft. Im Akkusativ: einen roten Ball, eine rote Tasche, ein rotes Heft.<br>Adjektiv nach einem und einer (Dativ): -en: mit einem roten Ball, mit einer roten Tasche.",
+ 87:"in, an, auf, unter, über, vor, hinter, neben, zwischen: Wo? Dann Dativ. Wohin? Dann Akkusativ.<br>Die Artikel: Wo? der Tisch → dem Tisch, das Bett → dem Bett, die Tür → der Tür, die Bälle → den Bällen. Wohin? der Tisch → den Tisch, die Tür → die Tür, das Bett → das Bett, die Bälle → die Bälle.<br>Wo? (Dativ): liegen, stehen, sitzen, hängen, sein. Das Handy liegt auf dem Bett.<br>Wohin? (Akkusativ): legen, stellen, setzen, hängen, werfen. Ich lege das Handy auf das Bett.<br>legen → liegen, stellen → stehen, setzen → sitzen. Wer etwas legt, macht etwas. Was liegt, bleibt da.<br>hängen geht für beides: Ich hänge die Jacke an den Haken (Wohin?). Die Jacke hängt am Haken (Wo?).<br>in dem = im, in das = ins, an dem = am, zu dem = zum, zu der = zur, bei dem = beim, von dem = vom.<br>Wohin? zu + Dativ, bei Personen und vielen Orten: zum Arzt, zu Oma. Wo? bei + Dativ: beim Arzt, bei Oma.<br>Städte und Länder ohne Artikel: Wohin? nach (nach Berlin). Wo? in (in Berlin). Woher? aus (aus Berlin).<br>Manche Länder haben einen Artikel, z. B. (Schweiz, f.) = die Schweiz: Wohin? in die Schweiz. Wo? in der Schweiz. Woher? aus der Schweiz.<br>Wohin? nach Hause. Wo? zu Hause.<br>Woher? aus + Dativ (aus der Schule). Bei Personen von + Dativ (vom Arzt, von Oma).",
+ 93:"das mit einem s: der Artikel vor einem Nomen: das Fenster.<br>das mit einem s steht auch für ein Nomen, das du schon kennst: Das Fenster, das kaputt ist, wird repariert.<br>Oder es steht für eine Sache, die jemand gerade gesagt hat: „Morgen ist frei.“ „Das stimmt.“<br>Kommt gleich nach das ein Verb, schreibst du das: Mama meint, das reicht.<br>Probe: Kannst du dieses, welches oder es sagen? Dann schreibst du das. Passt keins davon, schreibst du dass.<br>dass mit ss: Es verbindet zwei Sätze, oft nach sagen, wissen, glauben, denken, hoffen, sehen, merken, versprechen: Ich hoffe, dass du kommst.<br>Auch nach so …: Es regnete so stark, dass wir drinnen blieben.<br>Nach dass steht das Verb am Ende. Vor dass steht meistens ein Komma."
 };
 
 const ADJ_LEAD={nom:["Das ist","Hier ist","Da ist"], akk:["Ich sehe","Ich suche","Mia hat","Olivia braucht","Ich finde"], dat:["Ich erzähle von","Mia träumt von","Olivia spricht von"]};
 
-const CFG=Object.assign({},GROUP,{teacher:true, build:"2026-12-17-2"});
+const CFG=Object.assign({},GROUP,{teacher:true, build:"2026-12-17-3"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -3912,6 +4020,446 @@ Meine Schwester flüsterte: „Ich kann nicht schlafen.“|Meine Schwester flüs
 Um sechs Uhr beginnt das Training. Wir dürfen nicht zu spät kommen.|Um sechs Uhr, beginnt das Training. Wir dürfen nicht zu spät kommen.|Um sechs Uhr, beginnt das Training. Wir dürfen nicht zu spät kommen|Nach der Zeitangabe am Satzanfang kommt kein Komma, und nach jedem Satz steht ein Punkt.
 „Ich bin total müde“, murmelte Paul.|„Ich bin total müde,“ murmelte Paul.|„Ich bin total müde.“ murmelte Paul.|Wer spricht, steht hinten, die Rede endet ohne ? oder !: Am Ende der Rede steht kein Punkt, nach “ kommt ein Komma.
 Vorhin flog der Ball über den Zaun. Wir mussten ihn lange suchen.|Vorhin, flog der Ball über den Zaun. Wir mussten ihn lange suchen.|Vorhin, flog der Ball über den Zaun. Wir mussten ihn lange suchen|Nach vorhin kommt kein Komma. Nach dem ersten Satz und am Ende steht ein Punkt.`},
+ // Liam Teil 2 (Mike 2026-12-17): Stufen 73, 75, 76, 82, 83, 85, 86, 87, 93; Gross/klein (82) wie Lois 63 mit exakt
+ {stage:73, kind:"cloze", hint:"In der Geschichte: Welche Form passt?", data:`Letzten Sonntag waren wir im Schwimmbad. Meine Schwester {_} gleich ins Wasser.|(springen)|sprang|springt|springte|Die Geschichte steht im Präteritum. Das Verb springen ist stark: sprang.
+Gestern nach dem Training gingen wir zum Bäcker. Wir {_} großen Hunger.|(haben)|hatten|haben|habten|Die Geschichte steht im Präteritum: hatten.
+Letzten Freitag rief Opa bei uns an. „Ich {_} morgen zu euch“, sagte er.|(kommen)|komme|kam|kamen|Das ist wörtliche Rede. Opa spricht über morgen, das steht im Präsens: komme.
+Vorgestern spielten wir gegen eine Mannschaft aus Fürth. Der Rasen {_} ganz nass vom Regen.|(sein)|war|ist|wart|Die Geschichte steht im Präteritum: war.
+Letzte Woche verlor mein Bruder seine Mütze. Zum Glück {_} unsere Nachbarin sie im Garten.|(finden)|fand|findet|findete|Die Geschichte steht im Präteritum. Das Verb finden ist stark: fand.
+Gestern im Training war es sehr heiß. „Ich brauche eine Pause“, {_} Jonas.|(rufen)|rief|ruft|rufte|Die wörtliche Rede bleibt so. Der Rest steht im Präteritum. Das Verb rufen ist stark: rief.
+Letzte Woche schrieben wir einen Mathetest. Ich war froh, weil ich alle Antworten {_}.|(wissen)|wusste|gewusst habe|weiß|Auch nach weil steht das Präteritum. Das Verb wissen hat eine eigene Form: wusste.|weißt
+Letzten Sommer zelteten wir zwei Wochen am See. Abends {_} wir lange draußen sitzen.|(können)|konnten|können|kann|Die Geschichte steht im Präteritum. Auch Modalverben: konnten.
+Am letzten Spieltag spielten wir in Nürnberg. Nach zehn Minuten {_} unser Stürmer das erste Tor.|(schießen)|schoss|schießt|schießte|Die Geschichte steht im Präteritum. Das Verb schießen ist stark: schoss.
+Gestern Abend packte Papa die Koffer. „Morgen {_} wir ganz früh los“, sagte er.|(losfahren)|fahren|fuhren|fährt|Das ist wörtliche Rede. Papa spricht über morgen, das steht im Präsens: fahren los.
+Gestern Nachmittag regnete es stark. Wir {_} deshalb im Haus und spielten Karten.|(bleiben)|blieben|bleiben|bleibten|Die Geschichte steht im Präteritum. Das Verb bleiben ist stark: blieben.
+Letzten Herbst fuhren wir ins Schullandheim. Von unserem Zimmer aus {_} wir die Berge.|(sehen)|sahen|sehen|sehten|Die Geschichte steht im Präteritum. Das Verb sehen ist stark: sahen.
+Am Dienstag kam Jonas wieder ins Training. „Gestern {_} ich Fieber“, sagte er zum Trainer.|(haben)|hatte|habe|habte|Das ist wörtliche Rede. Jonas spricht über gestern. Bei haben, sein und Modalverben steht dort das Präteritum: hatte.
+Gestern Abend klingelte es an der Tür. Mein Vater {_} sofort auf.|(aufmachen)|machte|macht|machen|Die Geschichte steht im Präteritum: machte auf.
+Letzten Dienstag kam ein neuer Schüler in unsere Klasse. Er {_} an diesem Tag neben mir.|(sitzen)|saß|sitzt|sitzte|Die Geschichte steht im Präteritum. Das Verb sitzen ist stark: saß.
+Letztes Wochenende waren wir beim Fußball. Ich verstand Papa nicht, weil die Fans so laut {_}.|(schreien)|schrien|geschrien haben|schreien|Auch nach weil steht das Präteritum. Das Verb schreien ist stark: schrien.
+Letzten Samstag waren wir im Stadion in München. Mein Onkel {_} die Karten für uns.|(haben)|hatte|hat|habte|Die Geschichte steht im Präteritum: hatte.
+Letzten Montag fiel unser Training aus. Wir {_} deshalb allein im Park üben.|(müssen)|mussten|müssen|muss|Die Geschichte steht im Präteritum. Auch Modalverben: mussten.
+„Meine Fußballschuhe sind weg!“, rief mein Bruder gestern früh. Ich {_} sie unter seinem Bett.|(entdecken)|entdeckte|entdecke|entdeckst|Die wörtliche Rede bleibt so. Der Rest steht im Präteritum: entdeckte.
+Gestern um neun Uhr machte Mama das Licht aus. „Ihr {_} jetzt sofort schlafen“, sagte sie.|(gehen)|geht|gingt|ging|Das ist wörtliche Rede. Mama spricht über jetzt, das steht im Präsens: geht.
+Letzten Winter fuhren wir in die Berge. Am ersten Tag {_} ich beim Skifahren hin.|(hinfallen)|fiel|falle|fallte|Die Geschichte steht im Präteritum. Das Verb fallen ist stark: fiel hin.
+Gestern besuchten wir meine Oma. Zum Abschied {_} sie mich fest in den Arm.|(nehmen)|nahm|nimmt|nehmte|Die Geschichte steht im Präteritum. Das Verb nehmen ist stark: nahm.
+Am Montag rief Ben unseren Trainer an. „Gestern {_} ich leider nicht zum Spiel kommen“, sagte er.|(können)|konnte|kann|kannst|Das ist wörtliche Rede. Ben spricht über gestern. Bei haben, sein und Modalverben steht dort das Präteritum: konnte.
+In den letzten Pfingstferien waren wir in Hamburg. Wir blieben am Hafen, weil die Sonne {_}.|(scheinen)|schien|geschienen hat|scheint|Auch nach weil steht das Präteritum. Das Verb scheinen ist stark: schien.
+„Das Essen ist fertig“, sagte Mama gestern um sieben. Sofort {_} wir alle in die Küche.|(laufen)|liefen|laufen|lauften|Die wörtliche Rede bleibt so. Der Rest steht im Präteritum. Das Verb laufen ist stark: liefen.
+Letzten Januar spielten wir im Schnee. „Jetzt {_} ich meine Finger nicht mehr“, rief Nele.|(spüren)|spüre|spürte|spürst|Das ist wörtliche Rede. Nele spricht über jetzt, das steht im Präsens: spüre.
+Letzten Freitag machten wir in Englisch einen Vokabeltest. Die Wörter {_} ziemlich schwer.|(sein)|waren|sind|war|Die Geschichte steht im Präteritum: waren.
+Gestern fuhr ich allein in die Stadt. Als ich an der Haltestelle {_}, sah ich meinen Lehrer.|(warten)|wartete|gewartet habe|warte|Auch nach als steht das Präteritum: wartete.|wartet
+Gestern Abend sahen wir das Pokalspiel im Fernsehen. Am Ende {_} unsere Mannschaft mit 2:1.|(gewinnen)|gewann|gewinnt|gewinnte|Die Geschichte steht im Präteritum. Das Verb gewinnen ist stark: gewann.`},
+ {stage:73, kind:"fehler", hint:"Fehlerjagd: Die Geschichte steht im Präteritum. Tippe auf das falsche Wort.", data:`Gestern fuhren wir mit dem Rad zum See. Dort [treffen] wir zwei Freunde aus der Klasse.|trafen|traf|treffte|Die Geschichte steht im Präteritum. Das Verb treffen ist stark: trafen.|
+Vor einem Monat [bekommen] wir einen Hund. In der ersten Nacht schlief er in meinem Zimmer.|bekamen|bekam|bekamt|Die Geschichte steht im Präteritum. Das Verb bekommen ist stark: bekamen.|
+Letzten Mittwoch besuchte uns mein Cousin. Wir spielten den ganzen Nachmittag Tischtennis.|-|||Der Satz ist richtig: Beide Sätze stehen im Präteritum.
+Letzte Woche liefen wir beim Sportfest acht Runden. Danach [ist] die ganze Klasse müde.|war|waren|wart|Die Geschichte steht im Präteritum: war.|wurde
+„Ich habe meine Brille vergessen“, sagte Opa gestern im Bus. Wir lachten alle.|-|||Der Satz ist richtig: Die wörtliche Rede bleibt so, der Rest steht im Präteritum.
+Gestern Abend wollte ich früh schlafen. „Mach die Musik leiser!“, [ruft] Mama meinem Bruder zu.|rief|riefen|rufte|Die wörtliche Rede bleibt so. Der Rest steht im Präteritum. Das Verb rufen ist stark: rief.|schrie
+Letzten Sonntag gingen wir im Wald spazieren. Plötzlich blieben wir stehen und [entdecken] zwei Rehe.|entdeckten|entdeckte|entdecktet|Bleib im Präteritum bis zum Ende: entdeckten.|sahen
+Gestern [haben] wir das letzte Spiel der Saison. Nach dem Abpfiff jubelten alle Spieler laut.|hatten|hatte|hattet|Die Geschichte steht im Präteritum: hatten.|spielten
+Vor zwei Wochen hatten wir ein Hallenturnier. Alle klatschten, als unsere Spieler in die Halle [laufen].|liefen|lief|laufte|Auch nach als steht das Präteritum. Das Verb laufen ist stark: liefen.|rannten
+Letzten Dienstag war unser Wandertag. Wir wanderten bis zu einer alten Burg.|-|||Der Satz ist richtig: Beide Sätze stehen im Präteritum.
+Letzten Freitag [kommt] unser Trainer zu spät. „Vielleicht steht er im Stau“, meinte unser Kapitän.|kam|kamen|kommte|Die Geschichte steht im Präteritum. Das Verb kommen ist stark: kam.|
+Letzten Samstag wollten wir im Garten grillen. Das klappte nicht, weil der Wind zu stark [weht].|wehte|wehten|wehen|Auch nach weil steht das Präteritum: wehte.|war;blies
+„Wer hat den Ball?“, rief der Trainer beim letzten Training. Niemand antwortete.|-|||Der Satz ist richtig: Die wörtliche Rede bleibt so, der Rest steht im Präteritum.
+Gestern nach der Schule waren wir allein zu Hause. Wir aßen Pizza und [sehen] fern.|sahen|sah|saht|Bleib im Präteritum bis zum Ende. Das Verb sehen ist stark: sahen.|schauten`},
+ {stage:73, kind:"order", hint:"Im Präteritum bleiben: Welcher Satz ist richtig?", data:`Gestern Abend ging plötzlich das Licht aus. Papa holte eine Kerze und zündete sie an.|Gestern Abend ging plötzlich das Licht aus. Papa holt eine Kerze und zündete sie an.|Gestern Abend ging plötzlich das Licht aus. Papa holt eine Kerze und zündet sie an.|Bleib im Präteritum bis zum Ende: holte, zündete an.
+Letzten Sonntag backten wir Kekse. Ich machte den Teig und meine Schwester half mir.|Letzten Sonntag backten wir Kekse. Ich mache den Teig und meine Schwester half mir.|Letzten Sonntag backten wir Kekse. Ich mache den Teig und meine Schwester hilft mir.|Bleib im Präteritum bis zum Ende: machte, half.
+Gestern war das Wetter schön. Papa sang ein Lied, als er den Rasen mähte.|Gestern war das Wetter schön. Papa sang ein Lied, als er den Rasen gemäht hat.|Gestern war das Wetter schön. Papa hat ein Lied gesungen, als er den Rasen gemäht hat.|Falsch ist ein Wechsel ins Perfekt, auch nach als. Bleib im Präteritum: sang, mähte.
+Letzte Woche spielten wir im Hof. Ein Junge fiel hin, als er den Ball holte.|Letzte Woche spielten wir im Hof. Ein Junge ist hingefallen, als er den Ball holte.|Letzte Woche spielten wir im Hof. Ein Junge ist hingefallen, als er den Ball geholt hat.|Falsch ist ein Wechsel ins Perfekt. Bleib im Präteritum: fiel hin, holte.
+Letzten Freitag übernachteten wir im Zelt. Keiner schlief, weil es die ganze Nacht donnerte.|Letzten Freitag übernachteten wir im Zelt. Keiner schlief, weil es die ganze Nacht donnert.|Letzten Freitag übernachteten wir im Zelt. Keiner hat geschlafen, weil es die ganze Nacht donnert.|Das gilt auch nach weil. Bleib im Präteritum: schlief, donnerte.
+Gestern Nachmittag musste ich zum Zahnarzt. Es tat nicht weh und alles ging ganz schnell.|Gestern Nachmittag musste ich zum Zahnarzt. Es tut nicht weh und alles ging ganz schnell.|Gestern Nachmittag musste ich zum Zahnarzt. Es tut nicht weh und alles ist ganz schnell gegangen.|Bleib im Präteritum bis zum Ende: tat, ging.`},
+ {stage:75, kind:"cloze", hint:"als, wenn oder wann? Welches Wort passt?", data:`Meine Mutter war erst neunzehn, {_} sie nach Deutschland zog.||als|wenn|wann|Es ist einmal passiert, in der Vergangenheit: als.
+Bringst du mir ein Eis mit, {_} du nachher zum Kiosk gehst?||wenn|als|wann|Es passiert nachher, also später: wenn.||falls;sobald
+{_} du morgen zum Turnier kommst, bring bitte deine Trinkflasche mit.||Wenn|Als|Wann|Es passiert morgen, also später: Wenn.||Falls;Sobald
+Gerade {_} wir letzten Sonntag grillen wollten, begann es zu regnen.||als|wenn|wann|Es ist einmal passiert, letzten Sonntag: als.
+Weißt du, {_} unser Zug morgen fährt? Ich habe die Uhrzeit vergessen.||wann|wenn|als|Das ist eine Frage nach der Zeit: wann.
+{_} wir gestern zum Stadion kamen, war das Spiel schon vorbei.||Als|Wenn|Wann|Es ist einmal passiert, gestern: Als.
+Meine Eltern waren noch beim Einkaufen, {_} ich gestern vom Training kam.||als|wenn|wann|Es ist einmal passiert, gestern: als.
+Ich weiß noch nicht, {_} wir am Sonntag spielen. Der Trainer schickt uns später die Uhrzeit.||wann|wenn|als|Das ist eine Frage nach der Zeit, auch ohne Fragezeichen: wann.
+Immer {_} wir bei Tante Eva waren, durften wir lange aufbleiben.||wenn|als|wann|Es ist immer wieder passiert, auch in der Vergangenheit: immer wenn.
+Unser Hund versteckt sich immer unter dem Sofa, {_} es donnert.||wenn|als|wann|Es passiert immer wieder: wenn.||sobald
+{_} habt ihr morgen Training? Um fünf oder um sechs?||Wann|Wenn|Als|Das ist eine Frage nach der Zeit: Wann.
+Es war schon fast Mitternacht, {_} unser Bus endlich in Regensburg hielt.||als|wenn|wann|Es ist einmal passiert, in der Vergangenheit: als.
+{_} meine Schwester nächste Woche zehn wird, feiern wir im Schwimmbad.||Wenn|Als|Wann|Es passiert nächste Woche, also später: Wenn.
+Was hast du gemacht, {_} du gestern allein zu Hause warst?||als|wenn|wann|Es ist einmal passiert, gestern: als.||während
+Wir saßen gerade beim Abendessen, {_} es an der Tür klingelte.||als|wenn|wann|Es ist einmal passiert, in der Vergangenheit: als.
+Wisst ihr schon, {_} wir nächste Woche den Englischtest schreiben? Am Montag oder am Mittwoch?||wann|wenn|als|Das ist eine Frage nach der Zeit: wann.
+Immer {_} Papa früher grillte, roch das ganze Haus nach Rauch.||wenn|als|wann|Es ist immer wieder passiert, auch in der Vergangenheit: immer wenn.
+Damals, {_} meine Eltern zur Schule gingen, gab es noch keine Handys.||als|wenn|wann|Es ist einmal passiert, damals: als.
+{_} der Schiedsrichter gestern das Spiel beendete, stand es immer noch 0:0.||Als|Wenn|Wann|Es ist einmal passiert, gestern: Als.
+Auf der Einladung steht nicht, {_} deine Party am Samstag beginnt.||wann|wenn|als|Das ist eine Frage nach der Zeit, auch ohne Fragezeichen: wann.
+Unser Trainer wird sauer, {_} jemand zu spät zum Training kommt.||wenn|als|wann|Es passiert immer wieder, jetzt und später: wenn.||falls;sobald
+{_} ist dein Geburtstag? Im Mai oder im Juni?||Wann|Wenn|Als|Das ist eine Frage nach der Zeit: Wann.`},
+ {stage:75, kind:"order", hint:"als, wenn oder wann: Welcher Satz ist richtig?", data:`Mein Opa schimpft jedes Mal, wenn der Schiedsrichter pfeift.|Mein Opa schimpft jedes Mal, als der Schiedsrichter pfeift.|Mein Opa schimpft jedes Mal, als pfeift der Schiedsrichter.|Es passiert immer wieder: wenn. Nach wenn steht das Verb am Ende: pfeift.
+Das Telefon klingelte, als ich unter der Dusche stand.|Das Telefon klingelte, als ich stand unter der Dusche.|Das Telefon klingelte, wann ich stand unter der Dusche.|Es ist einmal passiert, in der Vergangenheit: als. Nach als steht das Verb am Ende: stand.
+Als wir das Finale verloren, weinten viele Spieler.|Als wir das Finale verloren, viele Spieler weinten.|Wann wir das Finale verloren, viele Spieler weinten.|Nach dem als-Satz kommt sofort das Verb: weinten. Es ist einmal passiert, in der Vergangenheit: Als.
+Unser Trainer weiß noch nicht, wann das Turnier endet.|Unser Trainer weiß noch nicht, wenn endet das Turnier.|Unser Trainer weiß noch nicht, als endet das Turnier.|Das ist eine Frage nach der Zeit, auch ohne Fragezeichen: wann. Nach wann mitten im Satz steht das Verb auch am Ende: endet.
+Als unser Torwart gestern den Elfmeter hielt, klatschten die Zuschauer.|Als unser Torwart gestern den Elfmeter hielt, die Zuschauer klatschten.|Wenn unser Torwart gestern den Elfmeter hielt, die Zuschauer klatschten.|Nach dem als-Satz kommt sofort das Verb: klatschten. Es ist einmal passiert, gestern: Als.
+Als Emil ins Wohnzimmer kam und die Torte sah, freute er sich.|Als Emil ins Wohnzimmer kam und die Torte sah, er freute sich.|Als Emil kam ins Wohnzimmer und die Torte sah, er freute sich.|Nach als stehen beide Verben am Ende ihres Teils: kam, sah. Nach dem als-Satz kommt sofort das Verb: freute.
+Unser Lehrer war sehr überrascht, als wir ihm Blumen schenkten.|Unser Lehrer war sehr überrascht, wann wir ihm Blumen schenkten.|Unser Lehrer war sehr überrascht, wann wir schenkten ihm Blumen.|Es ist einmal passiert, in der Vergangenheit: als. Nach als steht das Verb am Ende: schenkten.
+Morgen gehen wir ins Schwimmbad, wenn du Zeit hast.|Morgen gehen wir ins Schwimmbad, wenn du hast Zeit.|Morgen gehen wir ins Schwimmbad, als du hast Zeit.|Es passiert morgen, also später: wenn. Nach wenn steht das Verb am Ende: hast.
+Als ich die Tür öffnete, bellte unser neuer Hund.|Als ich die Tür öffnete, unser neuer Hund bellte.|Wann ich die Tür öffnete, unser neuer Hund bellte.|Nach dem als-Satz kommt sofort das Verb: bellte. Es ist einmal passiert, in der Vergangenheit: Als.
+Oma weinte vor Freude, als sie den Brief las.|Oma weinte vor Freude, wann sie den Brief las.|Oma weinte vor Freude, wann sie las den Brief.|Es ist einmal passiert, in der Vergangenheit: als. Nach als steht das Verb am Ende: las.
+Als wir das Ergebnis hörten, jubelte die ganze Familie.|Als wir das Ergebnis hörten, die ganze Familie jubelte.|Wann wir das Ergebnis hörten, die ganze Familie jubelte.|Nach dem als-Satz kommt sofort das Verb: jubelte. Es ist einmal passiert, in der Vergangenheit: Als.`},
+ {stage:75, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Meine Cousine war acht Jahre alt, [wenn] sie zum ersten Mal auf einem Pferd saß.|als|wann|dann|Es ist einmal passiert, in der Vergangenheit: als.|
+Mein kleiner Bruder weint jedes Mal, [wann] er beim Spielen verliert.|wenn|als|ob|Es passiert immer wieder: wenn.|sobald
+Als unser Lehrer gestern krank war, hatten wir zwei Stunden frei.|-|||Der Satz ist richtig: Es ist einmal passiert, gestern: Als.
+Meine Katze kommt immer sofort, [als] ich ihren Namen rufe.|wenn|wann|ob|Es passiert immer wieder, jetzt: wenn.|sobald
+[Wenn] holt dich deine Mutter heute ab? Vor oder nach dem Training?|Wann|Als|Ob|Das ist eine Frage nach der Zeit: Wann.|
+Morgen feiern wir, [als] unsere Mannschaft das Finale gewinnt.|wenn|wann|ob|Es passiert morgen, also später: wenn.|falls;sobald
+Immer wenn es im Winter schneite, bauten wir im Garten einen Schneemann.|-|||Der Satz ist richtig: Es ist immer wieder passiert, auch in der Vergangenheit: immer wenn.
+Mein Handy fiel ins Wasser, [wann] ich gestern am See ein Foto machte.|als|wenn|ob|Es ist einmal passiert, gestern: als.|während
+[Wenn] wir gestern beim Bäcker waren, gab es keine Brezeln mehr.|Als|Wann|Dann|Es ist einmal passiert, gestern: Als.|
+Weißt du, wann die Pause heute zu Ende ist?|-|||Der Satz ist richtig: Das ist eine Frage nach der Zeit: wann.
+[Wenn] spielt ihr am Samstag gegen Erding? Um zehn oder um zwölf?|Wann|Als|Ob|Das ist eine Frage nach der Zeit: Wann.|`},
+ {stage:76, kind:"cloze", hint:"Perfekt: Welche Form passt?", data:`Im letzten Spiel hat der Torwart den Ball sehr weit {_}.|(werfen)|geworfen|gewerft|warf|Partizip mit -en: werfen → geworfen.
+Am Neujahrstag {_} wir alle sehr spät aufgestanden.|(Perfekt)|sind|haben|seid|aufstehen ist eine Änderung: sein. Mehrere (wir): sind aufgestanden.
+Wie viele Tore {_} du gestern beim Turnier geschossen?|(Perfekt)|hast|bist|ist|schießen: keine Bewegung und keine Änderung: haben. Bei du: hast geschossen.
+Hast du das Licht im Keller schon {_}?|(ausschalten)|ausgeschaltet|geausschaltet|ausschaltet|Trennbare Verben: ge in der Mitte, Partizip mit -t: ausschalten → ausgeschaltet.||ausgemacht
+{_} du heute Nacht oft aufgewacht?|(Perfekt)|Bist|Hast|Haben|aufwachen ist eine Änderung, also sein. Bei du: bist aufgewacht.
+Gestern Abend hat mich mein Trainer {_}.|(anrufen)|angerufen|geanrufen|angeruft|Trennbare Verben: ge in der Mitte: anrufen → angerufen.|geanruft
+Nach dem Streit hat sich Paul bei seiner Schwester {_}.|(entschuldigen)|entschuldigt|geentschuldigt|entschuldigen|Ohne ge: Verben mit ent-: entschuldigen → entschuldigt.|geentschuldigen
+Im Mai {_} unsere Klasse mit dem Zug nach Nürnberg gefahren.|(Perfekt)|ist|hat|bin|fahren ist hier eine Bewegung von einem Ort zu einem anderen, also sein. Einer (unsere Klasse): ist gefahren.
+Mama hat mir letzten Monat neue Fußballschuhe {_}.|(kaufen)|gekauft|gekaufen|kaufen|Partizip mit -t: kaufen → gekauft.
+Letztes Jahr hat meine Schwester an einem Malwettbewerb {_}.|(teilnehmen)|teilgenommen|geteilgenommen|teilgenehmt|Trennbare Verben: ge in der Mitte: teilnehmen → teilgenommen.|geteilnehmt
+Beim Training {_} sich unser Torwart letzte Woche am Finger verletzt.|(Perfekt)|hat|ist|hast|Verben mit sich: immer haben. Einer (unser Torwart): hat sich verletzt.
+Am Freitag {_} wir zusammen eine Pizza bestellt.|(Perfekt)|haben|sind|seid|bestellen: keine Bewegung und keine Änderung: haben. Mehrere (wir): haben bestellt.
+Hast du die Nachricht von deinem Cousin schon {_}?|(lesen)|gelesen|gelest|lesen|Partizip mit -en: lesen → gelesen.|las
+Was {_} denn vorhin in der Pause passiert?|(Perfekt)|ist|hat|bin|Das Perfekt von passieren bildest du mit sein: ist passiert.
+Warum bist du am Montag nicht in der Schule {_}?|(sein)|gewesen|gesein|war|Das Perfekt von sein bildest du mit sein. Das Partizip von sein ist gewesen: bist gewesen.
+Letzten Freitag hat Papa für uns alle Spaghetti {_}.|(kochen)|gekocht|gekochen|kochen|Partizip mit -t: kochen → gekocht.
+Ich glaube, dass Paula ihre Hausaufgaben noch nicht gemacht {_}.|(Perfekt)|hat|ist|hast|Nach dass stehen haben oder sein ganz am Ende. machen: haben. Einer (Paula): hat gemacht.
+Hat sich deine Oma schon für die Blumen {_}?|(bedanken)|bedankt|gebedankt|bedanken|Ohne ge: Verben mit be-: bedanken → bedankt.|gebedanken
+{_} du dich in den Ferien gut erholt?|(Perfekt)|Hast|Bist|Ist|Verben mit sich: immer haben. Bei du: hast dich erholt.
+Am Samstagabend {_} Papa vor dem Fernseher eingeschlafen.|(Perfekt)|ist|hat|habe|einschlafen ist eine Änderung, also sein. Einer (Papa): ist eingeschlafen.
+Am Sonntag haben wir drei Stunden Fußball {_}.|(spielen)|gespielt|gespielen|spielen|Partizip mit -t: spielen → gespielt.
+Gestern war es draußen sehr kalt. Deshalb {_} wir zu Hause geblieben.|(Perfekt)|sind|haben|hat|Das Perfekt von bleiben bildest du mit sein. Bei wir: sind geblieben.
+Bist du nach der Party gut zu Hause {_}?|(ankommen)|angekommen|geankommen|angekommt|Trennbare Verben: ge in der Mitte: ankommen → angekommen.|geankommt
+Ich habe mein ganzes Pausenbrot schon {_}.|(essen)|gegessen|gegesst|aß|Partizip mit -en: essen → gegessen.||aufgegessen
+Am Wochenende {_} uns mein Onkel zum Essen eingeladen.|(Perfekt)|hat|ist|bist|einladen: keine Bewegung und keine Änderung: haben. Einer (mein Onkel): hat eingeladen.
+Ich habe {_}, dass wir heute kein Training haben.|(denken)|gedacht|gedenkt|denken|denken → gedacht: Diese Form musst du lernen.
+Vor dem Turnier hat unsere Mannschaft jeden Tag {_}.|(trainieren)|trainiert|getrainiert|trainieren|Ohne ge: Verben mit -ieren: trainieren → trainiert.|getrainieren`},
+ {stage:76, kind:"order", hint:"Perfekt: Welcher Satz ist richtig?", data:`Letzten Sonntag haben wir eine lange Wanderung gemacht.|Letzten Sonntag haben wir gemacht eine lange Wanderung.|Letzten Sonntag sind wir gemacht eine lange Wanderung.|machen: haben. Das Partizip steht am Ende: gemacht.
+Letzten Winter ist mein kleiner Bruder krank geworden.|Letzten Winter hat mein kleiner Bruder krank geworden.|Letzten Winter hat mein kleiner Bruder geworden krank.|werden ist eine Änderung, also sein: ist geworden. Das Partizip steht am Ende.
+Oma freut sich, weil wir einen Kuchen gebacken haben.|Oma freut sich, weil wir haben einen Kuchen gebacken.|Oma freut sich, weil wir sind einen Kuchen gebacken.|Nach weil stehen haben oder sein ganz am Ende. backen: keine Bewegung und keine Änderung: haben.
+Warum seid ihr so schnell weggelaufen?|Warum habt ihr so schnell weggelaufen?|Warum habt ihr weggelaufen so schnell?|weglaufen ist eine Bewegung von einem Ort zu einem anderen: sein. Bei ihr: seid weggelaufen. Das Partizip steht am Ende.
+Gestern um acht ist unser Bus losgefahren.|Gestern um acht hat unser Bus losgefahren.|Gestern um acht hat unser Bus losgefahrt.|losfahren ist eine Bewegung von einem Ort zu einem anderen, also sein. Trennbare Verben: ge in der Mitte, Partizip mit -en: losgefahren.
+Am Freitag habe ich meine neue Mütze verloren.|Am Freitag bin ich meine neue Mütze verloren.|Am Freitag bin ich meine neue Mütze geverloren.|verlieren: keine Bewegung und keine Änderung: haben. Ohne ge: verlieren → verloren.`},
+ {stage:76, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Gestern [hat] meine Schwester mit ihren Freundinnen ins Schwimmbad gegangen.|ist|sind|bist|gehen ist eine Bewegung von einem Ort zu einem anderen, also sein. Einer (meine Schwester): ist gegangen.
+Ich habe heute meine Sportsachen zu Hause [gevergessen].|vergessen|vergaß|vergisst|Ohne ge: Verben mit ver- haben kein ge. Bei vergessen ist das Partizip gleich wie der Infinitiv: vergessen.|gelassen;gefunden;gesucht
+Nach dem Training sind wir zusammen nach Hause gelaufen.|-|||Der Satz ist richtig. laufen ist hier eine Bewegung von einem Ort zu einem anderen, also sein: sind gelaufen.
+Warum [haben] du dich heute Morgen so beeilt?|hast|hat|habt|haben und sein passen zur Person. Bei du: hast dich beeilt.
+Mein Bruder hat seinen Schreibtisch endlich [geaufgeräumt].|aufgeräumt|geaufräumt|aufräumt|Trennbare Verben: ge in der Mitte: aufräumen → aufgeräumt.|geputzt;abgewischt;ausgeräumt;eingeräumt;weggeräumt;aufgebaut;abgebaut;verschoben;verkauft;gekauft;bekommen
+Vor der Schulaufgabe sind wir alle sehr nervös [gesein].|gewesen|war|sein|Das Partizip von sein ist gewesen: sind gewesen.|geworden
+Vorhin [sind] wir in Musik ein neues Lied gelernt.|haben|hat|habt|lernen: keine Bewegung und keine Änderung: haben. Mehrere (wir): haben gelernt.
+In den Ferien haben wir unsere Tante in Hamburg [gebesucht].|besucht|besuchte|besuchen|Ohne ge: Verben mit be-: besuchen → besucht.|gesehen;getroffen;abgeholt;angerufen
+Letzten Monat ist meine Cousine nach Berlin umgezogen.|-|||Der Satz ist richtig. umziehen: Bewegung von einem Ort zu einem anderen: sein. Trennbar: ge in der Mitte: umgezogen.
+Wann [hast] du gestern vom Training zurückgekommen?|bist|ist|seid|zurückkommen ist eine Bewegung von einem Ort zu einem anderen, also sein. Bei du: bist zurückgekommen.
+Meine Eltern haben mir zum Geburtstag ein Fahrrad geschenkt.|-|||Der Satz ist richtig. Partizip mit -t: schenken → geschenkt.
+Zum Glück ist unser Zug pünktlich [abgefahrt].|abgefahren|abfahren|abfuhr|Trennbare Verben: ge in der Mitte und -en am Ende: abfahren → abgefahren.|angekommen;losgefahren;weggefahren;gekommen;gefahren;eingefahren`},
+ {stage:82, kind:"fehler", hint:"Groß oder klein? Tippe auf das falsch geschriebene Wort.", exakt:true, data:`Beim [dribbeln] verliere ich oft den Ball.|Dribbeln|dribbeln||Nach beim wird aus dem Verb ein Nomen: beim Dribbeln.|
+Beim Turnier schoss unser Kapitän ein tolles [tor].|Tor|tor||Tor ist ein Nomen: das Tor.|
+Meine Cousins besuchen uns morgen. Ich zeige [Ihnen] unseren Fußballplatz.|ihnen|Ihnen||Das Wort ihnen steht für mehrere andere Personen (meine Cousins) und bleibt klein: Ich zeige ihnen …|
+Nach dem Duschen packte Ben seine Sporttasche.|-|||Der Satz ist richtig. Nach „nach dem“ wird aus dem Verb ein Nomen: nach dem Duschen.
+Unser Torwart trug ein [Grünes] Trikot.|grünes|Grünes||Das Adjektiv grün bleibt klein: ein grünes Trikot.|
+Am Kiosk im Stadion gab es nichts [leckeres] mehr.|Leckeres|leckeres||Nach nichts wird das Adjektiv ein Nomen: nichts Leckeres.|
+Wir verloren das Spiel. [danach] waren alle traurig.|Danach|danach||Nach dem Punkt beginnt ein neuer Satz. Das erste Wort im Satz ist groß: Danach.|
+Lieber Opa, [Ich] bin jetzt Torwart in meiner Mannschaft.|ich|Ich||Im Brief geht es nach der Anrede mit Komma klein weiter: Lieber Opa, ich bin …|
+Nach dem Spiel im Schnee wollten alle etwas Warmes trinken.|-|||Der Satz ist richtig. Nach etwas wird das Adjektiv ein Nomen: etwas Warmes.
+Der neue Trainer ist streng, aber sehr nett.|-|||Der Satz ist richtig. Die Adjektive neu, streng und nett bleiben klein.
+Die letzte Aufgabe im Test war richtig [Schwer].|schwer|Schwer||Das Adjektiv schwer bleibt klein: richtig schwer.|
+Sehr geehrter Herr Kraus, gestern hat [ihr] Sohn seine Trinkflasche vergessen.|Ihr|ihr||Ihr für eine Person, die du siezt (Herr Kraus), schreibt man groß: Ihr Sohn.|
+Für die Klassenfahrt brauche ich einen warmen [schlafsack].|Schlafsack|schlafsack||Schlafsack ist ein Nomen: der Schlafsack.|
+„Darf ich heute im Tor stehen?“, [Fragte] Tim den Trainer.|fragte|Fragte||Steht der Sprecher hinten, geht es nach dem Komma klein weiter, auch nach ?: …“, fragte Tim.|
+Sehr geehrte Frau Kaiser, haben [sie] meine Hausaufgabe bekommen?|Sie|sie||Sie für eine Person, die du siezt (Frau Kaiser), schreibt man groß: haben Sie …?|
+Nach der Schule [Trainieren] wir auf dem großen Platz.|trainieren|Trainieren||Das Verb trainieren bleibt hier klein: wir trainieren.|
+Im Finale schoss Kai das [Schönste] Tor des Turniers.|schönste|Schönste||Nach schönste folgt das Nomen Tor. Das Adjektiv bleibt klein: das schönste Tor.|
+Vom langen Warten war ich ganz müde.|-|||Der Satz ist richtig. Nach vom wird aus dem Verb ein Nomen: vom langen Warten.
+Auf dem Schulweg esse ich mein Brötchen oft im [gehen].|Gehen|gehen||Nach im wird aus dem Verb ein Nomen: im Gehen.|
+Die Trainerin rief: „[schnell] zurück in die Abwehr!“|Schnell|schnell||Nach dem Doppelpunkt beginnt die Rede groß: „Schnell …“|
+Liebe Tante Eva, ich freue mich schon auf die Ferien in Hamburg.|-|||Der Satz ist richtig. Nach der Anrede mit Komma geht es klein weiter (ich freue). Nomen und Namen bleiben groß: Ferien, Hamburg.
+„Der Bus ist schon weg“, [Rief] meine Schwester.|rief|Rief||Das Verb rief bleibt klein. Steht der Sprecher hinten, geht es nach dem Komma klein weiter: …“, rief meine Schwester.|
+Sehr geehrte Frau Lang, meine Mutter ist krank. Deshalb kommt [Sie] morgen nicht zum Elternabend.|sie|Sie||Das Wort sie steht für eine andere Person (meine Mutter) und bleibt klein: Deshalb kommt sie …|
+Unsere Schule feiert im Juli ein großes [sommerfest].|Sommerfest|sommerfest||Sommerfest ist ein Nomen: das Sommerfest.|
+Im Klassenzimmer war plötzlich kein Flüstern mehr zu hören.|-|||Der Satz ist richtig. Nach kein wird aus dem Verb ein Nomen: kein Flüstern.
+Es regnete stark. [der] Schiedsrichter brach das Spiel ab.|Der|der||Nach dem Punkt beginnt ein neuer Satz. Das erste Wort im Satz ist groß: Der Schiedsrichter.|
+Morgen will ich mit Paul ins Schwimmbad [Gehen].|gehen|Gehen||Das Verb gehen bleibt hier klein: ins Schwimmbad gehen.|
+Unsere Lehrerin sagte: „Morgen gehen wir in den Zoo.“|-|||Der Satz ist richtig. Nach dem Doppelpunkt beginnt die Rede groß: „Morgen …“
+Zum [zeichnen] brauchen wir einen spitzen Bleistift.|Zeichnen|zeichnen||Nach zum wird aus dem Verb ein Nomen: zum Zeichnen.|`},
+ {stage:82, kind:"order", hint:"Groß oder klein? Welcher Satz ist richtig?", exakt:true, data:`Im Sommer fliegen wir mit Papa nach Spanien.|Im Sommer Fliegen wir mit Papa nach Spanien.|Im Sommer Fliegen wir mit Papa nach spanien.|Das Verb fliegen bleibt klein: wir fliegen. Spanien ist ein Name und wird großgeschrieben.
+Lieber Papa, unser Zimmer in der Jugendherberge ist sehr schön.|Lieber Papa, Unser Zimmer in der Jugendherberge ist sehr schön.|Lieber Papa, Unser zimmer in der Jugendherberge ist sehr schön.|Im Brief geht es nach der Anrede mit Komma klein weiter: Lieber Papa, unser Zimmer … Das Nomen Zimmer bleibt groß.
+Das Schönste am Ausflug war die Bootsfahrt.|Das schönste am Ausflug war die Bootsfahrt.|Das schönste am Ausflug War die Bootsfahrt.|Nach das wird das Adjektiv ein Nomen, wenn kein Nomen folgt: das Schönste. Das Verb war bleibt klein.
+Das Packen für die Klassenfahrt dauerte eine Stunde.|Das packen für die Klassenfahrt Dauerte eine Stunde.|Das packen für die Klassenfahrt dauerte eine stunde.|Nach das wird aus dem Verb ein Nomen: das Packen. Das Verb dauerte bleibt klein. Stunde ist ein Nomen: eine Stunde.
+„Gib den Ball ab!“, schrie der Trainer vom Spielfeldrand.|„Gib den Ball ab!“, Schrie der Trainer vom Spielfeldrand.|„gib den Ball ab!“, Schrie der Trainer vom Spielfeldrand.|Steht der Sprecher hinten, geht es nach dem Komma klein weiter, auch nach !: …“, schrie der Trainer. Die Rede beginnt groß: „Gib …“
+In der Pause kaufte ich mir beim Hausmeister eine Brezel.|In der pause kaufte ich mir beim Hausmeister eine brezel.|In der pause Kaufte ich mir beim Hausmeister eine Brezel.|Pause und Brezel sind Nomen: die Pause, die Brezel. Das Verb kaufte bleibt klein.
+Unser Kapitän rief: „Jetzt machen wir noch ein Tor!“|Unser Kapitän rief: „jetzt machen wir noch ein tor!“|Unser Kapitän rief: „jetzt Machen wir noch ein Tor!“|Nach dem Doppelpunkt beginnt die Rede groß: „Jetzt …“ Tor ist ein Nomen: ein Tor. Das Verb machen bleibt klein.
+Nach dem Training duscht mein Bruder lieber zu Hause.|Nach dem Training duscht mein Bruder lieber zu hause.|Nach dem Training Duscht mein Bruder lieber zu hause.|Hause ist hier ein Nomen: zu Hause. Das Verb duscht bleibt klein.
+Der Rasen auf unserem Platz war nass und rutschig.|Der Rasen auf unserem Platz war Nass und Rutschig.|Der Rasen auf unserem platz war Nass und rutschig.|Die Adjektive nass und rutschig bleiben klein. Platz ist ein Nomen: der Platz.
+Beim Rechnen mache ich oft kleine Fehler.|Beim rechnen mache ich oft kleine Fehler.|Beim rechnen mache ich oft Kleine Fehler.|Nach beim wird aus dem Verb ein Nomen: beim Rechnen. Das Adjektiv klein bleibt klein: kleine Fehler.
+Im Zirkus haben wir viel Lustiges gesehen.|Im Zirkus haben wir viel lustiges gesehen.|Im Zirkus Haben wir viel lustiges gesehen.|Nach viel wird das Adjektiv ein Nomen: viel Lustiges. Das Verb haben bleibt klein.
+Sehr geehrte Frau Busch, leider kann ich morgen nicht zu Ihnen kommen.|Sehr geehrte Frau Busch, leider kann ich morgen nicht zu ihnen kommen.|Sehr geehrte Frau Busch, Leider kann ich morgen nicht zu ihnen kommen.|Ihnen für eine Person, die du siezt (Frau Busch), schreibt man groß. Nach der Anrede mit Komma geht es klein weiter: leider.
+Mein kleiner Bruder macht beim Essen immer Quatsch.|Mein kleiner Bruder macht beim Essen immer quatsch.|Mein Kleiner Bruder macht beim Essen immer quatsch.|Quatsch ist ein Nomen: der Quatsch. Das Adjektiv klein bleibt klein: mein kleiner Bruder.
+In der Nacht hörten wir ein leises Kratzen am Fenster.|In der Nacht hörten wir ein leises kratzen am Fenster.|In der Nacht hörten wir ein Leises kratzen am Fenster.|Nach ein und einem Adjektiv wird aus dem Verb ein Nomen: ein leises Kratzen. Das Adjektiv leises bleibt klein.
+„Mein Schuh ist kaputt“, sagte Finn traurig.|„Mein Schuh ist kaputt“, Sagte Finn traurig.|„Mein schuh ist kaputt“, Sagte Finn traurig.|Steht der Sprecher hinten, geht es nach dem Komma klein weiter: …“, sagte Finn. Schuh ist ein Nomen: der Schuh.
+Zum Lernen setze ich mich an meinen Schreibtisch.|Zum lernen setze ich mich an meinen Schreibtisch.|Zum lernen Setze ich mich an meinen Schreibtisch.|Nach zum wird aus dem Verb ein Nomen: zum Lernen. Das Verb setze bleibt klein.
+Vor dem Turnier hat uns die Trainerin alles Wichtige erklärt.|Vor dem Turnier hat uns die Trainerin alles wichtige erklärt.|Vor dem Turnier hat uns die Trainerin alles wichtige Erklärt.|Nach alles wird das Adjektiv ein Nomen: alles Wichtige. Das Verb erklärt bleibt klein.
+Die Turnhalle an unserer Schule ist alt und sehr klein.|Die Turnhalle an unserer Schule ist alt und sehr Klein.|Die Turnhalle an unserer schule ist alt und sehr Klein.|Das Adjektiv klein bleibt klein: sehr klein. Schule ist ein Nomen: die Schule.
+Nach dem Abpfiff gaben sich alle Spieler die Hand.|Nach dem abpfiff gaben sich alle Spieler die hand.|Nach dem abpfiff Gaben sich alle Spieler die Hand.|Abpfiff und Hand sind Nomen: der Abpfiff, die Hand. Das Verb gaben bleibt klein.
+Das Zeltlager hat uns allen viel Spaß gemacht.|Das Zeltlager hat uns allen viel spaß gemacht.|Das Zeltlager hat uns allen viel spaß Gemacht.|Spaß ist ein Nomen: der Spaß. Das Verb gemacht bleibt klein.
+Hallo Jana, am Samstag habe ich leider keine Zeit.|Hallo Jana, Am Samstag habe ich leider keine Zeit.|Hallo Jana, Am Samstag habe ich leider keine zeit.|Im Brief geht es nach der Anrede mit Komma klein weiter: Hallo Jana, am Samstag … Zeit ist ein Nomen: die Zeit.`},
+ {stage:83, kind:"cloze", hint:"Bericht: Welches Wort passt?", data:`Letzten Samstag {_} auf unserem Sportplatz ein Fußballturnier für Mädchen statt.|(stattfinden)|fand|fanden|findet|Im Bericht steht das Präteritum. Einer (ein Fußballturnier): fand statt.|findete
+Am Samstag frühstückte unsere Mannschaft zusammen, {_} sie zum Turnier fuhr.|(bevor, nachdem oder danach?)|bevor|nachdem|danach|bevor: Was nach bevor steht, passiert später. Zuerst frühstückten alle, dann fuhren sie zum Turnier.||ehe
+Gestern {_} die beste Spielerin nach dem Finale einen kleinen Pokal.|(erhalten)|erhielt|erhielten|erhält|Im Bericht steht das Präteritum. Einer (die beste Spielerin): erhielt.|kriegten
+Letzten Sommer {_} über hundert Kinder am Spendenlauf unserer Schule teil.|(teilnehmen)|nahmen|nahm|nehmen|Im Bericht steht das Präteritum. Mehrere (über hundert Kinder): nahmen teil.|nehmten
+Unsere Lehrerin schloss die Aula auf. {_} trugen wir die Stühle hinein.|(bevor, nachdem oder danach?)|Danach|Bevor|Nachdem|Nach danach kommt sofort das Verb: Danach trugen wir. Nach bevor und nachdem steht das Verb am Ende.||Anschließend;Daraufhin;Später;Dann
+Der Schiedsrichter prüfte den Ball, {_} er das Spiel anpfiff.|(bevor, nachdem oder danach?)|bevor|nachdem|danach|bevor: Was nach bevor steht, passiert später. Zuerst prüfte er den Ball, dann pfiff er das Spiel an.||ehe
+Gestern beim Elternabend {_} die Klassensprecher ihre Ideen für das Sommerfest vor.|(vorstellen)|stellten|stellte|stellen|Im Bericht steht das Präteritum. Mehrere (die Klassensprecher): stellten vor.|stellt
+{_} die Trainerin alle Hütchen aufgestellt hatte, begann das Training.|(bevor, nachdem oder danach?)|Nachdem|Bevor|Danach|nachdem: Was nach nachdem steht, ist schon fertig: aufgestellt hatte (hatte + Partizip). Dann begann das Training.||Als
+Nachdem unser Kapitän den Pokal {_}, jubelten alle Fans.|(erhalten)|erhalten hatte|erhält|erhalten hat|nachdem: Was nach nachdem steht, ist schon fertig: erhalten hatte (hatte + Partizip).||
+Bei der Klassenfahrt letzte Woche {_} jede Gruppe aus vier Kindern.|(bestehen aus)|bestand|bestanden|besteht|Im Bericht steht das Präteritum. Einer (jede Gruppe): bestand aus.|bestehte
+Die Spieler hatten sich schon umgezogen, {_} der Bus kam.|(bevor, nachdem oder danach?)|bevor|nachdem|danach|bevor: Was nach bevor steht, passiert später. Zuerst zogen sich die Spieler um, dann kam der Bus.||als;ehe
+Beim Sportfest letzte Woche {_} zwei Lehrerinnen jeden Sprung mit Punkten.|(bewerten)|bewerteten|bewertete|bewerten|Im Bericht steht das Präteritum. Mehrere (zwei Lehrerinnen): bewerteten.|bewertet
+{_} das Spiel begann, wärmten sich alle Spieler auf.|(bevor, nachdem oder danach?)|Bevor|Nachdem|Danach|bevor: Was nach bevor steht, passiert später. Zuerst wärmten sich alle auf, dann begann das Spiel.||Ehe
+Die Kinder stiegen in den Bus, {_} er an der Schule gehalten hatte.|(bevor, nachdem oder danach?)|nachdem|bevor|danach|nachdem: Was nach nachdem steht, ist schon fertig: gehalten hatte (hatte + Partizip).||als
+Letzte Woche {_} alle Termine für die Schulaufgaben fest.|(feststehen)|standen|stand|stehen|Im Bericht steht das Präteritum. Mehrere (alle Termine): standen fest.|stehten
+Der Trainer erklärte die neue Übung. {_} spielten wir drei gegen drei.|(bevor, nachdem oder danach?)|Danach|Nachdem|Bevor|Nach danach kommt sofort das Verb: Danach spielten wir. Nach bevor und nachdem steht das Verb am Ende.||Anschließend;Daraufhin;Später;Dann
+Gestern {_} unser Sportlehrer beim Sprint die Zeit mit einer Stoppuhr.|(messen)|maß|maßen|misst|Im Bericht steht das Präteritum. Einer (unser Sportlehrer): maß.|messte
+Der Hausmeister schloss die Turnhalle ab, {_} alle Kinder gegangen waren.|(bevor, nachdem oder danach?)|nachdem|bevor|danach|nachdem: Was nach nachdem steht, ist schon fertig: gegangen waren (war + Partizip).||als
+{_} wir das Stadion erreichten, hatte das Spiel schon begonnen.|(bevor, nachdem oder danach?)|Bevor|Nachdem|Danach|bevor: Was nach bevor steht, passiert später. Zuerst begann das Spiel, dann erreichten wir das Stadion.||Als;Ehe
+Beim Spiel gestern {_} der Schiedsrichter nach dem Foul auf Elfmeter.|(entscheiden)|entschied|entschieden|entscheidet|Im Bericht steht das Präteritum. Einer (der Schiedsrichter): entschied.|entscheidete
+In der Pause aßen die Spieler Bananen, {_} die zweite Halbzeit begann.|(bevor, nachdem oder danach?)|bevor|nachdem|danach|bevor: Was nach bevor steht, passiert später. Zuerst aßen die Spieler, dann begann die zweite Halbzeit.||ehe
+Nachdem unser Bus am Stadion angekommen {_}, stiegen alle Spieler aus.||war|sind|wurde|nachdem: Dann kommt hatte/war + Partizip. ankommen hat im Perfekt sein: angekommen war.||
+Bei der Weihnachtsfeier letzten Freitag {_} drei Kinder Gedichte vor.|(vorlesen)|lasen|las|lesen|Im Bericht steht das Präteritum. Mehrere (drei Kinder): lasen vor.|lesten
+Die Siegerinnen erhielten ihre Medaillen. {_} machten beide Mannschaften ein Foto.|(bevor, nachdem oder danach?)|Danach|Bevor|Nachdem|Nach danach kommt sofort das Verb: Danach machten beide Mannschaften ein Foto. Nach bevor und nachdem steht das Verb am Ende.||Anschließend;Daraufhin;Später;Dann
+Der Schulleiter eröffnete das Sommerfest, {_} der Chor zwei Lieder gesungen hatte.|(bevor, nachdem oder danach?)|nachdem|bevor|danach|nachdem: Was nach nachdem steht, ist schon fertig: gesungen hatte (hatte + Partizip).||als`},
+ {stage:83, kind:"order", hint:"Bericht: Welcher Satz ist richtig und in Berichtssprache?", data:`Zunächst begrüßten wir unsere Gäste.|Zunächst wir begrüßten unsere Gäste.|Zunächst wir begrüßte unsere Gäste.|Nach Zunächst kommt sofort das Verb. Mehrere (wir): begrüßten.
+Am Wettlauf nahmen dreißig Kinder teil.|Beim Wettlauf machte dreißig Kinder mit.|Beim Wettlauf machten dreißig Kinder mit.|Im Bericht: nahmen teil. Mehrere (dreißig Kinder): nahmen teil.
+Anschließend begann das Elfmeterschießen.|Anschließend begannen das Elfmeterschießen.|Anschließend das Elfmeterschießen begannen.|Einer (das Elfmeterschießen): begann. Nach Anschließend kommt sofort das Verb.
+Die Busfahrt dauerte drei Stunden.|Die Busfahrt dauerten echt lange.|Die Busfahrt dauerte echt lange.|Im Bericht stehen keine Wörter wie echt. Einer (die Busfahrt): dauerte.
+Zum Schluss erhielten wir unsere Urkunden.|Zum Schluss erhielt wir unsere Urkunden.|Zum Schluss wir erhielt unsere Urkunden.|Mehrere (wir): erhielten. Nach Zum Schluss kommt sofort das Verb.
+Letzten Freitag fand ein Theaterabend statt.|Letzten Freitag gaben es einen Theaterabend.|Letzten Freitag gab es einen Theaterabend.|Im Bericht: fand statt. Einer (ein Theaterabend): fand statt.
+Daraufhin rannten wir zu unseren Fans.|Daraufhin wir rannte zu unseren Fans.|Und dann wir rannten zu unseren Fans.|Der Satz beginnt mit Daraufhin. Dahinter kommt sofort das Verb: rannten. Mehrere (wir): rannten.
+Zudem stellten wir unser Projekt vor.|Zudem wir stellte unser Projekt vor.|Zudem wir stellten unser Projekt vor.|Nach Zudem kommt sofort das Verb. Mehrere (wir): stellten vor.
+Nach dem Abpfiff gingen wir in die Kabine.|Nach dem Abpfiff ging wir zum Glück in die Kabine.|Nach dem Abpfiff gingen wir zum Glück in die Kabine.|Im Bericht stehen keine Gefühle. Mehrere (wir): gingen.
+Danach räumten wir die Turnhalle auf.|Danach wir räumte die Turnhalle auf.|Und dann wir räumten die Turnhalle auf.|Der Satz beginnt mit Danach. Dahinter kommt sofort das Verb: räumten. Mehrere (wir): räumten auf.
+Um zwölf Uhr stand das Ergebnis fest.|Um zwölf Uhr waren das Ergebnis klar.|Um zwölf Uhr war das Ergebnis klar.|Im Bericht: stand fest. Einer (das Ergebnis): stand fest.
+Zunächst liefen beide Mannschaften ein.|Zunächst lief beide Mannschaften ein.|Zunächst beide Mannschaften lief ein.|Mehrere (beide Mannschaften): liefen ein. Nach Zunächst kommt sofort das Verb.
+Beim Schulkonzert sangen fünfzig Kinder.|Beim Schulkonzert sang mega viele Kinder.|Beim Schulkonzert sangen mega viele Kinder.|Im Bericht stehen keine Wörter wie mega. Mehrere (fünfzig Kinder): sangen.
+Im Endspiel siegte unsere Mannschaft.|Im Endspiel siegten unsere Mannschaft.|Im Endspiel siegten endlich unsere Mannschaft.|Einer (unsere Mannschaft): siegte.
+Daraufhin pfiff der Schiedsrichter ab.|Daraufhin der Schiedsrichter pfiff ab.|Daraufhin der Schiedsrichter pfiffen ab.|Nach Daraufhin kommt sofort das Verb. Einer (der Schiedsrichter): pfiff ab.
+Am Ende standen alle Zuschauer auf.|Am Ende stand alle Zuschauer auf.|Am Ende alle Zuschauer stand auf.|Mehrere (alle Zuschauer): standen auf. Nach Am Ende kommt sofort das Verb.`},
+ {stage:83, kind:"fehler", hint:"Fehlerjagd im Bericht: Tippe auf das falsche Wort oder auf das Wort, das nicht in einen Bericht passt.", data:`Vorgestern [findet] in der Aula ein Konzert der Schulband statt.|fand|fanden|findete|Im Bericht steht das Präteritum. Einer (ein Konzert): fand statt.|
+Letzten Sonntag [begrüßten] der Kapitän vor dem Anpfiff den Schiedsrichter.|begrüßte|begrüßt|begrüßen|Einer (der Kapitän): begrüßte.|grüßte
+Letzten Sommer nahm unsere Schule an einem Fußballturnier in München teil.|-|||Der Satz ist richtig. Einer (unsere Schule): nahm teil.
+Am Mittwoch [gab] auf dem Schulhof ein Flohmarkt statt.|fand|fanden|findet|Im Bericht: fand statt. Einer (ein Flohmarkt): fand statt.|
+Bei der Siegerehrung [kriegte] jedes Kind eine Urkunde.|erhielt|erhielten|erhaltete|Im Bericht: erhielt. Einer (jedes Kind): erhielt.|
+Gestern [nehmen] zwölf Mannschaften am Hallenturnier teil.|nahmen|nimmt|nahmten|Im Bericht steht das Präteritum. Mehrere (zwölf Mannschaften): nahmen teil.|
+Wir holten alle Bälle aus dem Keller, bevor das Training begann.|-|||Der Satz ist richtig. bevor: Was nach bevor steht, passiert später. Zuerst holten wir die Bälle.
+Nachdem die Kinder die Zelte aufgebaut [hatte], grillten alle am See.|hatten|sind|hat|nachdem: Das Aufbauen war schon fertig: aufgebaut hatten (hatte + Partizip). Mehrere (die Kinder): hatten.|
+Beim Turnier am Samstag [siegte] unsere beiden Mannschaften in ihren Spielen.|siegten|siegt|gesiegt|Mehrere (unsere beiden Mannschaften): siegten.|
+Am Montag las eine Autorin in unserer Bibliothek vor.|-|||Der Satz ist richtig. Einer (eine Autorin): las vor.
+Letzte Woche [beginnt] in der Schulbibliothek der Vorlesewettbewerb.|begann|begannen|beginnte|Im Bericht steht das Präteritum. Einer (der Vorlesewettbewerb): begann.|
+Letzten Montag [präsentierte] drei Gruppen ihre Plakate.|präsentierten|präsentiert|präsentieren|Mehrere (drei Gruppen): präsentierten.|`},
+ {stage:85, kind:"cloze", hint:"Welches Wort passt?", data:`Mein kleiner Bruder isst keinen Spinat. Spinat schmeckt {_} nicht.|(er)|ihm|ihn|er|schmecken + Dativ: Wem? ihm.
+Meine Oma wohnt in Nürnberg. Am Wochenende übernachte ich bei {_}.|(sie)|ihr|sie|ihre|bei + Dativ: bei ihr.|ihnen|
+Komm bitte mit! Ohne {_} macht das Spiel keinen Spaß.|(du)|dich|dir|du|ohne + Akkusativ: ohne dich.
+Die neue Mitschülerin kennt noch niemanden. In der Pause spiele ich mit {_}.|(sie)|ihr|sie|ihre|mit + Dativ: mit ihr.|ihnen|
+Felix hat eine neue Konsole. Heute Nachmittag gehe ich zu {_}.|(er)|ihm|ihn|er|zu + Dativ: zu ihm.||
+Frau Lehmann, die Aufgabe ist schwer. Darf ich {_} noch etwas fragen?|(Sie)|Sie|Ihnen|Ihr|fragen + Akkusativ: Wen? Sie.||
+Mein Cousin wohnt jetzt in Ingolstadt. Am Sonntag besuchen wir {_}.|(er)|ihn|ihm|er|besuchen + Akkusativ: Wen? ihn.
+Meine Cousins sind zum ersten Mal in München. Die Stadt gefällt {_} sehr.|(sie, mehrere)|ihnen|sie|ihre|gefallen + Dativ: Wem? ihnen.
+Meine Oma hört schlecht. Ich spreche laut, dann versteht sie {_} besser.|(ich)|mich|mir|ich|verstehen + Akkusativ: Wen? mich.|dir|
+Max spielt jetzt in einem anderen Verein. Am Samstag spielen wir gegen {_}.|(er)|ihn|ihm|er|gegen + Akkusativ: gegen ihn.||
+Frau Schneider, gehört dieser Schlüssel {_}?|(Sie)|Ihnen|Sie|Ihr|gehören + Dativ: Wem? Ihnen.
+Ich habe das Fenster nicht kaputt gemacht. Bitte glaub {_}!|(ich)|mir|mich|ich|glauben + Dativ: Wem? mir.||
+Deine Mama hat heute keine Zeit. Wir nehmen {_} zum Training mit.|(du)|dich|dir|du|mitnehmen + Akkusativ: Wen? dich.
+Herr Maier, wir danken {_} für die tolle Führung.|(Sie)|Ihnen|Sie|Ihr|danken + Dativ: Wem? Ihnen.
+Unser Kapitän hat heute Geburtstag. Wir haben eine Karte für {_} gebastelt.|(er)|ihn|ihm|er|für + Akkusativ: für ihn.
+Papa, kannst du {_} nach dem Training abholen?|(ich)|mich|mir|ich|abholen + Akkusativ: Wen? mich.|dir
+Tims Opa erzählt lustige Geschichten. Wir hören {_} gern zu.|(er)|ihm|ihn|er|zuhören + Dativ: Wem? ihm.
+Meine Cousine ist ein Jahr in Kanada. Wir denken jeden Tag an {_}.|(sie)|sie|ihr|ihnen|denken an + Akkusativ: an sie.|ihre|
+Opa, ist die Postkarte aus Italien von {_}?|(du)|dir|dich|du|von + Dativ: von dir.|sich|
+Unsere Torhüterin hat drei Elfmeter gehalten. Die Fans singen ein Lied für {_}.|(sie)|sie|ihr|ihnen|für + Akkusativ: für sie.|ihre|
+Unsere neuen Nachbarn sind sehr nett. Am Samstag laden wir {_} zum Grillen ein.|(sie, mehrere)|sie|ihnen|ihre|einladen + Akkusativ: Wen? sie.||
+Lena probiert im Laden einen Pullover an. Der Pullover passt {_} perfekt.|(sie)|ihr|sie|ihnen|passen + Dativ: Wem? ihr.|ihre|
+Die Zwillinge haben mir eine Nachricht geschickt. Ich antworte {_} heute Abend.|(sie, mehrere)|ihnen|sie|ihre|antworten + Dativ: Wem? ihnen.
+Kinder, wo seid ihr? Papa sucht {_} schon überall.|(ihr)|euch|ihr|euer|suchen + Akkusativ: Wen? euch.
+Nach der Schule komme ich kurz zu {_}.|(du)|dir|dich|du|zu + Dativ: zu dir.|sich
+Jonas ist neu in unserer Klasse. Kennst du {_} schon?|(er)|ihn|ihm|er|kennen + Akkusativ: Wen? ihn.||`},
+ {stage:85, kind:"order", hint:"Welcher Satz ist richtig?", data:`Nach dem Spiel schicke ich dir das Video.|Nach dem Spiel schicke ich dich das Video.|Nach dem Spiel schicke ich das Video dich.|schicken: Zuerst steht die Person im Dativ (dir), dann die Sache (das Video).
+Du hast noch mein Lineal. Gib es mir zurück.|Du hast noch mein Lineal. Gib es mich zurück.|Du hast noch mein Lineal. Gib mich es zurück.|zurückgeben: Die Person steht im Dativ (mir). es steht vor mir.
+Ich weiß die Antwort nicht. Kannst du sie mir sagen?|Ich weiß die Antwort nicht. Kannst du mir sie sagen?|Ich weiß die Antwort nicht. Kannst du mich sie sagen?|sagen: Die Sache (sie) ist ein kleines Wort und steht vor der Person (mir).
+Meine Schwester mag Pferde. Zum Geburtstag schenke ich ihr einen Kalender.|Meine Schwester mag Pferde. Zum Geburtstag schenke ich sie einen Kalender.|Meine Schwester mag Pferde. Zum Geburtstag schenke ich einen Kalender sie.|schenken: Zuerst steht die Person im Dativ (ihr), dann die Sache (einen Kalender).
+Frau Krause, ich zeige Ihnen meine neue Katze.|Frau Krause, ich zeige Sie meine neue Katze.|Frau Krause, ich zeige meine neue Katze Sie.|zeigen: Zuerst steht die Person im Dativ (Ihnen), dann die Sache (meine neue Katze).
+Herr Roth, mein Heft ist fertig. Ich bringe es Ihnen.|Herr Roth, mein Heft ist fertig. Ich bringe Ihnen es.|Herr Roth, mein Heft ist fertig. Ich bringe Sie es.|Die Sache ist es: es steht vor dem Dativ: Ich bringe es Ihnen.
+Mein Opa hatte einen alten Lederball. Er hat ihn mir gegeben.|Mein Opa hatte einen alten Lederball. Er hat mir ihn gegeben.|Mein Opa hatte einen alten Lederball. Er hat mich ihn gegeben.|geben: Die Sache (ihn) ist ein kleines Wort und steht vor der Person (mir).
+Mama, kaufst du mir neue Fußballschuhe?|Mama, kaufst du mich neue Fußballschuhe?|Mama, kaufst du neue Fußballschuhe mich?|kaufen: Zuerst steht die Person im Dativ (mir), dann die Sache (neue Fußballschuhe).`},
+ {stage:85, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Mein Onkel hat mir eine Karte geschrieben. Ich antworte [ihn] morgen.|ihm|er|sein|antworten + Dativ: Wem? ihm.|
+Meine Schwester hat Fieber. Ich bringe ihr einen Tee.|-|||Der Satz ist richtig. bringen: Die Person steht im Dativ: Wem? ihr.
+Ben war heute nicht im Training. Hast du [ihm] in der Schule gesehen?|ihn|er|sein|sehen + Akkusativ: Wen? ihn.|Ben
+Unser Hund ist weggelaufen. Wir suchen ihn im ganzen Park.|-|||Der Satz ist richtig. suchen + Akkusativ: Wen? ihn.
+Liebe Frau Haas, ich helfe [Sie] gern beim Umzug.|Ihnen|Ihr|Ihre|helfen + Dativ: Wem? Ihnen.|
+Hast du das Geschenk von [mich] schon ausgepackt?|mir|ich|sich|von + Dativ: von mir.|
+Mein Bruder hat Hunger. Die Brezel ist für [ihm].|ihn|er|sein|für + Akkusativ: für ihn.|
+Meine Banknachbarin ist heute krank. Ohne [ihr] ist die Pause langweilig.|sie|ihre|ihnen|ohne + Akkusativ: ohne sie.|
+Noah hat im Finale zwei Tore geschossen. Alle gratulieren [ihn] nach dem Spiel.|ihm|er|sein|gratulieren + Dativ: Wem? ihm.|Noah
+Anna ist meine beste Freundin. Ich treffe sie jeden Samstag.|-|||Der Satz ist richtig. treffen + Akkusativ: Wen? sie.
+Max hat Geburtstag. Wir stehen um [ihm] herum und singen.|ihn|er|sein|um + Akkusativ: um ihn.|Max
+Paul hat heute gefehlt. Kannst du [ihn] die Hausaufgaben sagen?|ihm|er|sein|sagen: Die Person steht im Dativ: Wem? ihm.|Paul
+Ich bin gut in Mathe. Frag [mir] doch einfach!|mich|ich|sich|fragen + Akkusativ: Wen? mich.|
+Kennst du Tim? Seit Montag spielt [ihn] in unserer Mannschaft.|er|ihm|es|Wer spielt? Nominativ: er.|Tim
+Die Spieler sind müde. Der Trainer gibt ihnen eine Pause.|-|||Der Satz ist richtig. geben: Die Person steht im Dativ: Wem? ihnen.
+Wo bleibst du? Die ganze Mannschaft wartet auf [dir].|dich|du|dein|warten auf + Akkusativ: auf dich.|
+Die Gäste kommen gleich. Mama zeigt [sie] den Garten.|ihnen|ihre|ihren|zeigen: Die Person steht im Dativ: Wem? ihnen.|
+Sehr geehrter Herr Lindner, wir möchten [Ihnen] zu unserem Sommerfest einladen.|Sie|Ihr|Ihre|einladen + Akkusativ: Wen? Sie.|`},
+ {stage:86, kind:"cloze", hint:"Welches Wort passt?", data:`Mit dem {_} Schläger spielt Ida viel besser.|(alt)|alten|alte|alter|Adjektiv nach dem (Dativ): -en: mit dem alten Schläger.
+Für das Turnier brauchen wir noch {_} Torwart.|(ein Torwart, m.)|einen|einem|ein|brauchen + Akkusativ: Torwart ist der, also einen Torwart.
+Der schwarze Rucksack gehört {_} Trainerin.|(die Trainerin)|der|die|den|gehören + Dativ: Trainerin ist die, also der Trainerin.
+Beim Bäcker gebe ich {_} Verkäufer fünf Euro.|(der Verkäufer)|dem|den|der|geben: Wem? Dativ. Verkäufer ist der, also dem Verkäufer.
+Nach der Pause kommt {_} Trainer wieder auf den Platz.|(Trainer)|der|den|dem|Nominativ (Wer? Was?): Trainer ist der, also der Trainer.||ein;mein;dein;sein;ihr;unser;euer;kein;dieser
+Morgen früh holt uns ein {_} Bus ab.|(groß)|großer|große|großen|Adjektiv nach ein (Nominativ): Bus ist der, also ein großer Bus.
+Seit {_} Monat spielt Can im Verein.|(ein Monat, m.)|einem|einen|ein|seit + Dativ: Monat ist der, also seit einem Monat.
+Ohne {_} Helm darf Noah nicht Rad fahren.|(sein Helm, m.)|seinen|seinem|sein|ohne + Akkusativ: Helm ist der, also ohne seinen Helm.||den;einen;meinen;deinen;ihren;unseren;euren;diesen
+Für das Training braucht Jakob ein {_} Handtuch.|(groß)|großes|großer|großen|Adjektiv nach ein im Akkusativ: Handtuch ist das, also ein großes Handtuch.
+Nach dem Spiel spricht der Trainer mit {_}.|(die Spieler)|den Spielern|die Spieler|den Spieler|mit + Dativ. In der Mehrzahl: den + n am Nomen: mit den Spielern.||seinen Spielern
+Das {_} Trikot passt mir leider nicht.|(gelb)|gelbe|gelben|gelbes|Adjektiv nach das: -e: das gelbe Trikot.
+Seit {_} Unfall fährt Opa nicht mehr Auto.|(der Unfall)|dem|den|der|seit + Dativ: Unfall ist der, also seit dem Unfall.
+Alle Spieler stehen im Kreis um {_} Kapitän.|(der Kapitän)|den|dem|der|um + Akkusativ: Kapitän ist der, also um den Kapitän.
+In unserer Schule gibt es leider {_} Kiosk.|(kein Kiosk, m.)|keinen|keinem|kein|es gibt + Akkusativ: Kiosk ist der, also keinen Kiosk.
+Die {_} Schuhe sind schon wieder schmutzig.|(weiß)|weißen|weiße|weißer|Adjektiv nach die (Mehrzahl): -en: die weißen Schuhe.
+In der letzten Minute gab es noch {_} Elfmeter.|(ein Elfmeter, m.)|einen|ein|einem|es gibt + Akkusativ: Elfmeter ist der, also einen Elfmeter.||keinen;den
+Beim Ausflug hören alle {_} Försterin genau zu.|(die Försterin)|der|die|den|zuhören + Dativ (Wem?): Försterin ist die, also der Försterin.
+Paula telefoniert gerade mit {_} Freundin aus Köln.|(eine Freundin)|einer|eine|einem|mit + Dativ: Freundin ist die, also mit einer Freundin.
+Jetzt beginnt eine {_} Woche mit drei Tests.|(schwer)|schwere|schweren|schwerer|Adjektiv nach ein (Nominativ): Woche ist die, also eine schwere Woche.
+Kannst du {_} Hausmeister da hinten sehen?|(der Hausmeister)|den|dem|der|sehen + Akkusativ: Hausmeister ist der, also den Hausmeister.
+Mit einem {_} Kopfball schoss Ella das zweite Tor.|(schön)|schönen|schöner|schönem|Adjektiv nach einem (Dativ): -en: mit einem schönen Kopfball.
+Clara holt ihre Fußballschuhe aus {_} Schrank.|(der Schrank)|dem|den|der|aus + Dativ: Schrank ist der, also aus dem Schrank.
+Das war ein {_} Spiel gegen Augsburg!|(spannend)|spannendes|spannende|spannenden|Adjektiv nach ein (Nominativ): Spiel ist das, also ein spannendes Spiel.
+Beim Tischtennis verliere ich fast immer gegen {_} Vater.|(mein Vater)|meinen|meinem|mein|gegen + Akkusativ: Vater ist der, also gegen meinen Vater.||den;einen;deinen;seinen;ihren;unseren;euren;diesen
+Zum Geburtstag schenkt Oma meinem Bruder {_} Fußball.|(ein Fußball, m.)|einen|einem|ein|schenken: Was? Akkusativ. Fußball ist der, also einen Fußball.
+Zum Geburtstag bekommt Jan ein Trikot von {_}.|(seine Brüder)|seinen Brüdern|seine Brüder|seinen Brüder|von + Dativ. In der Mehrzahl: seinen + n am Nomen: von seinen Brüdern.||den Brüdern
+Am Wochenende helfe ich {_} Opa im Garten.|(mein Opa)|meinem|meinen|mein|helfen + Dativ: Opa ist der, also meinem Opa.||dem;einem;deinem;seinem;ihrem;unserem;eurem;diesem
+Im Garten sehe ich einen {_} Vogel.|(klein)|kleinen|kleiner|kleine|Adjektiv nach einen (Akkusativ): -en: einen kleinen Vogel.
+Der {_} Trainer ist sehr streng.|(neu)|neue|neuen|neuer|Adjektiv nach der: -e: der neue Trainer.
+Kurz nach {_} Anpfiff fiel das erste Tor.|(der Anpfiff)|dem|den|der|nach + Dativ: Anpfiff ist der, also nach dem Anpfiff.
+Am Abend geht Papa leise durch {_} Flur.|(der Flur)|den|dem|der|durch + Akkusativ: Flur ist der, also durch den Flur.
+Wir sammeln Geld für {_} Ausflug.|(der Ausflug)|den|dem|der|für + Akkusativ: Ausflug ist der, also für den Ausflug.
+In der Pause redet Elif mit der {_} Schülerin aus Polen.|(neu)|neuen|neue|neuer|Adjektiv nach der (Dativ): -en: mit der neuen Schülerin.
+Nach dem Schulfest danken wir {_} Eltern für die Hilfe.|(die Eltern)|den|die|dem|danken + Dativ. Eltern ist Mehrzahl, also den Eltern.`},
+ {stage:86, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Unsere Familie hat jetzt [ein] Hund.|einen|eine|einem|haben + Akkusativ: Hund ist der, also einen Hund.|den;keinen;unseren;meinen;deinen;seinen;ihren;euren;diesen
+Ole spielt am liebsten mit seinem Bruder Fußball.|-|||Der Satz ist richtig. mit + Dativ: Bruder ist der, also mit seinem Bruder.
+Am Samstag fahre ich mit [meinen] Vater zum Spiel.|meinem|meiner|mein|mit + Dativ: Vater ist der, also mit meinem Vater.|dem;einem;deinem;seinem;ihrem;unserem;eurem;diesem
+Kennst du Emil? Sein Vater ist [unsere] Trainer.|unser|unseren|unserem|Nach sein: Nominativ. Trainer ist der, also unser Trainer.|der;ein;mein;dein;sein;ihr;euer;kein;dieser
+Mit dem [neue] Fahrrad bin ich viel schneller beim Training.|neuen|neues|neuer|Adjektiv nach dem (Dativ): -en: mit dem neuen Fahrrad.|
+Am Nachmittag hilft Oma den [Kinder] bei den Hausaufgaben.|Kindern|Kind|Kinden|helfen + Dativ. In der Mehrzahl: den + n am Nomen: den Kindern.|
+Ohne meinen Schlüssel komme ich nicht ins Haus.|-|||Der Satz ist richtig. ohne + Akkusativ: ohne meinen Schlüssel.
+Sara lernt für Deutsch ein [langer] Gedicht.|langes|langen|lange|Adjektiv nach ein im Akkusativ: Gedicht ist das, also ein langes Gedicht.|
+Das Trikot habe ich von [eine] Nachbarin bekommen.|einer|einem|einen|von + Dativ: Nachbarin ist die, also von einer Nachbarin.|der;meiner;deiner;seiner;ihrer;unserer;eurer;keiner;dieser
+Seit dem Turnier trainieren wir zweimal pro Woche.|-|||Der Satz ist richtig. seit + Dativ: seit dem Turnier.
+Nächste Woche findet bei uns ein [kleiner] Fest statt.|kleines|kleine|kleinen|Adjektiv nach ein (Nominativ): Fest ist das, also ein kleines Fest.|
+Papa kauft einen Rasenmäher für [der] Garten.|den|dem|die|für + Akkusativ: Garten ist der, also für den Garten.|unseren;seinen;einen;meinen;deinen;ihren;euren;keinen;diesen
+Am Abend bringt Ole die Katze zu [seine] Tante.|seiner|seinem|seinen|zu + Dativ: Tante ist die, also zu seiner Tante.|der;einer;meiner;deiner;ihrer;unserer;eurer;keiner;dieser
+Mats feiert seinen Geburtstag mit [seine] Freunden im Kletterpark.|seinen|seinem|seiner|mit + Dativ. In der Mehrzahl: seinen + n am Nomen: mit seinen Freunden.|den;meinen;deinen;ihren;unseren;euren;keinen;diesen`},
+ {stage:86, kind:"order", hint:"Artikel: Welcher Satz ist richtig?", data:`Nach dem Training kam eine Nachricht von der Trainerin.|Nach dem Training kam eine Nachricht von der die Trainerin.|Nach den Training kam eine Nachricht von der die Trainerin.|nach und von + Dativ: nach dem Training, von der Trainerin. Vor dem Nomen steht nur ein Artikel.
+In der Pause spielt Emil mit den anderen Kindern.|In der Pause spielt Emil mit den anderen Kinder.|In der Pause spielt Emil mit den die anderen Kinder.|mit + Dativ. In der Mehrzahl: den + n am Nomen: mit den anderen Kindern. Vor dem Nomen steht nur ein Artikel.
+Zur Halbzeit spricht unser Kapitän lange mit dem Schiedsrichter.|Zur Halbzeit spricht unser Kapitän lange mit den dem Schiedsrichter.|Zur Halbzeit spricht unser Kapitän lange mit den Schiedsrichter.|mit + Dativ: mit dem Schiedsrichter. Vor dem Nomen steht nur ein Artikel.
+Für die Wanderung braucht jedes Kind eine Trinkflasche.|Für die Wanderung braucht jedes Kind eine einen Trinkflasche.|Für der Wanderung braucht jedes Kind eine einen Trinkflasche.|für + Akkusativ: für die Wanderung. Trinkflasche ist die, also eine Trinkflasche. Vor dem Nomen steht nur ein Artikel.
+Karim holt die Wasserflaschen aus dem Auto.|Karim holt die Wasserflaschen aus das Auto.|Karim holt die Wasserflaschen aus das dem Auto.|aus + Dativ: aus dem Auto. Vor dem Nomen steht nur ein Artikel.`},
+ {stage:87, kind:"cloze", hint:"Wo oder wohin? Welches Wort passt?", data:`Nach dem Spiel wirft Mama die schmutzigen Trikots in {_} Wäschekorb.|(der Wäschekorb)|den|dem|der|Wohin? werfen + Akkusativ: in den Wäschekorb.
+Beim Spiel {_} unser Ersatztorwart immer auf der Bank.|(sitzen oder setzen)|sitzt|setzt|sitzen|Wo? sitzen + Dativ: auf der Bank. Der Ersatztorwart bleibt da, also sitzt.|setzen|saß
+Meine Trinkflasche steht hinter {_} Tor.||dem|den|das|Wo? stehen + Dativ: hinter dem Tor.||einem;meinem;deinem;seinem;ihrem;unserem;eurem;diesem
+Lena setzt ihre kleine Schwester auf {_} Schaukel.||die|der|den|Wohin? setzen + Akkusativ: auf die Schaukel.||eine;meine;deine;seine;ihre;unsere;eure;diese
+{_} wart ihr in den Osterferien? An der Ostsee.||Wo|Woher|Wohin|Die Antwort ist an der Ostsee (Dativ). Wo? Dann Dativ: Wo wart ihr?
+Wohin fährst du nach dem Training? {_} meiner Cousine.||Zu|Bei|Nach|Wohin? Zu Personen: zu + Dativ: zu meiner Cousine.
+Mein Onkel arbeitet seit einem Jahr {_} Österreich.||in|nach|zu|Wo? Länder ohne Artikel: in Österreich.
+Unsere Sporttaschen liegen unter {_} Bank.||der|die|den|Wo? liegen + Dativ: unter der Bank.||einer;meiner;deiner;seiner;ihrer;unserer;eurer;dieser
+Ich lege meine nassen Handschuhe auf {_} Heizkörper.|(der Heizkörper)|den|dem|der|Wohin? legen + Akkusativ: auf den Heizkörper.
+Mein Bruder ist krank. Er bleibt heute {_}.||zu Hause|nach Hause|bei Hause|Wo? zu Hause. Wohin? nach Hause.||zuhause;zu Haus;daheim;im Bett
+Kannst du zwei Flaschen Apfelsaft aus {_} Keller holen?|(der Keller)|dem|den|der|Woher? aus + Dativ: aus dem Keller.
+Nach der Schule werfe ich meine Schultasche {_} Zimmer.||ins|im|in|Wohin? werfen + Akkusativ: in das Zimmer = ins Zimmer.||in das;in mein
+Mein Zahn tut weh. Mama bringt mich nachher {_} Zahnarzt.||zum|beim|vom|Wohin? zu + Dativ, wie zum Arzt: zum Zahnarzt.||zu dem;zu einem;zu meinem;zu deinem;zu seinem;zu ihrem;zu unserem;zu eurem
+Jetzt {_} unser Torwart ganz allein im Strafraum.|(stehen oder stellen)|steht|stellt|stehen|Wo? stehen + Dativ: im Strafraum. Der Torwart bleibt da, also steht.|stellen
+Papa stellt eine Stehlampe zwischen {_} beiden Fenster.||die|den|der|Wohin? stellen + Akkusativ, Mehrzahl: zwischen die beiden Fenster.||meine;deine;seine;ihre;unsere;eure;diese
+Wohin fahrt ihr in den Sommerferien? In {_} Türkei.|(Türkei, f.)|die|der|den|Manche Länder haben einen Artikel. Wohin? in + Akkusativ: in die Türkei.
+Unser Hund sitzt gern unter {_} Küchentisch.|(der Küchentisch)|dem|den|der|Wo? sitzen + Dativ: unter dem Küchentisch.
+Frau Weber setzt den neuen Schüler neben {_} Klassensprecher.|(der Klassensprecher)|den|dem|der|Wohin? setzen + Akkusativ: neben den Klassensprecher.
+{_} bringt Papa die leeren Flaschen? Zum Supermarkt.||Wohin|Wo|Woher|Die Antwort ist zum Supermarkt. Wohin? zu + Dativ: Wohin bringt Papa die Flaschen?
+In den Ferien bleibe ich eine Woche {_} meiner Tante.||bei|zu|nach|Wo? bei + Dativ bei Personen: bei meiner Tante.
+Oma stellt die Getränke für die Party in {_} Küche.||die|der|den|Wohin? stellen + Akkusativ: in die Küche.||eine;meine;deine;seine;ihre;unsere;eure;diese
+Jeden Abend {_} ich meine Uhr auf den Nachttisch.|(liegen oder legen)|lege|liege|legt|Wohin? legen + Akkusativ: auf den Nachttisch. Ich mache etwas, also lege.|liegt|legte
+Der Ball liegt genau auf {_} Linie.||der|die|den|Wo? liegen + Dativ: auf der Linie.||einer;dieser;meiner;deiner;seiner;ihrer;unserer;eurer
+Dein Freund steht an {_} Tür und wartet auf dich.||der|die|den|Wo? stehen + Dativ: an der Tür.||einer;meiner;deiner;seiner;ihrer;unserer;eurer;dieser
+Woher hast du die neuen Fußballschuhe? {_} meinem Onkel.||Von|Aus|Zu|Woher? Bei Personen von + Dativ: von meinem Onkel.
+In den Pfingstferien fliegt unsere Familie {_} Portugal.||nach|in|zu|Wohin? Länder ohne Artikel: nach Portugal.
+{_} liegt mein Trikot? Auf dem Stuhl in deinem Zimmer.||Wo|Wohin|Woher|Die Antwort ist auf dem Stuhl (Dativ). Wo? Dann Dativ: Wo liegt mein Trikot?
+Wir legen die Geschenke auf {_} Schrank.|(der Schrank)|den|dem|der|Wohin? legen + Akkusativ: auf den Schrank.
+Gestern {_} meine Mutter einen Teller Plätzchen auf den Tisch.|(stehen oder stellen)|stellte|stand|stellten|Wohin? stellen + Akkusativ: auf den Tisch. Gestern ist vorbei, also Präteritum: stellte.|standen
+{_} kommt der Lärm? Aus der Wohnung über uns.||Woher|Wo|Wohin|Die Antwort ist aus der Wohnung. Woher? aus + Dativ: Woher kommt der Lärm?
+Unser Ball liegt im Hof zwischen {_} Mülltonnen.||den|die|der|Wo? liegen + Dativ, Mehrzahl: zwischen den Mülltonnen.||zwei;beiden;meinen;deinen;seinen;ihren;unseren;euren;diesen
+Auf der Klassenfahrt stellen wir unsere Schuhe vor {_} Zelt.||das|dem|den|Wohin? stellen + Akkusativ: vor das Zelt.||ein;mein;dein;sein;ihr;unser;euer;dieses
+Ein Zettel mit den Trainingszeiten hängt {_} Kühlschrank.||am|ans|an|Wo? hängen + Dativ: an dem Kühlschrank = am Kühlschrank.||an dem;an unserem;an einem;an eurem;an meinem;über dem;überm;neben dem;unter dem;unterm;vor dem;vorm;hinter dem;hinterm
+Unsere Nachbarn sind gerade im Urlaub in {_} Slowakei.|(Slowakei, f.)|der|die|den|Manche Länder haben einen Artikel. Wo? in + Dativ: in der Slowakei.
+Die Großeltern von Emre kommen aus {_} Türkei.|(Türkei, f.)|der|die|dem|Woher? aus + Dativ. Manche Länder haben einen Artikel: aus der Türkei.
+Papa stellt den Weihnachtsbaum neben {_} Sessel.|(der Sessel)|den|dem|der|Wohin? stellen + Akkusativ: neben den Sessel.
+Mama sitzt gerade {_} Friseur. Sie ruft dich später an.||beim|zum|vom|Wo? bei + Dativ, wie beim Arzt: beim Friseur.||bei dem;bei einem;bei ihrem;bei meinem;bei deinem;bei seinem;bei unserem;bei eurem
+Das Foto von unserer Mannschaft hängt über {_} Schreibtisch.|(der Schreibtisch)|dem|den|der|Wo? hängen + Dativ: über dem Schreibtisch.
+Woher kommt eure neue Trainerin? {_} Hamburg. Dort ist sie geboren.||Aus|In|Zu|Woher? aus + Dativ: aus Hamburg.
+Letzten Samstag {_} sich die ganze Mannschaft nach dem Spiel auf den Rasen.|(sitzen oder setzen)|setzte|saß|sitzte|Wohin? setzen + Akkusativ: auf den Rasen. Letzten Samstag ist vorbei, also Präteritum: setzte.|saßen`},
+ {stage:87, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Mein Bruder stellt sein Fahrrad hinter [dem] Gartenhaus.|das|den|die|Wohin? stellen + Akkusativ: hinter das Gartenhaus.|ein;mein;dein;sein;ihr;unser;euer;dieses
+Nach dem Turnier fahren wir mit dem Zug nach Hause.|-|||Der Satz ist richtig. Wohin? nach Hause.
+Die Fußballschuhe stehen noch vor [die] Haustür.|der|dem|den|Wo? stehen + Dativ: vor der Haustür.|einer;meiner;deiner;seiner;ihrer;unserer;eurer;dieser
+Schau mal! Dein Schlüssel [legt] unter dem Kissen.|liegt|liegen|lagen|Wo? liegen + Dativ: unter dem Kissen. Der Schlüssel bleibt da, also liegt.|ist
+Wohin fahrt ihr am Freitag? [Zu] Nürnberg.|Nach|In|Bei|Wohin? Städte ohne Artikel: nach Nürnberg.|
+Meine Sportschuhe sind noch in [die] Schule.|der|den|dem|Wo? sein + Dativ: in der Schule.|einer;meiner;deiner;unserer;eurer;dieser
+Wo seid ihr am Wochenende? [In] unseren Großeltern.|Bei|Zu|Von|Wo? bei + Dativ bei Personen: bei unseren Großeltern.|
+Unser Pokal steht jetzt in einem Schrank vor dem Lehrerzimmer.|-|||Der Satz ist richtig. Wo? stehen + Dativ: in einem Schrank, vor dem Lehrerzimmer.
+Ich lege den Ersatzschlüssel unter [dem] Blumentopf.|den|der|die|Wohin? legen + Akkusativ: unter den Blumentopf.|einen;meinen;deinen;seinen;ihren;unseren;euren;diesen
+Papa [liegt] die Zeitung jeden Morgen neben seinen Teller.|legt|lege|lagen|Wohin? legen + Akkusativ: neben seinen Teller. Papa macht etwas, also legt.|legte
+Deine Mütze liegt noch auf [das] Regal im Flur.|dem|den|der|Wo? liegen + Dativ: auf dem Regal.|einem;meinem;deinem;unserem;eurem;diesem
+Ich setze mich in der Pause immer auf die Treppe vor der Turnhalle.|-|||Der Satz ist richtig. Wohin? setzen + Akkusativ: auf die Treppe. Wo? vor der Turnhalle (Dativ).
+Mein Cousin zieht nächsten Monat [zu] Köln.|nach|in|bei|Wohin? Städte ohne Artikel: nach Köln.|`},
+ {stage:93, kind:"cloze", hint:"das oder dass? Welches Wort passt?", data:`Ich trage das Trikot, {_} mein Onkel aus Spanien mitgebracht hat.||das|dass|der|das steht für das Nomen das Trikot. Probe: welches passt, also das.||welches
+Der Schiedsrichter hat gesagt, {_} das Tor nicht zählt.||dass|das|die|Nach sagen verbindet dass zwei Sätze, und das Verb steht am Ende: dass.||warum
+Wir haben so viel gelacht, {_} uns der Bauch wehgetan hat.||dass|das|was|Nach so viel verbindet dass zwei Sätze, und das Verb steht am Ende: dass.|
+Mein Schlüssel ist weg. Ich glaube, {_} war mein kleiner Bruder.||das|dass|was|Gleich danach kommt das Verb (war): das. Probe: es passt.||es;dies
+In der Pause merkte Ella, {_} ihr Pausenbrot noch zu Hause lag.||dass|das|was|Nach merken verbindet dass zwei Sätze, und das Verb steht am Ende: dass.||warum
+Wo ist das Ladekabel, {_} gestern noch auf dem Schreibtisch lag?||das|dass|die|das steht für das Nomen das Ladekabel. Probe: welches passt, also das.||welches
+Kannst du mir bitte {_} blaue Lineal geben?||das|dass|was|das ist hier der Artikel vor dem Nomen Lineal: das.||dieses
+Meine Tante denkt immer noch, {_} ich in die vierte Klasse gehe.||dass|das|was|dass verbindet zwei Sätze, und das Verb steht am Ende: dass.|
+Das Turnier, {_} unsere Schule jedes Jahr organisiert, beginnt am Freitag.||das|dass|die|das steht für das Nomen das Turnier. Probe: welches passt, also das.||welches
+Ich hoffe, {_} unser Torwart am Samstag wieder fit ist.||dass|das|der|Nach hoffen verbindet dass zwei Sätze, und das Verb steht am Ende: dass.|
+Unsere Lehrerin weiß, {_} Ben und Tim Zwillinge sind.||dass|das|was|Nach wissen verbindet dass zwei Sätze, und das Verb steht am Ende: dass.||ob;warum
+Mein Bruder hat mir beim Aufräumen geholfen. {_} war echt nett von ihm.||Das|Dass|Was|Gleich danach kommt das Verb (war): Das. Probe: Es passt.||Es;Dies
+Auf der Klassenfahrt bekommen wir das Zimmer, {_} direkt am See liegt.||das|dass|der|das steht für das Nomen das Zimmer. Probe: welches passt, also das.||welches
+Paula glaubt, {_} ihre Mannschaft das Turnier gewinnt.||dass|das|die|Nach glauben verbindet dass zwei Sätze, und das Verb steht am Ende: dass.|
+Beim Elternabend geht es darum, {_} wir im Mai ins Schullandheim fahren.||dass|das|was|Nach „Es geht darum“ verbindet dass zwei Sätze, und das Verb steht am Ende: dass.||ob;warum
+Unser Training fällt morgen aus. Ich finde, {_} ist schade.||das|dass|was|Gleich danach kommt das Verb (ist): das. Probe: es passt.||es;dies
+Mama sah sofort, {_} meine Hose voller Schlamm war.||dass|das|was|Nach sehen verbindet dass zwei Sätze, und das Verb steht am Ende: dass.||warum;ob
+Ich habe {_} letzte Kapitel noch nicht gelesen.||das|dass|was|das ist hier der Artikel vor dem Nomen Kapitel: das.||dieses
+Der Trainer hat versprochen, {_} wir nach dem Training Pizza essen.||dass|das|der|dass verbindet zwei Sätze, und das Verb steht am Ende: dass.|
+Wir haben verloren, aber die Hauptsache ist, {_} niemand verletzt ist.||dass|das|die|dass verbindet zwei Sätze, und das Verb steht am Ende: dass.|
+Das Puzzle, {_} ich zu Weihnachten bekommen habe, hat tausend Teile.||das|dass|die|das steht für das Nomen das Puzzle. Probe: welches passt, also das.||welches
+Mein Freund kann den Ball zwanzigmal hochhalten. Ich weiß, {_} ist nicht leicht.||das|dass|was|Gleich danach kommt das Verb (ist): das. Probe: es passt.||es;dies
+Mein Schulrucksack war gestern so schwer, {_} ich ihn kaum tragen konnte.||dass|was|das|Nach so schwer verbindet dass zwei Sätze, und das Verb steht am Ende: dass.|
+Wir haben ein Känguru gesehen, {_} ein Baby im Beutel hatte.||das|dass|die|das steht für das Nomen das Känguru. Probe: welches passt, also das.||welches
+Ich bin ganz sicher, {_} unser Bus heute später kommt.||dass|das|was|dass verbindet zwei Sätze, und das Verb steht am Ende: dass.|
+Tom hat Angst, {_} er morgen beim Elfmeterschießen danebenschießt.||dass|das|was|dass verbindet zwei Sätze, und das Verb steht am Ende: dass.|`},
+ {stage:93, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Ich glaube, [das] unsere Mannschaft das Finale erreicht.|dass|die|der|Nach glauben verbindet dass zwei Sätze, und das Verb steht am Ende: dass.|
+Unser Torwart hat drei Elfmeter gehalten. Ich denke, [dass] ist ein Rekord.|das|der|die|Gleich danach kommt das Verb (ist): das. Probe: es passt.|es;dies
+Wir hoffen alle, [das] Frau Krause bald wieder gesund ist.|dass|was|der|Nach hoffen verbindet dass zwei Sätze, und das Verb steht am Ende: dass.|
+Unsere Trainerin hat gesagt, dass das Training morgen später anfängt.|-|||Der Satz ist richtig. Nach sagen verbindet dass zwei Sätze, und das Verb steht am Ende.
+Das Zelt, [dass] wir auf der Klassenfahrt hatten, war total nass.|das|der|die|das steht für das Nomen das Zelt. Probe: welches passt, also das.|welches
+Plötzlich merkte ich, [das] das Licht in der Turnhalle noch brannte.|dass|was|die|Nach merken verbindet dass zwei Sätze, und das Verb steht am Ende: dass.|warum
+Ich wusste schon, [das] die neue Schülerin Mila heißt.|dass|die|der|Nach wissen verbindet dass zwei Sätze, und das Verb steht am Ende: dass.|ob;warum
+Ich vermisse das Brot, [dass] meine Oma immer backt.|das|der|die|das steht für das Nomen das Brot. Probe: welches passt, also das.|welches
+Hast du das Video gesehen, [dass] Max gestern geschickt hat?|das|der|die|das steht für das Nomen das Video. Probe: welches passt, also das.|welches
+Kim ist sicher, dass sie den Bus noch schafft.|-|||Der Satz ist richtig. dass verbindet zwei Sätze, und das Verb steht am Ende.
+Das Handy, das ich auf dem Sportplatz gefunden habe, gehört Frau Lang.|-|||Der Satz ist richtig. das steht für das Nomen das Handy. Probe: welches passt.
+Unser Nachbar denkt, [das] wir das Fenster mit dem Ball getroffen haben.|dass|was|die|dass verbindet zwei Sätze, und das Verb steht am Ende: dass.|
+Tim hat aus Versehen das Wasserglas umgeworfen. Er sagt, [dass] war keine Absicht.|das|der|die|Gleich danach kommt das Verb (war): das. Probe: es passt.|es;dies
+Ich esse am liebsten das Eis, [dass] nach Kaugummi schmeckt.|das|der|die|das steht für das Nomen das Eis. Probe: welches passt, also das.|welches`},
  // Joyce Teil 1 (Mike 2026-12-17): Stufe = 95 + Nummer ihrer Themenliste (Joyce ab 96); keine Saetze und Fehlschreibungen von Joyce (Mike: „Ja, gilt auch“)
  {stage:96, kind:"cloze", hint:"Präposition und Fall: Welches Wort passt?", data:`Herr Wagner stellt den Beamer nach der Stunde in {_} Schrank im Lehrerzimmer.||den|dem|der|Wohin? Akkusativ: in den Schrank.||meinen;deinen;seinen;ihren;unseren;euren;einen;diesen
 In den Pfingstferien verbringt Selin eine Woche bei {_} Großmutter in Passau.||ihrer|ihre|ihren|Bei + Dativ: bei ihrer Großmutter.||der;einer;meiner;deiner;seiner;unserer;eurer

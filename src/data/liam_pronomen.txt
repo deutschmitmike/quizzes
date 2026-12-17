@@ -1,0 +1,26 @@
+Mein kleiner Bruder isst keinen Spinat. Spinat schmeckt {_} nicht.|(er)|ihm|ihn|er|schmecken + Dativ: Wem? ihm.
+Meine Oma wohnt in Nürnberg. Am Wochenende übernachte ich bei {_}.|(sie)|ihr|sie|ihre|bei + Dativ: bei ihr.|ihnen|
+Komm bitte mit! Ohne {_} macht das Spiel keinen Spaß.|(du)|dich|dir|du|ohne + Akkusativ: ohne dich.
+Die neue Mitschülerin kennt noch niemanden. In der Pause spiele ich mit {_}.|(sie)|ihr|sie|ihre|mit + Dativ: mit ihr.|ihnen|
+Felix hat eine neue Konsole. Heute Nachmittag gehe ich zu {_}.|(er)|ihm|ihn|er|zu + Dativ: zu ihm.||
+Frau Lehmann, die Aufgabe ist schwer. Darf ich {_} noch etwas fragen?|(Sie)|Sie|Ihnen|Ihr|fragen + Akkusativ: Wen? Sie.||
+Mein Cousin wohnt jetzt in Ingolstadt. Am Sonntag besuchen wir {_}.|(er)|ihn|ihm|er|besuchen + Akkusativ: Wen? ihn.
+Meine Cousins sind zum ersten Mal in München. Die Stadt gefällt {_} sehr.|(sie, mehrere)|ihnen|sie|ihre|gefallen + Dativ: Wem? ihnen.
+Meine Oma hört schlecht. Ich spreche laut, dann versteht sie {_} besser.|(ich)|mich|mir|ich|verstehen + Akkusativ: Wen? mich.|dir|
+Max spielt jetzt in einem anderen Verein. Am Samstag spielen wir gegen {_}.|(er)|ihn|ihm|er|gegen + Akkusativ: gegen ihn.||
+Frau Schneider, gehört dieser Schlüssel {_}?|(Sie)|Ihnen|Sie|Ihr|gehören + Dativ: Wem? Ihnen.
+Ich habe das Fenster nicht kaputt gemacht. Bitte glaub {_}!|(ich)|mir|mich|ich|glauben + Dativ: Wem? mir.||
+Deine Mama hat heute keine Zeit. Wir nehmen {_} zum Training mit.|(du)|dich|dir|du|mitnehmen + Akkusativ: Wen? dich.
+Herr Maier, wir danken {_} für die tolle Führung.|(Sie)|Ihnen|Sie|Ihr|danken + Dativ: Wem? Ihnen.
+Unser Kapitän hat heute Geburtstag. Wir haben eine Karte für {_} gebastelt.|(er)|ihn|ihm|er|für + Akkusativ: für ihn.
+Papa, kannst du {_} nach dem Training abholen?|(ich)|mich|mir|ich|abholen + Akkusativ: Wen? mich.|dir
+Tims Opa erzählt lustige Geschichten. Wir hören {_} gern zu.|(er)|ihm|ihn|er|zuhören + Dativ: Wem? ihm.
+Meine Cousine ist ein Jahr in Kanada. Wir denken jeden Tag an {_}.|(sie)|sie|ihr|ihnen|denken an + Akkusativ: an sie.|ihre|
+Opa, ist die Postkarte aus Italien von {_}?|(du)|dir|dich|du|von + Dativ: von dir.|sich|
+Unsere Torhüterin hat drei Elfmeter gehalten. Die Fans singen ein Lied für {_}.|(sie)|sie|ihr|ihnen|für + Akkusativ: für sie.|ihre|
+Unsere neuen Nachbarn sind sehr nett. Am Samstag laden wir {_} zum Grillen ein.|(sie, mehrere)|sie|ihnen|ihre|einladen + Akkusativ: Wen? sie.||
+Lena probiert im Laden einen Pullover an. Der Pullover passt {_} perfekt.|(sie)|ihr|sie|ihnen|passen + Dativ: Wem? ihr.|ihre|
+Die Zwillinge haben mir eine Nachricht geschickt. Ich antworte {_} heute Abend.|(sie, mehrere)|ihnen|sie|ihre|antworten + Dativ: Wem? ihnen.
+Kinder, wo seid ihr? Papa sucht {_} schon überall.|(ihr)|euch|ihr|euer|suchen + Akkusativ: Wen? euch.
+Nach der Schule komme ich kurz zu {_}.|(du)|dir|dich|du|zu + Dativ: zu dir.|sich
+Jonas ist neu in unserer Klasse. Kennst du {_} schon?|(er)|ihn|ihm|er|kennen + Akkusativ: Wen? ihn.||
