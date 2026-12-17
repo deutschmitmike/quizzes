@@ -839,7 +839,26 @@ const TOPIC_SETS=[
  {stage:103, kind:"cloze", hint:"Welche Form passt zum Subjekt und zur Zeit?", data:`%%DATA:joyce_kongruenz%%`},
  {stage:103, kind:"fehler", hint:"Fehlerjagd: Passt das Verb zum Subjekt? Tippe auf das falsche Wort.", data:`%%DATA:joyce_kongruenz_f%%`},
  {stage:104, kind:"cloze", hint:"Präteritum oder Konjunktiv? Welche Form passt?", data:`%%DATA:joyce_praetkonj%%`},
- {stage:104, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_praetkonj_f%%`}];
+ {stage:104, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_praetkonj_f%%`},
+ // Joyce Teil 2 (Mike 2026-12-17): Themen 10, 11, 13, 14, 16, 17, 21, 23, 25 ihrer Liste
+ {stage:105, kind:"cloze", hint:"Passiv: Was passt?", data:`%%DATA:joyce_passiv%%`},
+ {stage:105, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_passiv_f%%`},
+ {stage:106, kind:"cloze", hint:"Indirekte Rede in der Schriftsprache: Welche Form passt?", data:`%%DATA:joyce_konj1%%`},
+ {stage:106, kind:"fehler", hint:"Fehlerjagd in der Schriftsprache: Tippe auf das falsche Wort.", data:`%%DATA:joyce_konj1_f%%`},
+ {stage:108, kind:"cloze", hint:"Relativsatz in der Schriftsprache: Was passt?", data:`%%DATA:joyce_relativ%%`},
+ {stage:108, kind:"fehler", hint:"Fehlerjagd in der Schriftsprache: Tippe auf das falsche Wort.", data:`%%DATA:joyce_relativ_f%%`},
+ {stage:109, kind:"cloze", hint:"Schriftsprache: Was passt in einen Aufsatz?", data:`%%DATA:joyce_schrift%%`},
+ {stage:109, kind:"fehler", hint:"Fehlerjagd: Welches Wort passt nicht in einen Aufsatz? Tippe darauf.", data:`%%DATA:joyce_schrift_f%%`},
+ {stage:111, kind:"cloze", hint:"Rechtschreibung: Welches Wort ist richtig geschrieben?", data:`%%DATA:joyce_rs%%`},
+ {stage:111, kind:"fehler", hint:"Fehlerjagd Rechtschreibung: Tippe auf das falsch geschriebene Wort.", exakt:true, data:`%%DATA:joyce_rs_f%%`},
+ {stage:112, kind:"cloze", hint:"Verb und Präposition: Was passt?", data:`%%DATA:joyce_vpraep%%`},
+ {stage:112, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_vpraep_f%%`},
+ {stage:116, kind:"cloze", hint:"Genitiv in der Schriftsprache: Welche Form passt?", data:`%%DATA:joyce_genitiv%%`},
+ {stage:116, kind:"fehler", hint:"Fehlerjagd in der Schriftsprache: Tippe auf das falsche Wort.", data:`%%DATA:joyce_genitiv_f%%`},
+ {stage:118, kind:"cloze", hint:"Verbindungswort: Welches Wort passt?", data:`%%DATA:joyce_konnektor%%`},
+ {stage:118, kind:"order", hint:"Verbindungswort: Welcher Satz ist richtig?", data:`%%DATA:joyce_konnektor_s%%`},
+ {stage:120, kind:"cloze", hint:"Dativ oder Akkusativ: Was passt?", data:`%%DATA:joyce_vdativ%%`},
+ {stage:120, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_vdativ_f%%`}];
 // Fehlerjagd (kind "fehler", Lois 2026-12-15): Zeile "Satz mit [falschem Wort]|Korrektur|falsch2|falsch3|Erklaerung|weitere richtige Korrekturen a;b"
 // oder richtiger Satz "Satz ohne Klammern|-|||Erklaerung". Schritt 1: falsches Wort antippen oder "Der Satz ist richtig". Schritt 2: verbessern (Auswahl, ab Box 3 tippen).
 const FEHLER_OK="Der Satz ist richtig.";

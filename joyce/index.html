@@ -317,6 +317,42 @@ const GROUP={
   [
    104,
    "Präteritum oder Konjunktiv?"
+  ],
+  [
+   105,
+   "Passiv"
+  ],
+  [
+   106,
+   "Konjunktiv I"
+  ],
+  [
+   108,
+   "Relativsätze"
+  ],
+  [
+   109,
+   "Schriftsprache"
+  ],
+  [
+   111,
+   "Rechtschreibung"
+  ],
+  [
+   112,
+   "Verben mit Präpositionen"
+  ],
+  [
+   116,
+   "Genitiv"
+  ],
+  [
+   118,
+   "Verbindungswörter"
+  ],
+  [
+   120,
+   "Verben mit Dativ"
   ]
  ],
  "zh": false,
@@ -365,9 +401,63 @@ const GROUP={
    [
     104
    ]
+  ],
+  [
+   [
+    105
+   ]
+  ],
+  [
+   [
+    106
+   ]
+  ],
+  [
+   [
+    108
+   ]
+  ],
+  [
+   [
+    109
+   ]
+  ],
+  [
+   [
+    111
+   ]
+  ],
+  [
+   [
+    112
+   ]
+  ],
+  [
+   [
+    116
+   ]
+  ],
+  [
+   [
+    118
+   ]
+  ],
+  [
+   [
+    120
+   ]
   ]
  ],
  "topicWeights": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
   2,
   2,
   2,
@@ -564,7 +654,16 @@ const STAGES=[   // Joyce (Mike 2026-12-17): Themen aus ihrem Fehlerbild und den
  {id:101,name:"Verb an Position 2",desc:"heute kocht er, deshalb friert sie, aber er lacht"},
  {id:102,name:"als, wenn, wann, ob, dass",desc:"als es klingelte, wenn du magst, ob, dass, wann, wo er ist"},
  {id:103,name:"Verb passt zum Subjekt",desc:"er läuft, sie laufen, die Familie läuft, jeder hilft"},
- {id:104,name:"Präteritum oder Konjunktiv?",desc:"du musstest, du müsstest, du warst, du wärst, er sang"}
+ {id:104,name:"Präteritum oder Konjunktiv?",desc:"du musstest, du müsstest, du warst, du wärst, er sang"},
+ {id:105,name:"Passiv",desc:"alle Zeiten, mit Modalverb, Vorgang und Zustand"},
+ {id:106,name:"Konjunktiv I und indirekte Rede",desc:"er lese, sie wisse, man möge, aus ich wird er"},
+ {id:108,name:"Relativsätze",desc:"der Koch, den ich kenne; die Schüssel, aus der; deren Suppe"},
+ {id:109,name:"Schriftsprache statt Umgangssprache",desc:"Buch statt Schmöker, Paul statt der Paul, Abitur statt Abi"},
+ {id:111,name:"Rechtschreibung",desc:"dass oder das, die Wälder, beim Zeichnen, Ski fahren"},
+ {id:112,name:"Verben mit Präpositionen",desc:"warten auf den Zug, von deiner Laune, womit?, darin"},
+ {id:116,name:"Genitiv",desc:"des Pullovers, der Küche, wegen des Hagels"},
+ {id:118,name:"Verbindungswörter",desc:"Grund, Folge, Gegensatz, Zeit, zweiteilige Wörter"},
+ {id:120,name:"Verben mit Dativ",desc:"Wem? dem Bademeister, ihrer Tante, den Gästen"}
 ];
 const INTRO={   // kurz, in Zeilen (<br>), Deutsch mit du; Beispiele hier kommen in keiner Karte vor
  96:"Immer mit Dativ: mit, nach, bei, seit, von, zu, aus, gegenüber. Beispiel: mit meiner Patin, seit einem Monat.<br>Immer mit Akkusativ: für, ohne, gegen, durch, um. Beispiel: ohne einen Regenschirm, für meine Nichte.<br>Wegen, trotz und während stehen mit Genitiv: wegen des Streiks.<br>Bei einem der-Wort oder das-Wort bekommt das Nomen im Genitiv meist -s oder -es: trotz eines Fehlers.<br>Endet das Nomen auf s, ß oder z, kommt meist -es dazu: der Fuß, des Fußes.<br>Bei einem die-Wort bekommt das Nomen im Genitiv kein -s: während der Fahrt.<br>In, an, auf, über, unter, vor, hinter, neben, zwischen stehen mit Akkusativ oder Dativ. Frag: wohin oder wo?<br>Wohin? Akkusativ. Etwas bewegt sich zu einem Ort, oft mit legen, stellen, setzen, werfen, bringen: Er legt den Schal auf den Sessel.<br>Wo? Dativ. Etwas ist schon an seinem Ort, oft mit liegen, stehen, sitzen: Der Schal liegt auf dem Sessel.<br>Im Plural heißt der Artikel im Dativ immer den: bei den Großeltern.<br>Hängt jemand etwas irgendwohin, fragst du wohin: Sie hängt den Spiegel über das Waschbecken. Hängt etwas schon dort, fragst du wo: Der Spiegel hängt über dem Waschbecken.<br>Verben mit Präposition: Lern bei jedem Verb die Präposition mit und ob danach Akkusativ oder Dativ kommt. Mit Dativ: teilnehmen an, abhängen von. Beispiel: Das hängt von der Uhrzeit ab.<br>Mit Akkusativ: sich kümmern um, sich interessieren für, sich erinnern an, sich verlassen auf. Beispiel: Sie kümmert sich um das Frühstück.<br>Auch mit Akkusativ: sich beschweren über, sich freuen auf, warten auf, sich entschuldigen für. Beispiel: Ich warte auf das Taxi.",
@@ -575,12 +674,21 @@ const INTRO={   // kurz, in Zeilen (<br>), Deutsch mit du; Beispiele hier kommen
  101:"Im Hauptsatz einer Aussage steht das Verb an Position 2. Oft ist das Subjekt Position 1: Mein Onkel kocht am Abend Suppe.<br>Zeitangabe oder Ort vorn: Das Verb bleibt an Position 2, dann folgt das Subjekt: Am Abend kocht mein Onkel Suppe. Im Keller wohnt eine Spinne.<br>Deshalb, deswegen, trotzdem, dennoch, außerdem, zudem, dann oder danach vorn im Hauptsatz: sofort das Verb, dann das Subjekt, auch nach einem Komma: Opa friert, trotzdem trägt er keinen Schal.<br>Im Nebensatz (wenn, weil, obwohl, als, nachdem, bevor, sobald) steht das Verb am Ende: …, wenn Besuch kommt.<br>Steht der Nebensatz vorn, ist er Position 1. Nach dem Komma kommt sofort das Verb: Wenn Besuch kommt, kocht mein Onkel Suppe.<br>Ausnahme: Nach einem Nebensatz mit wenn, sobald oder nachdem darf nach dem Komma noch „dann“ stehen, danach kommt sofort das Verb: Wenn Besuch kommt, dann kocht Oma Suppe.<br>Zwei Verben: Modalverb, haben oder sein an Position 2, das zweite Verb am Ende: Danach muss Opa spülen.<br>Trennbare Verben: Verb an Position 2, der trennbare Teil am Ende: Gleich ruft Oma an.<br>Nach und, aber, oder, denn bleibt der Hauptsatz ein Hauptsatz: Verb an Position 2, meist mit dem Subjekt davor: Opa gähnt, denn sein Wecker klingelte um fünf.<br>Nach und, aber, oder, denn zählst du neu. Steht danach zum Beispiel deshalb, ist das Position 1, und das Verb kommt sofort: Oma hustet, und deshalb kocht sie Tee.",
  102:"„als“: einmal in der Vergangenheit. Das Telefon klingelte, als ich mir die Zähne putzte.<br>„wenn“: jetzt oder in der Zukunft. Ich sage dir Bescheid, wenn das Paket da ist.<br>„wenn“ nennt auch eine Bedingung. Iss einen Apfel, wenn du Hunger hast.<br>„wenn“ auch: immer wieder, auch in der Vergangenheit. Unser Hund bellte jeden Morgen, wenn der Postbote kam.<br>In der Vergangenheit entscheidest du so: einmal → als. Immer wieder (immer wenn, jedes Mal, wenn) → wenn.<br>„wann“: Frage nach der Zeit, auch im Nebensatz. Wann fährt die Fähre? Ich frage am Hafen, wann die Fähre fährt.<br>„ob“: Ja/Nein-Frage im Nebensatz, auch mit oder (… oder nicht). Oft nach: fragen, wissen wollen, nicht sicher sein. Ist die Apotheke offen? Keiner weiß, ob die Apotheke offen ist.<br>„dass“: leitet eine Aussage ein. Ich hoffe, dass die Apotheke noch offen ist.<br>Fragewort (wo, wer, wie, warum, was) im Nebensatz: Verb am Ende. Wo ist der Ausgang? Sag mir, wo der Ausgang ist.<br>Im Nebensatz mit als, wenn, wann, ob und dass steht das Verb am Ende. Schreib mir, wann du Zeit hast.",
  103:"Frag: Wer oder was ist das Subjekt? Einer (eine Person, eine Sache): Verb wie bei er, sie, es. Der Zug hält am Bahnhof. Meine Tante wohnte in Kiel.<br>Mehrere: Verb wie bei sie (Plural) und wir, meist mit -en oder -n. Die Züge halten am Bahnhof. Meine Tanten wohnten in Kiel.<br>ich, du und ihr haben eigene Endungen: ich spiele, du spielst, ihr spielt.<br>Manche Verben ändern bei du und er, sie, es einen Buchstaben in der Mitte: braten → du brätst, er brät; brechen → du brichst, er bricht. Bei ich, wir, ihr und sie (Plural) ändert sich nichts: ihr bratet, ihr brecht.<br>Modalverben und wissen haben bei ich und er, sie, es keine Endung: ich kann, er kann, sie soll, er weiß. Bei ich, du, er, sie, es ändert sich meist auch der Buchstabe in der Mitte: können → du kannst, wissen → du weißt.<br>jeder, jede, jedes, niemand, keiner, man und Nomen für eine Gruppe (die Familie, der Chor, die Polizei): Verb wie bei er, sie, es. Niemand antwortet. Der Chor singt im Dom.<br>Hängt am Subjekt noch etwas dran (der Zwillinge, aus dem Chor), zählt meist das Wort davor. Die Mutter der Zwillinge kocht. Jeder aus dem Chor singt mit.<br>Zwei Subjekte, verbunden mit „und“: mehrere. Auch die meisten, viele, alle, beide, einige: mehrere. Der Bäcker und sein Sohn backen Brot. Die meisten Fans jubeln.<br>Das Subjekt steht oft hinter dem Verb oder weit weg vom Verb. Auf dem Balkon blühen zwei Rosen. Die Leute, die im Hof grillen, lachen laut.<br>es gibt: Verb wie bei er, sie, es, auch bei mehreren Sachen. In der Stadt gibt es zwei Kinos.<br>Die Zeitangabe entscheidet: seit … (auch seit gestern), jetzt, im Moment, morgen oder nächste Woche → Präsens; gestern oder letzte Woche → Präteritum. Seit Montag hustet meine Oma. Gestern hustete sie die ganze Nacht.<br>Viele Verben bilden das Präteritum ohne -te. Auch dann passt die Form zum Subjekt: er schlief, sie schliefen.",
- 104:"Präteritum: Es ist wirklich passiert. Das Signal ist eine Zeitangabe in der Vergangenheit, zum Beispiel gestern, letzte Woche oder damals: Gestern musstest du lange warten.<br>Bei müssen, können, dürfen, haben und sein hat das Präteritum kein ä, ö oder ü: du musstest, du konntest, du durftest, du hattest, du warst.<br>Konjunktiv II: Es ist nur gedacht oder gewünscht. Bei diesen fünf Verben hat er ä, ö oder ü: du müsstest, du könntest, du dürftest, du hättest, du wärst.<br>Signal für Konjunktiv II: ein wenn-Satz, der nur gedacht ist. Hat ein Teil würde oder eine Form im Konjunktiv II wie du hättest, du wärst oder du könntest, steht auch der andere Teil im Konjunktiv II. Wenn du noch eine Stunde fernsehen dürftest, würdest du dich freuen.<br>Signal für Konjunktiv II: an deiner Stelle. An deiner Stelle würde ich einen Schirm mitnehmen.<br>Signal für Konjunktiv II: ich wünschte. Ich wünschte, es gäbe hier mehr Schnee.<br>Viele Verben bilden das Präteritum ohne -te. Sie ändern dafür einen Buchstaben in der Mitte, manchmal auch mehrere: singen → sang, schreiben → schrieb.<br>Bei ich und er/sie/es hat diese Form meist keine Endung, auch kein -e: ich sang, er schrieb. Bei wir und sie (Plural) kommt -en dazu: wir sangen.<br>Viele dieser Verben haben drei verschiedene Formen: singen, sang, gesungen."
+ 104:"Präteritum: Es ist wirklich passiert. Das Signal ist eine Zeitangabe in der Vergangenheit, zum Beispiel gestern, letzte Woche oder damals: Gestern musstest du lange warten.<br>Bei müssen, können, dürfen, haben und sein hat das Präteritum kein ä, ö oder ü: du musstest, du konntest, du durftest, du hattest, du warst.<br>Konjunktiv II: Es ist nur gedacht oder gewünscht. Bei diesen fünf Verben hat er ä, ö oder ü: du müsstest, du könntest, du dürftest, du hättest, du wärst.<br>Signal für Konjunktiv II: ein wenn-Satz, der nur gedacht ist. Hat ein Teil würde oder eine Form im Konjunktiv II wie du hättest, du wärst oder du könntest, steht auch der andere Teil im Konjunktiv II. Wenn du noch eine Stunde fernsehen dürftest, würdest du dich freuen.<br>Signal für Konjunktiv II: an deiner Stelle. An deiner Stelle würde ich einen Schirm mitnehmen.<br>Signal für Konjunktiv II: ich wünschte. Ich wünschte, es gäbe hier mehr Schnee.<br>Viele Verben bilden das Präteritum ohne -te. Sie ändern dafür einen Buchstaben in der Mitte, manchmal auch mehrere: singen → sang, schreiben → schrieb.<br>Bei ich und er/sie/es hat diese Form meist keine Endung, auch kein -e: ich sang, er schrieb. Bei wir und sie (Plural) kommt -en dazu: wir sangen.<br>Viele dieser Verben haben drei verschiedene Formen: singen, sang, gesungen.",
+ 105:"Passiv zeigt, was mit einer Person oder Sache passiert. Form: werden + Partizip. Aktiv: Der Maler streicht die Wand. Passiv: Die Wand wird gestrichen.<br>Präsens (jetzt, jeden Tag, morgen): ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie werden. Ein Subjekt: Das Brot wird gebacken. Mehrere: Die Brote werden gebacken.<br>Präteritum (gestern, letzte Woche, im letzten Jahr): wurde, bei mehreren wurden. Die Brücke wurde 1990 gebaut. Die Brücken wurden 1990 gebaut.<br>Perfekt (schon, inzwischen, gerade eben; das Ergebnis zählt jetzt): sein (ich bin, du bist, er ist, sie sind) + Partizip + worden. Die Brücke ist inzwischen gebaut worden.<br>Im Passiv heißt es worden. „Geworden“ steht allein, ohne ein zweites Partizip davor: Er ist Bäcker geworden.<br>Das war vorher schon passiert: war + Partizip + worden. Vor dem Stadtfest war die Brücke schon gebaut worden.<br>Zukunft: wird + Partizip + werden. Die Brücke wird nächstes Jahr gebaut werden.<br>Mit einer Zeitangabe für später (morgen, nächste Woche) genügt meist das Präsens: Die Brücke wird morgen freigegeben.<br>Mit Modalverb: Modalverb + Partizip + werden. Die Wand muss gestrichen werden. Auch im Präteritum: Die Wand musste gestrichen werden. Das Modalverb passt zum Subjekt: Die Wände müssen gestrichen werden.<br>Das Verb der Handlung steht im Passiv immer als Partizip. Falsch: Der Rasen wurde mähen. Richtig: Der Rasen wurde gemäht.<br>Partizip: oft ge- + Verb + -t (gemacht). Bei trennbaren Verben steht ge- meist in der Mitte (aufgeräumt). Verben auf -ieren haben kein ge- (studiert). Viele Verben haben eine eigene Form auf -en, oft mit anderem Buchstaben in der Mitte: finden → gefunden, werfen → geworfen, singen → gesungen.<br>Im Nebensatz steht die Form von werden, sein oder vom Modalverb ganz am Ende: weil die Brücke gebaut wird; weil die Brücke gebaut worden ist; weil die Wand gestrichen werden muss.<br>Wer es tut: von + Dativ (von der Firma, vom Bäcker). Eine Ursache steht oft mit durch + Akkusativ (durch den Regen). Achte auf den Fall: von dem Regen, durch den Regen.<br>Zustand (seit, noch, schon lange), das Ergebnis ist da: sein + Partizip. Die Tür ist noch abgeschlossen. Vorgang, jemand tut etwas (gerade, jeden Tag, morgen): Die Tür wird gerade abgeschlossen.",
+ 106:"Indirekte Rede: Du gibst wieder, was jemand gesagt hat. Im Aufsatz (Schriftsprache) steht das Verb dann im Konjunktiv I: Die Nachbarin sagt, der Aufzug laufe wieder.<br>Konjunktiv I bei er, sie, es und man: bei den meisten Verben der Infinitiv ohne -n: lesen → er lese, wissen → sie wisse, treffen → man treffe.<br>Modalverben genauso, ö und ü aus dem Infinitiv bleiben: mögen → er möge, müssen → er müsse, können → sie könne.<br>Das Verb „sein“ hat eigene Formen: ich sei, er/sie/es sei, sie (Plural) seien.<br>Im Hauptsatz steht bei trennbaren Verben der erste Teil am Ende: einkaufen → Er sagt, er kaufe morgen ein.<br>Vergangenheit: Konjunktiv I von haben oder sein + Partizip: „Ich bin gerannt.“ → Er sagt, er sei gerannt.<br>Zukunft: Konjunktiv I von werden + Infinitiv: „Ich werde dich morgen anrufen.“ → Sie sagt, sie werde mich morgen anrufen.<br>Mit dass steht das Verb am Ende, auch im Konjunktiv I: Er sagt, dass er krank sei.<br>Auch im Nebensatz der Rede steht Konjunktiv I: Sie erzählt, sie lerne Spanisch, weil ihre Oma in Madrid wohne.<br>Nach laut kann auch Konjunktiv I stehen: Laut Wetterbericht sei es morgen sonnig.<br>Forderung: Was jemand verlangt, steht auch im Konjunktiv I, oft mit sollen oder müssen: Die Schaffnerin verlangt, jeder Fahrgast solle seine Fahrkarte vorzeigen.<br>Entscheidungsregel: In der Schriftsprache nimmst du Konjunktiv I, wenn er anders aussieht als das Präsens. Dann ist das Präsens (er läuft) falsch.<br>Fragt eine Karte nach dem Verb, ist immer der Konjunktiv I gefragt.<br>Wörter wie ich, mein, wir wechseln, wenn jemand anderes berichtet: Aus ich wird er oder sie, aus mein wird sein oder ihr, aus wir wird sie, aus unser wird ihr. Ida sagt: „Ich kenne meinen Text.“ → Ida sagt, sie kenne ihren Text.<br>Sagt jemand etwas zu dir, wird aus du ein ich: „Du bist dran.“ → Er sagt, ich sei dran.",
+ 108:"Ein Relativsatz beschreibt ein Nomen genauer. Er beginnt mit einem Relativpronomen, das Verb steht ganz am Ende: der Koffer, der noch im Auto liegt; der Salat, den er gemacht hat.<br>Genus und Plural nimmt das Relativpronomen vom Nomen davor: der Löffel → der, die Gabel → die, das Messer → das, die Tassen (Plural) → die.<br>Den Fall bestimmt der Relativsatz selbst. Wer? Nominativ: der Koch, der heute kocht.<br>Wen oder was? Akkusativ: der Topf, den ich spüle. Nur beim der-Wort ändert sich die Form zu „den“; die, das und die (Plural) bleiben gleich.<br>Wem? Dativ, zum Beispiel bei helfen, danken, antworten, begegnen, folgen: dem (der-Wort und das-Wort), der (die-Wort), denen (Plural). Beispiel: die Köchin, der ich helfe; die Kellner, denen ich danke.<br>Die Form „denen“ gibt es nur im Dativ Plural.<br>Eine Präposition steht vor dem Relativpronomen und bestimmt den Fall.<br>Dativ nach mit, bei, von, aus, zu: die Schüssel, aus der ich esse.<br>Akkusativ nach für, um, durch, gegen: der Tunnel, durch den wir fahren.<br>Bei Verben mit Präposition gilt der Fall des Verbs. Akkusativ zum Beispiel bei sprechen über, denken an, achten auf, sich kümmern um: der Einkauf, über den wir sprechen; die Gäste, um die ich mich kümmere.<br>Steht ein Modalverb im Relativsatz, kommt am Ende erst der Infinitiv, dann das Modalverb: das Brot, das ich schneiden soll.<br>Wessen? Genitiv: dessen nach der-Wort und das-Wort, deren nach die-Wort und Plural. Danach kommt das Nomen ohne Artikel: der Gemüsehändler, dessen Stand neu ist; die Köchin, deren Suppe berühmt ist.<br>Nach alles (ohne Nomen) und nichts steht im Aufsatz was: Er isst nichts, was scharf ist.<br>Meint der Relativsatz den ganzen Satz davor, steht auch was: Der Koch hat gekündigt, was alle überrascht.<br>Nach einem Nomen wie das Rezept steht im Aufsatz das: das Rezept, das ich mag. Das Relativpronomen „das“ schreibt man mit einem s. Die Form „dass“ ist nie ein Relativpronomen.<br>Nach dort steht meist wo: Wir essen dort, wo es ruhig ist.<br>Nach einem Ort geht wo, wenn der Relativsatz auf Wo? antwortet: das Café, wo wir frühstücken (Wo frühstücken wir? Im Café).<br>Hier geht auch Präposition und Relativpronomen: das Café, in dem wir frühstücken.<br>Bei Sachen ohne Ort steht im Aufsatz der, die, das oder Präposition und Relativpronomen: die Gerichte, die wir kochen; die Methode, mit der wir backen.<br>Nach einer Zeit steht im Aufsatz Präposition und Relativpronomen. Im Gespräch hört man oft wo.<br>Bei einer Zeit steht nach in oder an der Dativ: der Abend, an dem wir kochen. Meist steht an bei Tagen und Tageszeiten (der Morgen, an dem …), in bei Woche, Monat, Jahr, Zeit, Moment und Nacht.",
+ 109:"Im Aufsatz schreibst du Schriftsprache. Wörter aus der Umgangssprache ersetzt du: flitzen → rennen, der Schmöker → das Buch.<br>Englische Wörter aus der Umgangssprache ersetzt du meist durch deutsche: das Event → die Veranstaltung, shoppen → einkaufen.<br>Kurze Wörter aus der Umgangssprache schreibst du im Aufsatz meist ganz aus: das Abi → das Abitur, Franz → Französisch.<br>Auch vor einem Adjektiv ersetzt du Wörter aus der Umgangssprache: tierisch kalt → extrem kalt.<br>Kurze Formen wie rüber sind Umgangssprache. Im Aufsatz schreibst du die lange Form: rüber → hinüber, drüber → darüber.<br>Wem gehört etwas? Dann steht im Aufsatz meist der Genitiv statt „von“ mit Dativ: das Auto von meiner Tante → das Auto meiner Tante.<br>Beim der-Wort und beim das-Wort bekommt das Nomen im Genitiv meist -s oder -es: der Garten von dem Bäcker → der Garten des Bäckers.<br>Beim die-Wort bleibt das Nomen im Genitiv gleich, der Artikel heißt der: die Stimme von der Sängerin → die Stimme der Sängerin.<br>Vor einem Namen steht im Aufsatz meist kein Artikel: der Paul → Paul, die Frau Winkler → Frau Winkler.<br>„Und dann“ am Satzanfang wirkt im Aufsatz mündlich. Im Aufsatz beginnst du den Satz mit einem Verbindungswort, das zur Bedeutung passt: zuerst, zum Schluss.",
+ 111:"„das“ ist Artikel oder steht für ein das-Wort. Dann kannst du dieses oder welches einsetzen: das Heft, das du suchst.<br>„dass“ beginnt einen Nebensatz. Dort passt weder dieses noch welches: Ich glaube, dass es schneit.<br>Klingt a, e, i, o, u, ä, ö oder ü kurz, folgt oft ein doppelter Buchstabe oder tz: die Tasse, die Katze.<br>Wörter auf -nis haben im Plural ss: das Zeugnis, die Zeugnisse.<br>Ein langes i schreibst du meist ie: der Brief.<br>Ein h nach einem langen Laut haben nur manche Wörter, lern sie mit: das Jahr mit h, der Plan ohne h.<br>Ein verwandtes Wort hilft: der Wald → die Wälder, also ä. Oft genauso bei au → äu und u → ü: der Traum → die Träume, der Hut → die Hüte. Das Bild → die Bilder, also d am Ende.<br>Wörter aus anderen Sprachen behalten oft ihre Schreibung: das Thema, der Clown.<br>Sprich lange Wörter in Silben, dann fehlt kein Buchstabe: Ge-burts-tag.<br>Nomen schreibst du groß, ein Adjektiv vor einem Nomen klein: die blaue Jacke.<br>Folgt auf beim oder zum ein Verb, ist es meist ein Nomen und groß: beim Zeichnen.<br>Steht „das“ als Artikel vor einem Verb, wird das Verb zum Nomen und groß: das Singen.<br>Nach etwas, nichts und alles wird ein Adjektiv meist zum Nomen und groß: nichts Schlimmes.<br>Nomen und Verb, zwei Verben sowie zu und ein Nomen schreibst du meist getrennt: Ski fahren, schwimmen gehen, zu Ende.<br>Trennbare Verben schreibst du im Infinitiv zusammen: aufstehen.<br>Wörter wie irgendwer oder irgendwie schreibst du meist zusammen: irgendwie.<br>Hat ein Teil schon einen Bindestrich oder mehrere Wörter, verbindest du alle Teile mit Bindestrich: die U-Bahn-Station.",
+ 112:"Viele Verben haben eine feste Präposition. Lern Verb und Präposition immer zusammen: warten auf, teilnehmen an, sich kümmern um.<br>Nach mit, von, zu, nach, aus und bei steht immer Dativ, nach vor und unter bei Verben meist auch: Das hängt von deiner Laune ab. Er schützt sich vor der Sonne.<br>Nach für, um und gegen steht immer Akkusativ, nach auf und über bei Verben fast immer: Sie interessiert sich für den Film. Wir warten auf den Zug.<br>Sich freuen auf: Es kommt noch. Sich freuen über: Es ist schon da.<br>Bei an lernst du mit dem Verb, ob Akkusativ oder Dativ kommt: sich erinnern an den Ausflug (Akkusativ), teilnehmen an dem Kurs (Dativ).<br>Manche Verben haben zwei Präpositionen: sich entschuldigen bei (Person) und für (Sache), sich beschweren bei (Person) und über (Sache), sich bewerben bei (Firma) und um (Stelle). Beispiel: Sie beschwert sich beim Hausmeister über die kalte Heizung.<br>Sorgen für heißt: etwas tun, damit etwas gut läuft. Die Lehrerin sorgt für Ordnung. Sich sorgen um heißt: Angst um jemanden haben. Sie sorgt sich um ihre kleine Schwester.<br>Frage nach einer Sache: wo + Präposition, zum Beispiel womit. Beginnt die Präposition mit a, i, u oder ü, kommt ein r dazu: Worin liegt das Problem? Im Gespräch hört man „mit was“, im Aufsatz schreibst du „womit“.<br>Im Satz steht für eine Sache da + Präposition, auch hier mit r vor a, i, u oder ü: damit, darin. Das gilt auch vor einem Nebensatz mit dass: Wir reden darüber, dass die Ferien bald anfangen.<br>Für eine Person fragst du mit Präposition + wen oder wem: Mit wem sprichst du? Im Satz steht Präposition + ihn, sie, ihm oder ihr: Kennst du Tom? Ich spiele oft Schach gegen ihn.",
+ 116:"Der Genitiv zeigt, wem etwas gehört oder zu welcher Sache etwas gehört. Frage: Wessen? Beispiel: die Jacke des Lehrers, der Anfang des Konzerts.<br>Beim der-Wort und das-Wort steht im Genitiv des, eines, meines, dieses. Das Nomen bekommt meist -s: des Pullovers, eines Fensters.<br>Nomen auf -s, -ß oder -z bekommen -es: des Kreises, des Grußes. Nomen auf -sch oder -st und viele kurze Nomen bekommen meist auch -es: des Tisches, des Tages.<br>Beim die-Wort und im Plural steht im Genitiv der, einer, meiner, dieser. Das Nomen bekommt meist kein -s: das Dach der Garage, die Hefte der Kinder.<br>Nach des, eines, meines, dieses und nach der, einer, meiner, dieser bekommt das Adjektiv im Genitiv -en: des alten Pullovers, der kleinen Küche.<br>Die meisten Namen bekommen im Genitiv nur -s, ohne Apostroph: Annas Zimmer. Endet der Name auf s, x oder z, steht ein Apostroph: Max’ Rad.<br>Auch für „eins von ihren Liedern“ kannst du den Genitiv Plural nehmen: eines ihrer Lieder.<br>Diese Präpositionen stehen mit Genitiv: wegen, trotz, während, statt, aufgrund, innerhalb, außerhalb, anhand, angesichts, infolge, mithilfe. Beispiel: wegen des Hagels. Im Gespräch hört man oft wegen dem Hagel, in der Schriftsprache steht der Genitiv.<br>Bei laut und dank sind Genitiv und Dativ richtig: laut des Berichts, laut dem Bericht. Hat das Nomen die Endung -s oder -es, nimm den Genitiv: dank des Regens.<br>Im Aufsatz zeigst du mit dem Genitiv, wem etwas gehört: das Auto meiner Tante. Mit von klingt es nach Umgangssprache.",
+ 118:"Verb am Ende (Nebensatz): nach weil und da (Grund), obwohl (Gegensatz zum Grund), sodass (Folge), damit (Wozu?), indem (Wie?) und nach während, bevor, sobald, seitdem, bis (Zeit): …, weil die Batterie leer ist.<br>Verb sofort danach: Stehen deshalb, also, daher (Folge), trotzdem, dennoch (Gegensatz zum Grund) vorn im Hauptsatz, kommt sofort das Verb: …, deshalb leuchtet die Lampe nicht. Bei jedoch meist auch.<br>Genauso nach vorher, sofort, damals, außerdem und inzwischen. Sie machen keinen Nebensatz: Inzwischen ist die Batterie voll.<br>Verbinden „denn“, „aber“, „und“ oder „oder“ zwei Hauptsätze, steht das Verb an Position 2, meist mit dem Subjekt davor: …, denn die Batterie ist leer.<br>Zeit: während (gleichzeitig; auch als Gegensatz: Sie liest gern Krimis, während ihr Freund lieber Comics liest), bevor (der Hauptsatz passiert zuerst), sobald (direkt im Anschluss), seitdem (ab diesem Zeitpunkt und noch jetzt), bis (nennt das Ende).<br>„als“: einmal in der Vergangenheit. „wenn“: immer wieder oder in der Zukunft. „wann“: Frage nach der Zeit. Im Nebensatz steht nach allen drei das Verb am Ende: Als der Strom ausfiel, war es dunkel.<br>Nachdem sagt, was zuerst passiert ist, mit hat/ist oder hatte/war und Partizip: Nachdem sie die Batterie geladen hatte, …<br>Hat der Nebensatz zwei Teile mit und, steht in beiden das Verb am Ende. Trennbare Verben stehen dort zusammen (…, weil sie früh aufwacht). Bei einem Modalverb erst der Infinitiv, dann das Modalverb (…, weil er noch anrufen muss).<br>Steht der Nebensatz vorn, kommt nach dem Komma meist sofort das Verb (bei je … desto siehe unten): Obwohl die Batterie leer ist, leuchtet die Lampe.<br>Treffen dass und wenn zusammen, beende meist zuerst den Satz mit dass, dann folgt wenn: Es ist klar, dass die Lampe ausgeht, wenn die Batterie leer ist.<br>Achtung: Vor einem Nomen machen trotz, statt und während keinen Nebensatz (während des Essens). Das Wort „dafür“ bedeutet „für etwas“ und nennt keine Folge.<br>„sowohl … als auch“: beides. Bei zwei Subjekten steht das Verb meist im Plural: Sowohl die Batterie als auch das Kabel sind neu.<br>„weder … noch“: keins von beiden, ohne nicht oder kein: Die Lampe ist weder hell noch billig.<br>„entweder … oder“: eins von beiden: Wir kaufen entweder eine Lampe oder eine Kerze.<br>„nicht nur …, sondern auch“: Das Zweite kommt dazu. Steht nicht nur vorn, kommt danach sofort das Verb: Nicht nur die Lampe ist neu, sondern auch das Kabel.<br>„zwar …, aber“: Das Erste stimmt, das Zweite ist ein Gegensatz: Die Lampe ist zwar hell, aber sie wird heiß.<br>„einerseits …, andererseits“: zwei Seiten einer Sache. Steht das Wort vorn, kommt sofort das Verb: Einerseits ist die Lampe hell, andererseits braucht sie viel Strom.<br>Je … desto (oder umso): Nach je steht das Verb am Ende. Nach desto + Adjektiv (auch mit Nomen: desto mehr Licht) kommt sofort das Verb: Je voller die Batterie ist, desto heller leuchtet die Lampe.",
+ 120:"Manche Verben brauchen den Dativ. Frage: Wem? Beispiel: Das Eis schmeckt dem Bademeister.<br>Verben mit Dativ: helfen, danken, gratulieren, folgen, begegnen, gehören, gefallen, passen, schmecken, ähneln, gehorchen, vertrauen, glauben, verzeihen, zuhören, zusehen, zustimmen, widersprechen, antworten, schaden, nützen, drohen, raten, wehtun, leidtun. Beispiel: Paul ähnelt seinem Großvater.<br>Beim der-Wort und das-Wort im Dativ: dem, einem, diesem, jedem, meinem, seinem. Beispiel: Die Mütze steht meinem Cousin gut.<br>Beim der-Wort im Akkusativ: den, einen, diesen, meinen, seinen.<br>Beim die-Wort im Dativ: der, einer, dieser, meiner. Beispiel: Sie ähnelt ihrer Tante.<br>Plural im Dativ: den, allen, meinen. Das Nomen bekommt -n, außer es endet schon auf -n oder -s. Beispiel: Die Suppe schmeckt den Gästen.<br>Wörter wie ich, du, er im Dativ: mir, dir, ihm, ihr, uns, euch, ihnen. Im Akkusativ: mich, dich, ihn, sie, es, uns, euch, sie.<br>Gibt es schon eine Sache im Akkusativ, steht die Person im Dativ, auch bei mir und dir: Ich putze mir die Zähne.<br>Viele Verben brauchen zwei Teile: die Person im Dativ (Wem?) und die Sache im Akkusativ (Was?). Beispiel: Er verkauft seinem Cousin den alten Fernseher.<br>Verben mit Dativ und Akkusativ: geben, schenken, leihen, borgen, erklären, zeigen, empfehlen, schicken, bringen, erzählen, versprechen, anbieten, verbieten, erlauben, kaufen, schreiben, wünschen, beibringen, mitteilen, vorlesen, sagen, servieren, verraten.<br>Reihenfolge: Sind Sache und Person beide kurze Wörter, steht die Sache zuerst. Beispiel: Die Lampe? Er verkauft sie uns.<br>Kurze Wörter für die Sache: es, sie, ihn. Kurze Wörter für die Person: mir, dir, ihm, ihr, uns, euch, ihnen.<br>Bei glauben und verzeihen kann auch eine Sache im Akkusativ dazukommen: jemandem etwas glauben, jemandem etwas verzeihen."
 };
 
 const ADJ_LEAD={nom:["Das ist","Hier ist","Da ist"], akk:["Ich sehe","Ich suche","Mia hat","Olivia braucht","Ich finde"], dat:["Ich erzähle von","Mia träumt von","Olivia spricht von"]};
 
-const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-17-3"});
+const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-17-4"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -4716,7 +4824,445 @@ Wegen eines Gewitters [dürften] wir letzten August nicht ins Wasser, und der Ba
 Gestern [liest] Frau Berger uns eine Kurzgeschichte vor, danach diskutierten wir lange darüber.|las|lasen|läse|Signal gestern und diskutierten, also Präteritum. Von vorlesen ohne -te und ohne Endung: las … vor.
 Letzten Mittwoch sprach eine Polizistin in der Aula über Sicherheit im Straßenverkehr.|-|||Der Satz ist richtig. Signal letzten Mittwoch, also Präteritum. Von sprechen ohne -te und ohne Endung: sprach.
 Im Schullandheim [müsste] damals jeder sein Geschirr selbst spülen, denn es fehlte eine Spülmaschine.|musste|müsse|muss|Signal damals und fehlte, also Präteritum ohne ü: musste.
-Gestern [sprange] Paula beim Training im Weitsprung erstmals über vier Meter.|sprang|springte|spränge|Signal gestern, also Präteritum. Von springen ohne -te und ohne Endung, auch ohne -e: sprang.`}];
+Gestern [sprange] Paula beim Training im Weitsprung erstmals über vier Meter.|sprang|springte|spränge|Signal gestern, also Präteritum. Von springen ohne -te und ohne Endung, auch ohne -e: sprang.`},
+ // Joyce Teil 2 (Mike 2026-12-17): Themen 10, 11, 13, 14, 16, 17, 21, 23, 25 ihrer Liste
+ {stage:105, kind:"cloze", hint:"Passiv: Was passt?", data:`In unserer Schule {_} der Pausenhof jetzt jeden Freitag vom Hausmeister gefegt.||wird|ist|sind|Präsens (jetzt jeden Freitag), Subjekt der Pausenhof (einer). Jemand tut etwas, also werden: wird gefegt.
+Nächsten Sommer wird das Hallenbad in unserem Stadtteil komplett renoviert {_}.||werden|worden|wurde|Zukunft (nächsten Sommer): wird + Partizip + werden. Also: wird renoviert werden.
+Unsere Klasse ist schon zweimal vom Rektor für ihren Einsatz beim Sponsorenlauf gelobt {_}.||worden|geworden|gewesen|Perfekt im Passiv (schon zweimal): ist + Partizip + worden. Also: ist gelobt worden.
+Beim Sportfest im vergangenen Juli {_} die besten Läuferinnen mit Medaillen geehrt.||wurden|wurde|wird|Präteritum (im vergangenen Juli), Subjekt die besten Läuferinnen (mehrere): wurden geehrt.
+Bei Fragen zum Praktikum kann Frau Hofmann jederzeit angerufen {_}.||werden|worden|wird|Modalverb im Passiv: kann + Partizip + werden. Also: kann angerufen werden.
+Im Chemieraum wird die Tafel nach jeder Stunde gründlich {_}.|abwischen|abgewischt|abwischen|geabwischt|Präsens im Passiv: wird + Partizip. Von abwischen: abgewischt.
+Seit Montag {_} der Kraftraum neben der Sporthalle gesperrt, deshalb dürfen wir dort nicht trainieren.||ist|wird|wurde|Zustand (seit Montag): Das Ergebnis ist da. Also sein + Partizip: ist gesperrt.
+Als wir in die Sporthalle kamen, waren die Geräte schon von den Zehntklässlern aufgebaut {_}.||worden|geworden|gewesen|Wie das Perfekt im Passiv, nur mit war: Das war vorher schon passiert. Also: waren aufgebaut worden.|wurden
+Letzten Freitag {_} unser Schulleiter von einem Radioreporter interviewt.||wurde|wurden|werden|Präteritum (letzten Freitag), Subjekt unser Schulleiter (einer): wurde interviewt.
+Bei uns {_} die Schulaufgaben in Deutsch jetzt immer nach einer Woche zurückgegeben.||werden|wird|wurden|Präsens (jetzt immer), Subjekt die Schulaufgaben (mehrere): werden zurückgegeben.
+Bist du schon einmal auf der Straße von einem Reporter angesprochen {_}?||worden|geworden|gewesen|Perfekt im Passiv: bist + Partizip + worden. Also: bist angesprochen worden.
+Gestern {_} unsere Englischschulaufgabe nach zehn Minuten unterbrochen werden, weil der Feueralarm losging.|müssen|musste|muss|mussten|Modalverb im Passiv, im Präteritum (gestern), Subjekt unsere Englischschulaufgabe (eine): musste + Partizip + werden.|müssen
+Gestern wurden alle Fundsachen auf einem Tisch vor dem Sekretariat {_}.|auslegen|ausgelegt|auslegen|geauslegt|Präteritum im Passiv: wurden + Partizip. Von auslegen: ausgelegt.
+Die Pflanzen im Schulgarten werden in den Ferien {_} einem Rentner aus der Nachbarschaft gegossen.||von|durch|für|Präsens im Passiv: Wer es tut, steht mit von + Dativ: von einem Rentner. Nach durch und für steht der Akkusativ.
+Der Musikraum blieb bis Freitag geschlossen, weil die alten Instrumente erst dann abgeholt werden {_}.|können|konnten|konnte|kann|Modalverb im Passiv, im Präteritum, Subjekt die alten Instrumente (mehrere): Partizip + werden + konnten. Im Nebensatz steht konnten ganz am Ende.
+Wir waren enttäuscht, weil unsere Vorschläge gestern in der SMV-Sitzung kaum beachtet {_}.||wurden|wurde|wird|Präteritum (gestern), Subjekt unsere Vorschläge (mehrere): wurden beachtet. Im Nebensatz steht wurden am Ende.||worden sind;worden waren
+Die Gewinnerinnen des Vorlesewettbewerbs sind inzwischen vom Bürgermeister beglückwünscht {_}.||worden|gewesen|wurden|Perfekt im Passiv (inzwischen): sind + Partizip + worden. Also: sind beglückwünscht worden.
+Am ersten Schultag sollen die neuen Fünftklässler von der SMV begrüßt {_}.||werden|wird|worden|Modalverb im Passiv: sollen + Partizip + werden. Also: sollen begrüßt werden.
+Morgen {_} ich bei der Schulversammlung als neue Schulsprecherin vorgestellt.||werde|wird|wirst|Präsens (morgen), Subjekt ich: werde vorgestellt.
+Vorgestern {_} im Rathaus eine Ausstellung mit Bildern unserer Kunst-AG eröffnet.||wurde|wurden|werden|Präteritum (vorgestern), Subjekt eine Ausstellung (eine Sache): wurde eröffnet.
+Im Kunstunterricht werden die bunten Papierstreifen zuerst mit der Schere in kleine Stücke {_}.|schneiden|geschnitten|schneiden|geschneidet|Präsens im Passiv: werden + Partizip. Von schneiden: geschnitten.
+Zwei Spielerinnen unserer Mannschaft {_} seit dem Spiel am Samstag verletzt und können nicht trainieren.||sind|werden|wird|Zustand (seit Samstag): Die Verletzung ist noch da. Also sein + Partizip: sind verletzt.
+Letzte Nacht wurden viele Keller in unserer Straße {_} das Hochwasser beschädigt.||durch|von|bei|Präteritum im Passiv: Die Ursache steht hier mit durch + Akkusativ: durch das Hochwasser. Nach von steht der Dativ.
+Beim Tag der offenen Tür letzten Samstag {_} die neuen Physikräume erstmals besichtigt werden.|dürfen|durften|durfte|darf|Modalverb im Passiv, im Präteritum (letzten Samstag), Subjekt die neuen Physikräume (mehrere): durften + Partizip + werden.
+Jetzt {_} du jeden Dienstag nach dem Schwimmen von deiner Oma abgeholt.||wirst|wird|werdet|Präsens (jetzt jeden Dienstag), Subjekt du: wirst abgeholt.
+Mein Onkel ist ganz aufgeregt, weil er gerade eben vom Lokalfernsehen gefilmt {_} ist.||worden|geworden|gewesen|Perfekt im Passiv (gerade eben): ist + Partizip + worden. Im Nebensatz: gefilmt worden ist.
+Wir verstehen nicht, warum die Bundesjugendspiele letzte Woche so kurzfristig abgesagt {_}.||wurden|werden|worden|Präteritum (letzte Woche), Subjekt die Bundesjugendspiele (mehrere): wurden abgesagt. Im Nebensatz steht wurden am Ende.||worden sind
+Bei der Feier in der Turnhalle konnten die Durchsagen gestern wegen des Echos kaum verstanden {_}.||werden|worden|wurden|Modalverb im Passiv, auch im Präteritum: konnten + Partizip + werden. Also: konnten verstanden werden.
+Auf dem Pausenhof ist es gerade sehr laut, weil die Basketballkörbe ausgetauscht {_}.||werden|wird|werdet|Präsens (gerade), Subjekt die Basketballkörbe (mehrere): werden ausgetauscht. Im Nebensatz steht werden am Ende.
+Letztes Jahr wurde der Text für unser Abschlusslied von zwei Schülerinnen der 10a {_}.|schreiben|geschrieben|schreiben|geschreibt|Präteritum im Passiv: wurde + Partizip. Von schreiben: geschrieben.`},
+ {stage:105, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Im Werkraum werden jeden Mittwoch alle Sägen und Bohrer [kontrollieren].|kontrolliert|kontrollierte|kontrolliere|Präsens im Passiv: werden + Partizip. Also: werden kontrolliert.
+Unser Kunstprojekt ist sogar in der Zeitung erwähnt [geworden].|worden|werden|gewesen|Perfekt im Passiv: ist + Partizip + worden. Also: ist erwähnt worden.
+Nach dem Wasserrohrbruch mussten gestern alle Büros im Erdgeschoss geräumt werden.|-|||Der Satz ist richtig. Modalverb im Passiv, auch im Präteritum: mussten + Partizip + werden.
+Unser Klassenzimmer [hat] schon mit neuen Tischen und Stühlen ausgestattet worden.|ist|wird|sind|Das Perfekt im Passiv bildest du mit sein: ist + Partizip + worden. Also: ist ausgestattet worden.|war
+Letzten Montag [wird] in der Aula ein Film über Wale gezeigt, danach redeten wir lange darüber.|wurde|werde|werden|Präteritum (letzten Montag, redeten), Subjekt ein Film (einer): wurde gezeigt.
+Am Wandertag wird jede Gruppe von einer Lehrkraft und einer Mutter begleitet.|-|||Der Satz ist richtig. Präsens im Passiv, Subjekt jede Gruppe (eine): wird begleitet.
+Im letzten Schuljahr [wurde] zwei neue Sportlehrerinnen an unserer Schule eingestellt.|wurden|werden|worden|Präteritum (im letzten Schuljahr), Subjekt zwei neue Sportlehrerinnen (mehrere): wurden eingestellt.
+Nach dem Schulfest wurden alle Bänke von den Achtklässlern in den Keller [tragen].|getragen|getragt|tragte|Präteritum im Passiv: wurden + Partizip. Von tragen: getragen.
+Die Spielerinnen sind nach dem Finale von ihren Familien umarmt [geworden].|worden|wurden|werden|Perfekt im Passiv: sind + Partizip + worden. Also: sind umarmt worden.
+Das Jugendzentrum in unserer Straße ist inzwischen von der Stadt erweitert worden.|-|||Der Satz ist richtig. Perfekt im Passiv (inzwischen): ist + Partizip + worden.
+Nächsten Samstag [wird] ich von meiner Patentante ins Musical mitgenommen, darauf freue ich mich sehr.|werde|wirst|werdet|Präsens (nächsten Samstag), Subjekt ich: werde mitgenommen.
+Nach dem trockenen Sommer ist die Wiese hinter unserer Schule ganz braun geworden.|-|||Der Satz ist richtig. Hier steht kein Passiv: Die Wiese ist braun geworden, wie: Er ist Bäcker geworden. „Geworden“ steht hier allein, ohne ein zweites Partizip davor.
+Die neuen Laptops im Computerraum [darf] nur mit Erlaubnis eingeschaltet werden.|dürfen|dürft|darfst|Modalverb im Passiv, Subjekt die neuen Laptops (mehrere): dürfen + Partizip + werden.|durften
+Letzten Sommer wurde ich bei meiner Bewerbung für das Praktikum von meiner Tante unterstützt.|-|||Der Satz ist richtig. Präteritum (letzten Sommer), Subjekt ich: wurde unterstützt.
+Gestern [werden] die Zeugnisse erst in der letzten Stunde ausgeteilt, und alle mussten lange warten.|wurden|wurde|wird|Präteritum (gestern, mussten), Subjekt die Zeugnisse (mehrere): wurden ausgeteilt.
+Ich weiß nicht, ob die Anmeldungen für den Wandertag schon gezählt [geworden] sind.|worden|werden|wurden|Perfekt im Passiv: sind + Partizip + worden. Im Nebensatz: gezählt worden sind.`},
+ {stage:106, kind:"cloze", hint:"Indirekte Rede in der Schriftsprache: Welche Form passt?", data:`Die Handballtrainerin sagt, die Mannschaft {_} sich vor jedem Spiel zwanzig Minuten einlaufen.|müssen|müsse|muss|musste|Forderung in der indirekten Rede, also Konjunktiv I von müssen: müsse.
+Die Bibliothekarin sagte uns, der zweite Band der Reihe {_} leider noch ausgeliehen.|sein|sei|ist|sind|Indirekte Rede nach sagte, also Konjunktiv I von sein: sei.
+Hendrik rief: „Mein Rucksack fehlt!“ Er erklärte der Lehrerin, {_} Rucksack fehle.||sein|mein|ihr|Wörter wie ich und mein wechseln in der indirekten Rede. Hendrik spricht über sich: aus ich wird er, aus mein wird sein.||der;Hendriks
+Im Verkehrsfunk hieß es, auf der A9 bei Nürnberg {_} es nach einem Unfall einen langen Stau.|geben|gebe|gibt|gab|Indirekte Rede nach hieß es, also Konjunktiv I von geben: gebe.
+Der Trainer sagte der Zeitung, die Mannschaft {_} in dieser Saison noch kein Heimspiel verloren.|haben|habe|hat|hatte|Vergangenheit in der indirekten Rede: Konjunktiv I von haben + Partizip, also habe … verloren.
+Am Schwarzen Brett teilt die SMV mit, alle Plätze für das Volleyballturnier {_} schon vergeben.|sein|seien|sind|sei|Subjekt im Plural (alle Plätze), also Konjunktiv I von sein: seien.
+Ronja erzählte, dass ihr Bruder seit Montag im Krankenhaus {_}.|liegen|liege|liegt|lag|Indirekte Rede mit dass: Das Verb steht am Ende, auch im Konjunktiv I von liegen: dass … liege.
+Der Schiedsrichter erklärte, der verletzte Spieler {_} nach der Pause wieder mitspielen.|dürfen|dürfe|darf|durfte|Indirekte Rede nach erklärte, also Konjunktiv I von dürfen: dürfe.|darfst
+Der Chorleiter sagte, die nächste Probe {_} ausnahmsweise in der Aula statt.|stattfinden|finde|findet|finden|Indirekte Rede nach sagte, also Konjunktiv I von stattfinden: finde … statt.
+Selin rief: „Ich habe den Schlüssel gefunden!“ Ihre Mutter erzählte später, {_} habe ihn gefunden.||sie|ich|er|Wörter wie ich und mein wechseln in der indirekten Rede. Selin spricht über sich: aus ich wird sie.||Selin
+Beim Elternabend erzählte die neue Rektorin, sie {_} früher selbst Schülersprecherin gewesen.|sein|sei|ist|sind|Vergangenheit in der indirekten Rede: Konjunktiv I von sein + Partizip, also sei … gewesen.|habe
+Der Vorstand des Sportvereins schreibt in seiner Mail, jedes Mitglied {_} beim Sommerfest eine Schicht am Grill übernehmen.|sollen|solle|soll|sollst|Forderung in der indirekten Rede, also Konjunktiv I von sollen: solle.
+Bei der Siegerehrung erklärte Merve, sie {_} für den Wettkampf jeden Morgen im Freibad trainiert.|haben|habe|hat|hatte|Vergangenheit in der indirekten Rede: Konjunktiv I von haben + Partizip, also habe … trainiert.
+Die Klassenlehrerin schreibt im Elternbrief, die Fotografin {_} am Dienstag für das Klassenfoto in die Schule.|kommen|komme|kommt|kam|Indirekte Rede nach schreibt, also Konjunktiv I von kommen: komme.
+Nach dem Sehtest erklärte mir die Augenärztin, ich {_} auf dem linken Auge leicht kurzsichtig.|sein|sei|bin|seie|Indirekte Rede nach erklärte, also Konjunktiv I von sein, auch bei ich: sei.
+Der Hausmeister sagte, man {_} die Musikinstrumente ab Montag im neuen Lagerraum abstellen.|können|könne|kann|konnte|Indirekte Rede nach sagte, also Konjunktiv I von können: könne.|kannst
+Frau Seidel sagte: „Meine Sprechstunde fällt aus.“ Auf der Schulhomepage stand dann, {_} Sprechstunde falle aus.||ihre|meine|seine|Wörter wie ich und mein wechseln in der indirekten Rede. Frau Seidel spricht über sich: aus ich wird sie, aus meine wird ihre.||die;diese;Frau Seidels
+Der Wetterdienst meldet, es {_} am Wochenende in ganz Bayern deutlich kälter.|werden|werde|wird|wurde|Indirekte Rede nach meldet, also Konjunktiv I von werden: werde.
+Die Veranstalterin gab bekannt, der Flohmarkt auf dem Rathausplatz {_} schon ausgebucht.|sein|sei|ist|war|Indirekte Rede nach gab bekannt, also Konjunktiv I von sein: sei.
+Unser Klassenlehrer versprach, er {_} uns die Fotos vom Ausflug bald schicken.|werden|werde|wird|wurde|Zukunft in der indirekten Rede: Konjunktiv I von werden + Infinitiv, also werde … schicken.
+Die Kassenwartin berichtete bei der Versammlung, der Verein {_} im letzten Jahr viele neue Mitglieder gewonnen.|haben|habe|hat|hatte|Vergangenheit in der indirekten Rede: Konjunktiv I von haben + Partizip, also habe … gewonnen.
+Unsere Nachbarin erzählte, sie bleibe heute zu Hause, weil ihr der Rücken {_}.|schmerzen|schmerze|schmerzt|schmerzen|Auch im Nebensatz der indirekten Rede steht Konjunktiv I von schmerzen: weil … schmerze.|schmerzst
+Die Stadtwerke teilten mit, die Linie 5 {_} in den Sommerferien nur jede halbe Stunde.|fahren|fahre|fährt|fuhr|Indirekte Rede nach teilten mit, also Konjunktiv I von fahren, ohne ä: fahre.
+Die Stadträtin forderte in einem Interview, die Stadt {_} schnell mehr sichere Radwege bauen.|müssen|müsse|muss|mussten|Forderung in der indirekten Rede, also Konjunktiv I von müssen, mit ü: müsse.
+Die Schulleitung meldete, zwei Fenster in der Sporthalle {_} seit dem Sturm undicht.|sein|seien|sind|sei|Subjekt im Plural (zwei Fenster), also Konjunktiv I von sein: seien.
+Die Spieler jubelten: „Wir sind Meister!“ Am Montag schrieb die Zeitung, {_} seien Meister.||sie|wir|ihr|Wörter wie ich und wir wechseln in der indirekten Rede. Die Spieler sprechen über sich: aus wir wird sie.||die Spieler
+Der Mechaniker schrieb in seiner Nachricht, unser altes Auto {_} dringend neue Reifen.|brauchen|brauche|braucht|brauchst|Indirekte Rede nach schrieb, also Konjunktiv I von brauchen: brauche.
+Vor der Klassensprecherwahl kündigte Nico an, er {_} sich um einen neuen Kicker für den Pausenhof kümmern.|wollen|wolle|will|willst|Indirekte Rede nach kündigte an, also Konjunktiv I von wollen: wolle.`},
+ {stage:106, kind:"fehler", hint:"Fehlerjagd in der Schriftsprache: Tippe auf das falsche Wort.", data:`Ein Sprecher der Feuerwehr sagte, der Brand in der Lagerhalle [ist] inzwischen gelöscht.|sei|seie|sind|Indirekte Rede in der Schriftsprache, also Konjunktiv I von sein: sei.
+Moritz sagte am Telefon: „Mein Zug hat Verspätung.“ Sein Vater erzählte, [mein] Zug habe Verspätung.|sein|ihr|dein|Wörter wie ich und mein wechseln in der indirekten Rede. Moritz spricht über sich: aus ich wird er, aus mein wird sein.|der
+Die Gemeinde teilte mit, das Freibad öffne in diesem Jahr schon Anfang Mai.|-|||Der Satz ist richtig: indirekte Rede mit Konjunktiv I von öffnen: öffne.
+Der Kapitän der Handballmannschaft erklärte, das Team [seie] bestens vorbereitet.|sei|ist|sind|Konjunktiv I von sein bei er, sie, es heißt sei, ohne -e am Ende.
+Laut Vereinszeitung sei das Heimspiel am Samstag schon ausverkauft.|-|||Der Satz ist richtig: Mit laut gibst du wieder, was jemand gesagt hat. Konjunktiv I von sein: sei.
+Die Bäckerei am Marktplatz schreibt auf ihrem Schild, sie [hat] ab Januar neue Öffnungszeiten.|habe|hatte|hast|Indirekte Rede in der Schriftsprache, also Konjunktiv I von haben: habe.
+Tim rief: „Ich brauche Hilfe!“ Seine Schwester sagte der Lehrerin, er brauche Hilfe.|-|||Der Satz ist richtig: Aus ich wird er, dazu Konjunktiv I brauche.
+Am Abend meldete die Polizei, die Straße zum Skigebiet [ist] wegen Lawinengefahr gesperrt.|sei|seie|seien|Konjunktiv I (sei) sieht anders aus als das Präsens (ist), also steht in der Schriftsprache sei.
+Die Schulleitung schrieb, dass die Heizung im Musikraum wieder [funktioniert].|funktioniere|funktionieren|funktionierst|Indirekte Rede mit dass in der Schriftsprache: Das Verb steht am Ende, im Konjunktiv I: dass … funktioniere.
+Der Hausmeister sagte, er [nimmt] Fundsachen nur noch bis Freitag an.|nehme|nahm|nimmst|Konjunktiv I von annehmen bei er, sie, es: Infinitiv ohne -n, also nehme … an.
+Der Arzt sagte meinem Bruder, er müsse die Tabletten drei Tage lang nehmen.|-|||Der Satz ist richtig: Konjunktiv I von müssen bei er: müsse.
+Clara sagte: „Ich fehle morgen.“ Die Trainerin erklärte, [ich] fehle morgen.|sie|er|wir|Wörter wie ich und mein wechseln in der indirekten Rede. Clara spricht über sich: aus ich wird sie.|Clara
+Der Schulleiter erklärte, die neue Pausenregel [gilt] ab sofort für alle Klassen.|gelte|gilte|galt|Indirekte Rede in der Schriftsprache, also Konjunktiv I von gelten: gelte.
+Die SMV forderte, jede Klasse solle nach dem Schulfest ihre Tische selbst abbauen.|-|||Der Satz ist richtig: Forderung im Konjunktiv I von sollen: solle.
+Deniz erzählte dem Reporter, er [macht] schon seit drei Jahren beim Stadtlauf mit.|mache|machst|machen|Konjunktiv I von mitmachen bei er: der Infinitiv ohne -n, also mache … mit.
+Die Schüler der 8a sagten: „Unser Ausflug fällt aus.“ Die Sekretärin erklärte später, [unser] Ausflug falle aus.|ihr|euer|dein|Wörter wie ich und mein wechseln in der indirekten Rede. Die Schüler sprechen über sich: aus wir wird sie, aus unser wird ihr.|der`},
+ {stage:108, kind:"cloze", hint:"Relativsatz in der Schriftsprache: Was passt?", data:`Der Rucksack, {_} ich mir für die Wanderung ausgeliehen habe, hat leider ein Loch.||den|der|dem|Wen oder was habe ich mir ausgeliehen? Den Rucksack: Akkusativ, der-Wort: den.||welchen
+Die Woche, in {_} wir unser Betriebspraktikum machen, beginnt direkt nach den Pfingstferien.||der|die|dem|Im Aufsatz steht bei einer Zeit kein wo. Präposition in bei einer Zeit: Dativ. Die Woche ist ein die-Wort: in der.||welcher
+Das Turnier, {_} jedes Jahr im Juli stattfindet, fällt diesmal wegen der Baustelle aus.||das|dass|dessen|Wer oder was findet statt? Das Turnier: Nominativ, das-Wort: das mit einem s.||welches
+Die Fünftklässler, {_} wir am ersten Schultag das Schulhaus zeigen, sind oft noch sehr aufgeregt.||denen|den|die|Wem zeigen wir das Schulhaus? Den Fünftklässlern (Plural): Dativ, denen.||welchen
+Der Hausmeister, {_} Werkstatt im Keller liegt, repariert auch unsere kaputten Stühle.||dessen|deren|dem|Wessen Werkstatt? Die Werkstatt des Hausmeisters (der-Wort): Genitiv, dessen.
+Unser Klassenzimmer bekommt endlich den Beamer, {_} wir uns schon seit Monaten wünschen.||den|der|dem|Wen oder was wünschen wir uns? Den Beamer: Akkusativ, der-Wort: den.||welchen
+Unser Trainer hat alles, {_} nach dem Heimsieg in der Kabine lag, in eine Kiste gelegt.||was|das|dass|Nach alles steht im Aufsatz was: alles, was.
+Die Nachbarin, {_} wir zum 80. Geburtstag gratuliert haben, hat uns zum Kaffee eingeladen.||der|die|dem|Wem haben wir gratuliert? Der Nachbarin: Dativ, die-Wort: der.||welcher
+Frau Huber hat endlich einen Schüler gefunden, {_} beim Schulfest den Kuchenverkauf leitet.||der|den|dem|Wer leitet den Kuchenverkauf? Der Schüler: Nominativ, der-Wort: der.||welcher
+Das Thema, über {_} wir im Klassenrat am längsten diskutiert haben, war die neue Pausenregel.||das|dem|den|Präposition über bei diskutieren: Akkusativ. Das Thema ist ein das-Wort: über das.||welches
+Der Schüler, {_} der Schulleiter die Urkunde überreicht hat, ist der Sieger des Vorlesewettbewerbs.||dem|den|der|Wem hat der Schulleiter die Urkunde überreicht? Dem Schüler: Dativ, dem.||welchem
+Der Kuchen, {_} du zum Sommerfest gebacken hast, war nach zehn Minuten aufgegessen.||den|das|dem|Wen oder was hast du gebacken? Den Kuchen: Akkusativ, der-Wort: den.||welchen
+Am liebsten mag ich Aufgaben, {_} man lange nachdenken muss.||bei denen|wo|bei den|Aufgaben sind kein Ort. Dann steht Präposition und Relativpronomen: bei denen (Plural, Dativ).||bei welchen;über die;über welche;in denen;in welchen
+Die Autorin, {_} Buch wir im Deutschunterricht behandeln, kommt nächste Woche an unsere Schule.||deren|dessen|die|Wessen Buch? Das Buch der Autorin (die-Wort): Genitiv, deren.|denen
+Die Läuferinnen, {_} beim Stadtlauf die ersten drei Plätze belegt haben, kommen alle aus unserem Verein.||die|denen|deren|Wer hat die Plätze belegt? Die Läuferinnen (Plural): Nominativ, die.||welche
+Meine Großeltern, bei {_} ich in den Sommerferien immer zwei Wochen verbringe, haben einen großen Garten.||denen|den|die|Nach der Präposition bei steht der Dativ. Großeltern sind Plural: bei denen.||welchen
+Das Kind, {_} der rote Turnbeutel gehört, soll bitte ins Sekretariat kommen.||dem|das|den|Wem gehört der Turnbeutel? Dem Kind (das-Wort): Dativ, dem.||welchem
+Das Referat, {_} Ole über die Römer gehalten hat, war das beste in der ganzen Klasse.||das|was|dass|Wen oder was hat Ole gehalten? Das Referat: Akkusativ, das-Wort: das.|dessen|welches
+Die Ärztin, {_} meinen Opa am Knie operiert hat, arbeitet im Kreiskrankenhaus.||die|der|den|Wer hat operiert? Die Ärztin: Nominativ, die-Wort: die.||welche
+In den Sommerferien zelten wir immer dort, {_} der Fluss einen kleinen Sandstrand hat.||wo|was|die|Nach dort steht wo: dort, wo.
+Die Schulleiterin, {_} wir zum Jubiläum ein Plakat geschenkt haben, hat es im Flur aufgehängt.||der|die|denen|Wem haben wir das Plakat geschenkt? Der Schulleiterin: Dativ, die-Wort: der.||welcher
+Der Wettbewerb, für {_} sich schon zwanzig Schüler angemeldet haben, findet im März in der Aula statt.||den|dem|der|Nach der Präposition für steht der Akkusativ. Der Wettbewerb ist ein der-Wort: für den.||welchen
+Hast du den Schlüssel gesehen, {_} ich gestern auf den Küchentisch gelegt habe?||den|der|dem|Wen oder was habe ich hingelegt? Den Schlüssel: Akkusativ, der-Wort: den.||welchen
+Alle Eltern, {_} Kinder am Skikurs teilnehmen, bekommen am Freitag einen Brief von der Schule.||deren|denen|dessen|Wessen Kinder? Die Kinder der Eltern (Plural): Genitiv, deren.|die
+Der Förster, mit {_} wir in der Projektwoche Bäume gepflanzt haben, kennt jede Vogelart im Wald.||dem|den|der|Nach der Präposition mit steht der Dativ. Der Förster ist ein der-Wort: mit dem.||welchem
+Die Teilnehmer, {_} der Workshop gefallen hat, können sich für den nächsten Termin eintragen.||denen|den|die|Wem hat der Workshop gefallen? Den Teilnehmern (Plural): Dativ, denen.||welchen
+Die Klassenfahrt, an {_} ich mich noch gut erinnere, ging in der siebten Klasse nach Berlin.||die|der|den|Präposition an bei sich erinnern: Akkusativ. Die Klassenfahrt ist ein die-Wort: an die.||welche
+Ich warte schon lange auf den Moment, {_} wir endlich die Zeugnisse bekommen.||in dem|wo|den|Nach einer Zeit steht im Aufsatz kein wo. Man sagt in dem Moment: der-Wort, Dativ, in dem.||in welchem
+Der Pullover, den ich für die Skifreizeit {_}, ist viel zu warm.|einpacken, Perfekt|eingepackt habe|habe eingepackt|eingepackt hat|Im Relativsatz steht das Verb am Ende. Im Perfekt steht habe ganz am Ende: den ich eingepackt habe.
+Meine Schwester hat die Führerscheinprüfung beim ersten Versuch bestanden, {_} unsere Eltern sehr freut.||was|das|dass|Der Relativsatz meint den ganzen Satz davor (die bestandene Prüfung). Dann steht was.
+Das Konzert, auf {_} ich mich seit Wochen freue, beginnt um acht Uhr.||das|dem|den|Präposition auf bei sich freuen auf: Akkusativ. Das Konzert ist ein das-Wort: auf das.||welches
+Die beiden Lehrer, die uns im Schullandheim {_}, gehen im Sommer in Rente.|betreuen, Perfekt|betreut haben|haben betreut|betreut hat|Im Relativsatz steht das Verb am Ende. Im Perfekt steht haben ganz am Ende: die uns betreut haben.
+In der Zeit, {_} unsere Klassenlehrerin krank ist, haben wir Vertretung bei Herrn Roth.||in der|wo|an der|Nach einer Zeit steht im Aufsatz kein wo. Man sagt in der Zeit: die-Wort, Dativ, in der.||in welcher
+Das Gedicht, das wir bis Freitag {_}, hat vier Strophen.|müssen, auswendig lernen|auswendig lernen müssen|müssen auswendig lernen|auswendig müssen lernen|Im Relativsatz steht das Verb am Ende, erst der Infinitiv, dann das Modalverb: auswendig lernen müssen.
+Der Juni ist der Monat, {_} bei uns in der Familie die meisten Geburtstage gefeiert werden.||in dem|wo|an dem|Nach einer Zeit steht im Aufsatz kein wo. Der Monat ist ein der-Wort, Dativ: in dem.||in welchem`},
+ {stage:108, kind:"fehler", hint:"Fehlerjagd in der Schriftsprache: Tippe auf das falsche Wort.", data:`Die Kurse, [wo] am Nachmittag stattfinden, sind für alle freiwillig.|die|denen|deren|Kurse sind kein Ort. Wer oder was findet statt? Die Kurse (Plural): Nominativ, die.|welche
+Der Lehrer, [den] wir zum Abschied eine Karte geschrieben haben, war sehr gerührt.|dem|der|denen|Wem haben wir eine Karte geschrieben? Dem Lehrer: Dativ, dem.|welchem
+Die Bäckerei, [dessen] Brezeln die besten im ganzen Ort sind, hat montags geschlossen.|deren|denen|die|Wessen Brezeln? Die Brezeln der Bäckerei (die-Wort): Genitiv, deren.
+Im Herbst fährt unsere Klasse in eine Jugendherberge, wo jedes Zimmer ein eigenes Bad hat.|-|||Richtig: Wo hat jedes Zimmer ein Bad? In der Jugendherberge. Bei einem Ort mit Wo? geht wo. Auch richtig: in der.
+Das Zelt, [was] wir für die Ferienfreizeit gekauft haben, war nicht wasserdicht.|das|dass|dessen|Nach einem Nomen wie das Zelt steht das, mit einem s: das Zelt, das.|welches
+Wir haben eine neue Mitschülerin, [der] erst im Oktober aus Kiel zugezogen ist.|die|den|das|Wer ist zugezogen? Die Mitschülerin (die-Wort): Nominativ, die.|welche
+Die Kinder, [den] wir beim Ferienprogramm die Spielregeln erklären, sind zwischen sechs und acht Jahre alt.|denen|die|deren|Wem erklären wir die Spielregeln? Den Kindern (Plural): Dativ, denen.|welchen
+Die Schiedsrichter, denen wir in der Halbzeit Wasser gebracht haben, bedanken sich bei uns.|-|||Richtig: Wem haben wir Wasser gebracht? Den Schiedsrichtern (Plural): Dativ, denen.
+Unser Klassenlehrer, [deren] Sohn in die Parallelklasse geht, ist bei der Freiwilligen Feuerwehr.|dessen|dem|der|Wessen Sohn? Der Sohn unseres Klassenlehrers (der-Wort): Genitiv, dessen.
+Der Taschenrechner, [der] ich mir von Nico geliehen habe, funktioniert nicht mehr.|den|dem|die|Wen oder was habe ich mir geliehen? Den Taschenrechner: Akkusativ, der-Wort: den.|welchen
+Im Fundbüro lag leider nichts, was meinem Bruder gehört.|-|||Richtig: Nach nichts steht was: nichts, was.
+Im Sportunterricht lernen wir Übungen, [wo] wir auch zu Hause machen können.|die|der|was|Übungen sind kein Ort. Wen oder was können wir machen? Die Übungen (Plural): Akkusativ, die.|welche
+Am Montag stellt sich in der Aula der Handballverein vor, für [dem] ich seit drei Jahren spiele.|den|der|das|Nach der Präposition für steht der Akkusativ. Der Handballverein ist ein der-Wort: für den.|welchen
+Alles, [das] wir für den Ausflug brauchen, steht auf der Liste an der Tafel.|was|dass|dem|Nach alles steht im Aufsatz was: alles, was.
+Für den Kindergeburtstag suchen wir noch ein Spiel, bei dem auch die Kleinen mitmachen können.|-|||Richtig: Ein Spiel ist kein Ort. Dann steht Präposition und Relativpronomen: bei dem (das-Wort, Dativ).
+Ich vermisse meine beste Freundin sehr, mit [die] ich früher jeden Samstag Volleyball gespielt habe.|der|den|denen|Nach der Präposition mit steht der Dativ. Die Freundin ist ein die-Wort: mit der.|welcher
+Der Kalender, [denen] wir in der Projektwoche gebastelt haben, hängt im Klassenzimmer.|den|dem|die|Wen oder was haben wir gebastelt? Den Kalender: Akkusativ, der-Wort: den. „denen“ steht nur im Dativ Plural.|welchen
+Die Schülerinnen, deren Plakat den Wettbewerb gewonnen hat, dürfen es im Rathaus ausstellen.|-|||Richtig: Wessen Plakat? Das Plakat der Schülerinnen (Plural): Genitiv, deren.
+Die Jacke, [den] ich im Schlussverkauf gekauft habe, ist leider zu klein.|die|der|das|Die Jacke ist ein die-Wort. Wen oder was habe ich gekauft? Die Jacke: Akkusativ, die.|welche
+Der Film, [wo] wir uns vor den Ferien in der Aula angesehen haben, war sehr spannend.|den|der|dem|Ein Film ist kein Ort. Wen oder was haben wir uns angesehen? Den Film: Akkusativ, der-Wort: den.|welchen
+Zum Fasching trage ich das Kostüm, [dass] meine Oma mir aus alten Vorhängen genäht hat.|das|dem|dessen|Das Kostüm ist ein das-Wort. Wen oder was hat meine Oma genäht? Das Kostüm: Akkusativ, das mit einem s. „dass“ ist nie ein Relativpronomen.|welches`},
+ {stage:109, kind:"cloze", hint:"Schriftsprache: Was passt in einen Aufsatz?", data:`Für den Praktikumstag in der Bank braucht mein Cousin ordentliche {_}: ein Hemd, eine Stoffhose und feste Schuhe.||Kleidung|Klamotten|Kleidungen|Klamotten ist Umgangssprache, im Aufsatz schreibst du Kleidung. Kleidung hat hier keinen Plural.||Kleidungsstücke;Kleider
+{_} Albers eröffnete am Freitag das Sommerfest mit ihrer kurzen Rede.||Frau|Die Frau|Der Frau|Im Aufsatz steht hier kein Artikel vor dem Namen: Frau Albers. Der Frau ist auch der falsche Fall.|Die
+Bei der Tombola des Sportvereins kam viel {_} für neue Trikots zusammen.||Geld|Kohle|Knete|Kohle und Knete sind Umgangssprache, im Aufsatz schreibst du Geld.||Spendengeld
+Erst nach dem dritten Versuch hat Jannik die neue Formel in Physik {_}.||verstanden|kapiert|gecheckt|Kapieren und checken sind Umgangssprache, im Aufsatz schreibst du verstanden.||begriffen;gelernt;geübt
+Die Anweisungen {_} waren beim Turnier für alle Spielerinnen klar.|Trainerin|der Trainerin|von der Trainerin|von die Trainerin|Im Aufsatz steht der Genitiv statt von: die Anweisungen der Trainerin. Nach von steht der Dativ: von der Trainerin.||unserer Trainerin;eurer Trainerin;ihrer Trainerin;einer Trainerin
+Die Turnhalle ist für das Schulfest zu klein. {_} fehlt ein Vorhang für die Aufführung.||Außerdem|Und dann|Deshalb|„Und dann“ am Satzanfang wirkt im Aufsatz mündlich. Das Wort deshalb passt nicht zur Bedeutung. Hier kommt ein weiterer Nachteil dazu. Im Aufsatz beginnt der Satz mit dem Verbindungswort außerdem.||Zudem;Darüber hinaus;Zusätzlich;Ebenso;Ferner;Überdies;Weiterhin;Des Weiteren;Daneben
+Auf der Klassenfahrt durften alle am Sonntag bis neun Uhr {_}.||schlafen|pennen|geschlafen|Pennen ist Umgangssprache, im Aufsatz schreibst du schlafen. Nach durften steht der Infinitiv.|pennt|ausschlafen
+Als der Alarm losging, ist der Dieb mit einem Fahrrad {_}.||geflohen|abgehauen|geflieht|Abhauen ist Umgangssprache, im Aufsatz schreibst du geflohen. Das Partizip von fliehen ist geflohen.|abgehaut|entkommen;geflüchtet;weggefahren;davongefahren;verschwunden
+Beim Elternabend hat {_} Huber seine Pläne für die neue Saison der Fußball-AG vorgestellt.||Herr|der Herr|der Herrn|Im Aufsatz steht hier kein Artikel vor dem Namen: Herr Huber. Herrn ist hier die falsche Form.|Herrn
+Die Tür {_} klemmt nach dem Sturm am Montag.|Geräteschuppen|des Geräteschuppens|vom Geräteschuppen|des Geräteschuppen|Im Aufsatz steht der Genitiv statt von: die Tür des Geräteschuppens. Beim der-Wort bekommt das Nomen im Genitiv meist -s oder -es.||unseres Geräteschuppens;zum Geräteschuppen
+Beim Sommerfest bastelten die kleinen {_} aus der ersten Klasse Papierblumen.||Kinder|Kids|Knirpse|Kids und Knirpse sind Umgangssprache, im Aufsatz schreibst du Kinder.||Schüler;Schülerinnen;Grundschüler;Erstklässler
+Zuerst besichtigte die Klasse den Dom. {_} besuchte sie das Stadtmuseum.||Anschließend|Und dann|Deshalb|„Und dann“ am Satzanfang wirkt im Aufsatz mündlich. Das Wort deshalb passt nicht zur Bedeutung. Im Aufsatz beginnt der Satz mit einem Verbindungswort: anschließend.||Danach;Dann;Später;Daraufhin;Zuletzt;Schließlich;Darauf;Zum Schluss
+Am Samstag lief im Schullandheim ein lustiger Film {_}.||im Fernsehen|in der Glotze|in der Flimmerkiste|Glotze und Flimmerkiste sind Umgangssprache, im Aufsatz schreibst du im Fernsehen.||auf dem Fernseher;im TV
+In der Projektwoche arbeitete Nico mit seinem besten {_} aus der Parallelklasse zusammen.||Freund|Kumpel|Buddy|Kumpel und Buddy sind Umgangssprache, im Aufsatz schreibst du Freund.||Schulfreund
+Am Ende des Sportfests überreichte {_} Kühn, unser Schulleiter, den besten Läuferinnen den Pokal.||Herr|der Herr|dem Herrn|Im Aufsatz steht hier kein Artikel vor dem Namen: Herr Kühn. Dem Herrn ist auch der falsche Fall.|der
+In der großen Pause gab es auf dem Pausenhof {_} zwischen zwei Klassen.||Streit|Zoff|Krach|Zoff und Krach sind Umgangssprache, im Aufsatz schreibst du Streit.||Ärger;Auseinandersetzungen;Konflikte;Streitigkeiten;einen Streit;Unruhe
+Der Rucksack {_} lag nach dem Sportunterricht noch im Umkleideraum.|mein Bruder|meines Bruders|von meinem Bruder|meinem Bruder|Im Aufsatz steht der Genitiv statt von: der Rucksack meines Bruders.
+Die Aufführung der Tanz-AG war {_} spannend, alle Zuschauer klatschten lange.||sehr|voll|mega|Voll und mega vor einem Adjektiv sind Umgangssprache, im Aufsatz schreibst du sehr.||äußerst;besonders;wirklich;ausgesprochen;ziemlich;extrem
+Am Morgen regnete es stark. {_} fiel der Wandertag leider aus.||Deshalb|Drum|Trotzdem|Drum ist Umgangssprache, das Wort trotzdem passt nicht zur Bedeutung. Im Aufsatz beginnt der Satz mit einem Verbindungswort: deshalb.||Deswegen;Darum;Daher;Somit;Folglich;Dadurch
+In der Jugendherberge teilte sich der Klassensprecher {_} mit drei Jungen aus seiner Klasse.||ein Zimmer|eine Bude|eine Zimmer|Bude ist Umgangssprache, im Aufsatz schreibst du Zimmer. Zimmer ist ein das-Wort: ein Zimmer.||einen Raum;einen Schlafraum;ein Schlafzimmer;ein Mehrbettzimmer;ein Vierbettzimmer;das Zimmer;sein Zimmer;dasselbe Zimmer
+Zur Abschlussfeier haben wir {_} Lorenz, die Leiterin der Kunst-AG, eingeladen.||Frau|die Frau|der Frau|Im Aufsatz steht hier kein Artikel vor dem Namen: Frau Lorenz. Der Frau ist auch der falsche Fall.|die
+Beim Volleyballturnier spielten die {_} der 7b gegen die Jungen ihrer Klasse.||Mädchen|Mädels|Girls|Mädels und Girls sind Umgangssprache, im Aufsatz schreibst du Mädchen.||Schülerinnen;Spielerinnen
+Die Fenster {_} werden in den Sommerferien neu gestrichen.|Musiksaal|des Musiksaals|vom Musiksaal|dem Musiksaal|Im Aufsatz steht der Genitiv statt von: die Fenster des Musiksaals.||des Musiksaales;unseres Musiksaals;unseres Musiksaales;im Musiksaal
+An der großen Kreuzung regelte ein {_} den Verkehr.||Polizist|Bulle|Bullen|Bulle ist Umgangssprache und klingt abwertend, im Aufsatz schreibst du Polizist.||Polizeibeamter;Verkehrspolizist;Beamter
+Das Zeltlager am See war schön. {_} regnete es an zwei Tagen stark.||Allerdings|Blöderweise|Deshalb|Blöderweise ist Umgangssprache, das Wort deshalb passt nicht zur Bedeutung. Im Aufsatz beginnt der Satz mit dem Verbindungswort allerdings.||Jedoch;Leider
+Beim Umzug der Schulbibliothek haben die Freiwilligen den ganzen Samstag {_}.||gearbeitet|geschuftet|malocht|Schuften und malochen sind Umgangssprache, im Aufsatz schreibst du gearbeitet.||geholfen;mitgeholfen;geräumt;gepackt;geputzt
+Die Eimer der Angler waren leer: Bis zum Mittag hatten sie noch {_} gefangen.||nichts|nix|überhaupt nix|Nix ist Umgangssprache, auch in überhaupt nix. Im Aufsatz schreibst du nichts.||keinen Fisch;keine Fische;überhaupt nichts;gar nichts;rein gar nichts
+Weil es plötzlich zu hageln begann, liefen alle schnell ins Haus {_}.||hinein|rein|ein|Rein ist Umgangssprache, im Aufsatz schreibst du hinein.||herein;zurück
+Unser Nachbarsjunge heißt Moritz. Beim Basteln hat {_} den Erstklässlern geholfen.||Moritz|der Moritz|dem Moritz|Vor einem Vornamen steht im Aufsatz kein Artikel: Moritz.||er`},
+ {stage:109, kind:"fehler", hint:"Fehlerjagd: Welches Wort passt nicht in einen Aufsatz? Tippe darauf.", data:`Während der Vorlesestunde [quatschten] zwei Mädchen in der letzten Reihe.|redeten|laberten|tratschten|Quatschen ist Umgangssprache, im Aufsatz schreibst du redeten.|sprachen;plauderten;flüsterten;schwatzten;tuschelten
+Nach dem Halbmarathon waren alle Läuferinnen [platt].|erschöpft|ausgepowert|erschöpfend|Platt ist hier Umgangssprache, im Aufsatz schreibst du erschöpft.|müde;ausgelaugt;entkräftet
+Nach dem Konzert bedankte sich die Schulleiterin bei allen Sängerinnen und Sängern des Chors.|-|||Der Satz ist richtig, alle Wörter sind Schriftsprache.
+Vor der Abschlussprüfung haben wir jeden Nachmittag in der Bibliothek [gebüffelt].|gelernt|gepaukt|geackert|Büffeln ist Umgangssprache, im Aufsatz schreibst du gelernt.|geübt;wiederholt
+Im Kaufhaus wurde ein Junge beim [Klauen] ertappt.|Stehlen|Mopsen|Klemmen|Klauen ist Umgangssprache, im Aufsatz schreibst du Stehlen.|Diebstahl;Ladendiebstahl
+Nach dem verlorenen Finale saß der Torwart still in der Kabine.|-|||Der Satz ist richtig, alle Wörter sind Schriftsprache.
+Vor dem Schachturnier ist unser Trainer nervös im Flur [rumgelaufen].|herumgelaufen|umgelaufen|rumgelauft|Rum ist Umgangssprache, im Aufsatz schreibst du herum: herumgelaufen.|umhergelaufen
+Die Nummer der Akrobaten im Zirkus war [krass].|beeindruckend|mega|beeindruckt|Krass im Sinn von toll ist Umgangssprache, im Aufsatz schreibst du beeindruckend.|großartig;eindrucksvoll;fantastisch;spektakulär;hervorragend;sehenswert
+Viele Eltern hielten die neue Regel zur Pausenaufsicht für unnötig.|-|||Der Satz ist richtig, alle Wörter sind Schriftsprache.
+Ein fremder [Typ] sprach die Kinder auf dem Spielplatz an.|Mann|Kerl|Herrn|Typ ist hier Umgangssprache, im Aufsatz schreibst du Mann.|Herr;Erwachsener;Mensch
+Die Ergebnisse des Vorlesewettbewerbs erschienen gestern im Jahresbericht der Schule.|-|||Der Satz ist richtig, der Genitiv passt in den Aufsatz.
+In [Reli] haben wir letzte Woche über die großen Weltreligionen gesprochen.|Religion|Religon|Reli-Stunde|Reli ist Umgangssprache, im Aufsatz schreibst du das ganze Wort: Religion.|Religionslehre
+Vor der Geschichtsprüfung hatten viele in der Klasse [Bammel].|Angst|Muffensausen|Schiss|Bammel ist Umgangssprache, im Aufsatz schreibst du Angst.|Furcht;Prüfungsangst
+Am Wochenende besuchten wir mit unserer Lehrerin eine Ausstellung über Vulkane.|-|||Der Satz ist richtig, alle Wörter sind Schriftsprache.
+Nach der zweiten Erklärung hat Tom die Rechenregel endlich [gerafft].|verstanden|kapiert|gecheckt|Raffen in dieser Bedeutung ist Umgangssprache, im Aufsatz schreibst du verstanden.|begriffen;gelernt;erfasst;durchschaut;nachvollzogen
+Die Lesung am Samstag war [eh] schon ausverkauft.|ohnehin|ohne|ehe|Eh ist Umgangssprache, im Aufsatz schreibst du ohnehin.|sowieso
+Die Aufgaben im Physiktest waren äußerst schwierig.|-|||Der Satz ist richtig, äußerst passt als Verstärker in den Aufsatz.
+Auf dem Sportplatz war es am Nachmittag [brutal] heiß.|sehr|übelst|mordsmäßig|Brutal vor einem Adjektiv ist Umgangssprache, im Aufsatz schreibst du sehr.|äußerst;besonders;ziemlich;extrem;wirklich;ausgesprochen;überaus
+Der Aufstieg zum Gipfel war für die Wandergruppe [saumäßig] anstrengend.|äußerst|brutal|übelst|Saumäßig ist Umgangssprache, im Aufsatz schreibst du äußerst oder sehr.|sehr;besonders;ziemlich;extrem;wirklich;ausgesprochen;überaus`},
+ {stage:111, kind:"cloze", hint:"Rechtschreibung: Welches Wort ist richtig geschrieben?", data:`Auf dem {_} an der Tür des Werkraums stand die neue Raumnummer.|kleines Stück Papier|Zettel|Zetel|Zehtel|Das e ist kurz, deshalb tt: der Zettel.||Blatt
+Der Trainer hofft, {_} seine Spielerinnen am Samstag das Finale erreichen.||dass|das|dies|Hier passt weder dieses noch welches, der Nebensatz beginnt mit dass.
+Im Herbst hat der Hausmeister alle {_} um den Schulgarten neu gestrichen.|sie trennen einen Garten vom Weg, aus Holz oder Draht|Zäune|Zaune|Zeune|Im Singular heißt es der Zaun, deshalb äu: die Zäune.||Gartenzäune;Holzzäune
+Am Nachmittag wollen die Großeltern noch im Park {_}.|langsam gehen, nur zum Vergnügen|spazieren gehen|spazierengehen|spatzieren gehen|Zwei Verben schreibst du meist getrennt: spazieren gehen.|spatzierengehen|spazieren;bummeln
+Im Allgäu besichtigten wir das Schloss, {_} König Ludwig bauen ließ.||das|dass|dies|Das steht hier für das Schloss, du kannst welches einsetzen: das.||welches
+Das {_} unserer Wanderung war eine kleine Hütte am Berg.|Ort, an dem man ankommen will|Ziel|Zil|Zihl|Das lange i schreibst du hier ie: das Ziel.||Wanderziel;Endziel;Tagesziel
+Zum Kuchen stellt Oma eine {_} mit heißem Tee auf den Tisch.|Gefäß mit Henkel und Ausguss|Kanne|Kane|Kanee|Das a ist kurz, deshalb nn: die Kanne.||Teekanne
+Beim Sportfest hat {_} Wetter zum Glück den ganzen Tag gehalten.||das|dass|dessen|Hier ist das der Artikel von Wetter, du kannst dieses einsetzen: das Wetter.||dieses
+Wenn der See im Januar zufriert, wollen wir dort {_}.|mit Kufen über das Eis gleiten|Schlittschuh laufen|schlittschuhlaufen|Schlitschuh laufen|Nomen und Verb schreibst du meist getrennt: Schlittschuh laufen.|schlitschuhlaufen|eislaufen;Schlittschuh fahren
+Der Hausmeister kontrolliert {_} die Heizung im Keller.|an jedem Tag, ein Wort|täglich|taglich|teglich|Im Wort steckt der Tag, deshalb ä: täglich.||tagtäglich
+Es freut uns sehr, {_} so viele Eltern zum Sommerkonzert gekommen sind.||dass|das|dies|Hier passt weder dieses noch welches, der Nebensatz beginnt mit dass.
+Auf dem Reiterhof hat eine Stute in der Nacht ein {_} bekommen.|junges Pferd|Fohlen|Folen|Foolen|Fohlen schreibst du mit h nach dem langen o: das Fohlen.
+Auf dem Weg zum Bahnhof ist mir die {_} vom Fahrrad abgesprungen.|verbindet die Pedale mit dem Hinterrad|Kette|Kete|Kehte|Das e ist kurz, deshalb tt: die Kette.
+Für den Ausflug sollen alle eine Regenjacke {_}.|in die Tasche tun|mitnehmen|mit nehmen|mitnemen|Trennbare Verben schreibst du im Infinitiv zusammen: mitnehmen.|mit nemen|einpacken;mitbringen;einstecken
+Die Lehrerin merkte sofort, {_} in der letzten Reihe ein Stuhl fehlte.||dass|das|dies|Hier passt weder dieses noch welches, der Nebensatz beginnt mit dass.
+Vom Marktplatz aus sieht man die beiden {_} der Stadtkirche.|hohe, schmale Bauwerke|Türme|Turme|Tirme|Im Singular heißt es der Turm, im Plural mit ü: die Türme.||Kirchtürme;Glockentürme
+Nach dem Umzug hat Malte in der neuen {_} ein größeres Zimmer.|Räume für eine Familie in einem Haus|Wohnung|Wonung|Woonung|Wohnung schreibst du mit h nach dem langen o: die Wohnung.
+Das Foto, {_} an der Pinnwand hängt, zeigt unsere Klasse beim Skikurs.||das|dass|dies|Das steht hier für das Foto, du kannst welches einsetzen: das.||welches
+Die Arbeitsblätter hefte ich in eine blaue {_}.|zum Aufklappen, aus Pappe oder Kunststoff|Mappe|Mape|Mahpe|Das a ist kurz, deshalb pp: die Mappe.||Sammelmappe;Klappmappe;Sammelbox
+Den Berg hinauf gingen wir {_}, weil die Seilbahn geschlossen war.|ohne Fahrzeug|zu Fuß|zufuß|zu Fuhß|Zu und ein Nomen schreibst du meist getrennt: zu Fuß.|zufuhß
+Für die Anmeldung zum Sprachkurs brauchen wir noch deine {_}.|an sie schickt man Nachrichten im Internet|E-Mail-Adresse|E-Mail Adresse|E-Mailadresse|Hat ein Wort schon einen Bindestrich, verbindest du alle Teile mit Bindestrich: die E-Mail-Adresse.||Mailadresse
+Die Großeltern möchten {_} mit uns nach Taiwan fliegen, einen Termin gibt es noch nicht.|zu einem Zeitpunkt, den noch keiner kennt|irgendwann|irgend wann|irgendwan|Wörter wie irgendwann, irgendwo, irgendwie schreibst du zusammen: irgendwann.|irgend wan|einmal;eines Tages;später
+Im Juli spielt die Stadtkapelle im Stadtpark ein {_}.|Konzert unter freiem Himmel, mit Open Air|Open-Air-Konzert|Open-Airkonzert|Open Air Konzert|Besteht der vordere Teil aus mehreren Wörtern, verbindest du alle Teile mit Bindestrich: das Open-Air-Konzert.||Open Air;Freiluftkonzert
+Meine kleine Schwester möchte in der Musikschule {_}.|auf einem Instrument mit Tasten Musik machen|Klavier spielen|klavierspielen|klavierspilen|Nomen und Verb schreibst du meist getrennt: Klavier spielen.||Keyboard spielen;Orgel spielen`},
+ {stage:111, kind:"fehler", hint:"Fehlerjagd Rechtschreibung: Tippe auf das falsch geschriebene Wort.", exakt:true, data:`Beim [aufwärmen] in der Sporthalle hat sich Nico den Knöchel verstaucht.|Aufwärmen|aufwärmen||Nach beim wird das Verb zum Nomen und groß: beim Aufwärmen.
+Im Chemieunterricht haben wir ein [Expriment] mit Essig und Backpulver gemacht.|Experiment|Experement|Experament|Sprich das Wort in Silben, dann fehlt kein Buchstabe: Ex-pe-ri-ment.
+In der Zeitung stand heute nichts Neues über den Streik.|-|||Der Satz ist richtig: Nach nichts wird das Adjektiv zum Nomen und groß: nichts Neues.
+Wir wünschen euch für die Abschlussprüfung alles [gute].|Gute|gute||Nach alles wird das Adjektiv zum Nomen und groß: alles Gute.
+Nach dem Sieg war die [Stimung] in der Kabine großartig.|Stimmung|Stihmung|Stiemung|Das i ist kurz, deshalb mm: die Stimmung.
+Der Zug nach München fährt jeden Morgen um sieben Uhr ab.|-|||Der Satz ist richtig: Fährt kommt von fahren, deshalb ä und h.
+Nach dem Abendessen gab es im Zeltlager noch etwas [süßes].|Süßes|süßes||Nach etwas wird das Adjektiv zum Nomen und groß: etwas Süßes.
+Im Garten summt eine [Bine] um die Blumen.|Biene|Bihne|Biehne|Das lange i schreibst du hier ie: die Biene.
+Am Wochenende hat mein Vater endlich die defekte Fahrradklingel repariert.|-|||Der Satz ist richtig.
+Am Freitag geht unsere Klasse mit Frau Ott ins [Teater].|Theater|Teather|Tehater|Theater kommt aus einer anderen Sprache und beginnt mit Th: das Theater.
+In der Pause haben wir die [Leichten] Bälle ausprobiert.|leichten|Leichten||Ein Adjektiv vor einem Nomen schreibst du klein: die leichten Bälle.
+In unserer Straße werden gerade zwei neue [Hauser] gebaut.|Häuser|Heuser|Hoiser|Im Singular heißt es das Haus, deshalb äu: die Häuser.
+Unser Nachbar hat im Herbst einen Apfelbaum im Garten gepflanzt.|-|||Der Satz ist richtig.
+Die Trommler schlugen einen langsamen, gleichmäßigen [Rytmus].|Rhythmus|Rythmus|Rithmus|Rhythmus kommt aus einer anderen Sprache: Rh am Anfang, dann y und th: der Rhythmus.
+Zum Lesen braucht mein Großvater inzwischen eine Brille.|-|||Der Satz ist richtig: Nach zum wird das Verb zum Nomen und groß: zum Lesen.
+Nach der Schule hat Merle jeden Dienstag einen [Schwimkurs] im Hallenbad.|Schwimmkurs|Schwiemkurs|Schwimkurss|Das i in schwimmen ist kurz, deshalb mm: der Schwimmkurs.
+Der Busfahrer wünschte uns allen eine [Gute] Fahrt.|gute|Gute||Ein Adjektiv vor einem Nomen schreibst du klein: eine gute Fahrt.
+Beim Schwimmen im Baggersee hat Ida einen kleinen Krebs entdeckt.|-|||Der Satz ist richtig: Nach beim ist Schwimmen ein Nomen und groß.
+Für die Abschlussfeier haben wir bunte [Luftbalons] aufgehängt.|Luftballons|Luftbalonns|Luftbahlons|Ballon hat ll und ein n: die Luftballons.
+Im Frühling hat die Bäuerin auf dem Feld Möhren [gesäht].|gesät|gesäet|geseht|Gesät kommt von säen, ein h steht hier nicht: gesät.
+Im Herbst sammelt meine kleine Schwester bunte Blätter im Park.|-|||Der Satz ist richtig: Im Singular heißt es das Blatt, deshalb ä.
+Das [Thermomter] auf dem Balkon zeigte am Morgen minus fünf Grad.|Thermometer|Termometer|Termomether|Sprich das Wort in Silben, dann fehlt kein Buchstabe: Ther-mo-me-ter.
+Heute Nacht scheint der [Mont] besonders hell.|Mond|Mondt|Mohndt|Am Ende hörst du t, du schreibst d. Verlängere das Wort: die Monde, deshalb der Mond.
+Gestern hat meine Mutter alle Fenster im Wohnzimmer geputzt.|-|||Der Satz ist richtig.
+Für Rollstuhlfahrer gibt es in der Altstadt noch viele [Hindernise].|Hindernisse|Hindernisee|Hinternisee|Wörter auf -nis haben im Plural ss: das Hindernis, die Hindernisse.
+Nach dem Regen sprang mein kleiner Bruder in jede [Pfüze].|Pfütze|Pfüzze|Pfüzse|Nach einem kurzen ü steht hier tz: die Pfütze.
+Am Sonntag fahren wir mit dem Auto zu meinem Onkel nach Hamburg.|-|||Der Satz ist richtig.
+Mein Cousin findet das [aufräumen] in seinem Zimmer furchtbar.|Aufräumen|aufräumen||Nach das wird das Verb zum Nomen und groß: das Aufräumen.`},
+ {stage:112, kind:"cloze", hint:"Verb und Präposition: Was passt?", data:`Seit zwei Wochen bereitet sich Jan jeden Abend {_} sein Referat über die Römer vor.||auf|an|zu|Sich vorbereiten auf + Akkusativ: auf sein Referat.||für
+Im Zug passt Malte auf {_} Koffer seiner Oma auf, während sie telefoniert.||den|dem|der|Aufpassen auf + Akkusativ: auf den Koffer.||diesen;einen
+Nach der Klassenfahrt erholt sich Clara am Wochenende von {_} langen Busfahrt.||der|die|den|Sich erholen von + Dativ: von der langen Busfahrt.||ihrer;dieser;einer
+Frau Ott leitet die Foto-AG. In der Pause unterhalten wir uns oft {_} über neue Motive.||mit ihr|damit|mit sie|Sich unterhalten mit + Dativ. Bei einer Person steht Präposition + ihr: mit ihr.
+Mein Bruder ärgert sich schon den ganzen Nachmittag {_} seinen Fehler im Spiel gegen Passau.||über|auf|für|Sich ärgern über + Akkusativ: über seinen Fehler.
+Der Trainer rechnet am Samstag {_} einem schweren Spiel gegen den FC Landshut.||mit|an|für|Rechnen mit + Dativ: mit einem schweren Spiel.
+Ella fürchtet sich ein bisschen vor {_} mündlichen Prüfung in Englisch.||der|die|den|Sich fürchten vor + Dativ: vor der mündlichen Prüfung.||dieser;ihrer;einer;jeder
+In der letzten Sitzung hat sich die SMV {_} ein Motto für das Sommerfest geeinigt.||auf|an|mit|Sich einigen auf + Akkusativ: auf ein Motto.||über
+Bei ihrem Referat zeigt Mila eine Grafik mit vielen Zahlen. {_} beziehen sich diese Zahlen?||Worauf|Woran|Wofür|Sich beziehen auf. Bei einer Sache fragt man mit wor + auf: Worauf?
+Seit dem Umzug nach München sehnt sich Elias oft {_} seinen alten Freunden in Köln.||nach|von|zu|Sich sehnen nach + Dativ: nach seinen alten Freunden.
+Am Freitag spricht der Bürgermeister in der Aula über {_} geplanten Neubau der Sporthalle.||den|dem|des|Sprechen über + Akkusativ: über den geplanten Neubau.||diesen;einen;unseren;seinen
+Vor dem Versuch weist Herr Demir die Klasse {_} die Schutzbrillen im Schrank hin.||auf|an|über|Jemanden hinweisen auf + Akkusativ: auf die Schutzbrillen.
+Die Schule sammelt im Dezember Spielsachen für ein Kinderheim, und fast alle Klassen beteiligen sich {_}.||daran|dazu|dafür|Sich beteiligen an. Bei einer Sache steht dar + an: daran.
+Nach dem Finale gestern bekam unsere Mädchenmannschaft viel Applaus und freute sich sehr {_} den Erfolg.||über|auf|für|Sich freuen über + Akkusativ: Der Erfolg ist schon da, also über den Erfolg.
+Am Donnerstag trifft sich unsere Klassensprecherin mit {_} neuen Rektor.||dem|den|der|Sich treffen mit + Dativ: mit dem neuen Rektor.||einem;diesem;unserem;ihrem;eurem
+Nach dem ersten Training zweifelt Selin {_} ihrer Entscheidung für den Ruderverein.||an|über|von|Zweifeln an + Dativ: an ihrer Entscheidung.
+In der Bibliothek bittet Frau Huber die Klasse {_} etwas mehr Ruhe.||um|nach|für|Bitten um + Akkusativ: um etwas mehr Ruhe.
+Nach dem letzten Spiel der Saison verabschiedet sich die Mannschaft von {_} Trainer.||ihrem|ihren|ihr|Sich verabschieden von + Dativ: von ihrem Trainer.||dem;diesem;unserem;eurem;meinem;deinem
+Seit Frau Aksoy im Krankenhaus liegt, sorgt sich ihre Tochter sehr {_}.||um sie|um ihr|für ihr|Sich sorgen um + Akkusativ. Bei einer Person steht Präposition + sie: um sie.||um ihre Mutter;um Frau Aksoy
+Im Sommer leiden die Spieler der Jugendmannschaft oft {_} der Hitze auf dem Kunstrasen.||unter|von|mit|Leiden unter + Dativ: unter der Hitze.
+Beim Staffellauf kämpft die Klasse 8c um {_} ersten Platz.||den|dem|der|Kämpfen um + Akkusativ: um den ersten Platz.||diesen;einen
+Bei Fragen zum Praktikum wendet ihr euch bitte {_} Frau Kraus im Sekretariat.||an|bei|für|Sich wenden an + Akkusativ: an Frau Kraus.
+Beim Abendessen erzählt Opa gern {_} seiner Zeit als Lokführer.||von|über|an|Erzählen von + Dativ: von seiner Zeit.||aus
+Bei der Schulaufgabe sorgt Herr Lindner {_}, dass niemand abschreibt.||dafür|darauf|darum|Sorgen für. Vor einem Nebensatz mit dass steht da + für: dafür.
+Im Radio warnt der Wetterdienst {_} Glatteis auf den Straßen rund um Regensburg.||vor|gegen|über|Warnen vor + Dativ: vor Glatteis.
+Beim Elfmeter konzentriert sich der Torwart ganz auf {_} Ball.||den|dem|des|Sich konzentrieren auf + Akkusativ: auf den Ball.||diesen;einen
+Am Samstag fängt die Feuerwehr in unserem Dorf mit {_} Bau des neuen Gerätehauses an.||dem|den|des|Anfangen mit + Dativ: mit dem Bau.||diesem
+{_} hast du heute Nacht geträumt? Es muss etwas Verrücktes gewesen sein.||Wovon|Von wem|Woran|Träumen von. Bei einer Sache fragt man mit wo + von: Wovon?
+Nach drei Niederlagen glaubt der Trainer trotzdem {_} seine Spieler.||an|auf|für|Glauben an + Akkusativ: an seine Spieler.
+Die ganze Klasse gratuliert Frau Berger {_} Geburt ihrer Tochter.||zu der|für die|über die|Gratulieren zu + Dativ: zu der Geburt, kurz zur Geburt.||zur
+Wegen der Hitze hört der Trainer heute früher mit {_} Training auf.||dem|den|das|Aufhören mit + Dativ: mit dem Training.||diesem;unserem;eurem;seinem;ihrem
+Im Brief dankt Oma uns {_} die Blumen zu ihrem Geburtstag.||für|an|zu|Danken für + Akkusativ: für die Blumen.
+Marie hat mir verraten, dass sie verliebt ist. Aber {_} hat sie sich verliebt? Ist es jemand aus ihrem Chor?||in wen|woran|in was|Sich verlieben in + Akkusativ. Bei einer Person fragt man mit Präposition + wen: in wen?
+Für den Sommer bewirbt sich Greta {_} der Stadtbücherei um einen Praktikumsplatz.||bei|zu|mit|Sich bewerben bei + Dativ (Firma, Amt) und um + Akkusativ (Stelle): bei der Stadtbücherei.||in`},
+ {stage:112, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Weil sie Geld für neue Bälle braucht, setzt sich die SMV [um] einen Flohmarkt ein.|für|an|auf|Sich einsetzen für + Akkusativ: für einen Flohmarkt.
+In der Projektwoche beschäftigt sich unsere Gruppe mit [den] Wasserkreislauf.|dem|der|des|Sich beschäftigen mit + Dativ: mit dem Wasserkreislauf.|einem;diesem;unserem;eurem;ihrem;meinem;deinem;seinem
+Im Sportunterricht reagiert Herr Fuchs sofort auf jede kleine Verletzung.|-|||Der Satz ist richtig. Reagieren auf + Akkusativ: auf jede kleine Verletzung.
+Nach den Ferien hat sich Nico schnell wieder [auf] den frühen Unterrichtsbeginn gewöhnt.|an|zu|über|Sich gewöhnen an + Akkusativ: an den frühen Unterrichtsbeginn.
+[Woran] hat die Frau im Fundbüro gefragt? Sie sucht ihren grünen Regenschirm.|Wonach|Wofür|Wovon|Man fragt nach etwas. Bei einer Sache heißt die Frage wo + nach: Wonach?
+Vor dem Finale hofft die ganze Mannschaft auf [ihrem] Sieg.|ihren|ihre|ihres|Hoffen auf + Akkusativ: auf ihren Sieg.|den;einen;diesen;unseren;euren;meinen;deinen;seinen
+Worüber habt ihr in der letzten Deutschstunde so lange diskutiert?|-|||Der Satz ist richtig. Diskutieren über. Bei einer Sache fragt man mit wor + über: Worüber?
+Unser Trainer besteht [dafür], dass alle pünktlich zum Training kommen.|darauf|daran|darüber|Bestehen auf. Vor einem Nebensatz mit dass steht dar + auf: darauf.
+Seit diesem Jahr gehört auch Tim [an] unserer Fußballmannschaft.|zu|bei|mit|Gehören zu + Dativ: zu unserer Fußballmannschaft.
+Vor dem Turnier informiert sich Selin genau über die Regeln.|-|||Der Satz ist richtig. Sich informieren über + Akkusativ: über die Regeln.
+[Woran] lacht ihr denn so laut? Ist das wieder ein Witz von Paul?|Worüber|Wovon|Wofür|Lachen über. Bei einer Sache fragt man mit wor + über: Worüber?|Warum;Weshalb;Wieso
+Seit Wochen sucht die Tanzgruppe nach [einen] Raum für ihre Proben.|einem|einer|eines|Suchen nach + Dativ: nach einem Raum.|dem;diesem;ihrem;unserem;eurem;meinem;deinem;seinem
+Zum Ende des Schuljahres verzichtet unsere Klasse [für] ein Abschiedsgeschenk und spendet das Geld.|auf|an|zu|Verzichten auf + Akkusativ: auf ein Abschiedsgeschenk.
+Am Freitag verabredet sich Can mit seinen Freunden zum Fußballspielen im Park.|-|||Der Satz ist richtig. Sich verabreden mit + Dativ: mit seinen Freunden.
+Nach dem Rundgang durch die Burg bedanken wir uns [an] unserer Burgführerin für die spannenden Geschichten.|bei|mit|von|Sich bedanken bei + Dativ (Person) und für + Akkusativ (Sache): bei unserer Burgführerin.
+Der grüne Teppich passt farblich gut [mit] den Vorhängen im Wohnzimmer.|zu|an|für|Passen zu + Dativ: zu den Vorhängen.
+Seit seinem Umzug schreibt Herr Kaiser jedes Jahr zu Weihnachten eine Karte [auf] seinen alten Fußballtrainer.|an|um|bei|Schreiben an + Akkusativ: an seinen alten Fußballtrainer.|für`},
+ {stage:116, kind:"cloze", hint:"Genitiv in der Schriftsprache: Welche Form passt?", data:`Innerhalb {_} Woche musst du das Buch in die Bücherei zurückbringen.||einer|eine|einem|Innerhalb + Genitiv: innerhalb einer Woche.||der;dieser
+Die alte Gitarre {_} hängt jetzt in meinem Zimmer an der Wand.|mein Onkel|meines Onkels|von meinem Onkel|meines Onkel|Im Aufsatz zeigst du mit dem Genitiv, wem etwas gehört: die Gitarre meines Onkels.|
+Statt {_} Tabletten trinkt meine Oma bei einer Erkältung lieber Tee mit Honig.||der|den|die|Statt + Genitiv Plural: statt der Tabletten.||dieser;ihrer
+Wegen {_} Störung im Netz blieb der Computerraum gestern den ganzen Vormittag geschlossen.||einer|einem|eine|Wegen + Genitiv: wegen einer Störung.||der;dieser;jeder
+Unser Fußballverein bekommt dank eines großzügigen {_} neue Tore für den Trainingsplatz.|Spender|Spenders|Spender|Spendern|Dank + Genitiv: Nach eines bekommt das Nomen -s, dank eines großzügigen Spenders.|
+Zu Beginn {_} Sommerferien grillt die ganze Klasse am Badesee.||der|die|den|Genitiv Plural: zu Beginn der Sommerferien.||dieser;unserer;eurer;ihrer
+Statt eines {_} bekommen die Sieger des Sportfests dieses Jahr Gutscheine für das Freibad.|Pokal|Pokals|Pokal|Pokalen|Statt + Genitiv: statt eines Pokals, das Nomen bekommt -s.|
+Die Hälfte {_} Einnahmen vom Sommerfest geht in diesem Jahr an die Kinderklinik in Augsburg.||unserer|unseren|unsere|Genitiv Plural: die Hälfte unserer Einnahmen.||der;dieser;eurer;ihrer;meiner;deiner;seiner;aller
+Trotz des {_} Anfangs gewann unser Volleyballteam am Ende das Turnier in Regensburg.|schwach|schwachen|schwache|schwaches|Trotz + Genitiv: Nach des bekommt das Adjektiv -en, trotz des schwachen Anfangs.|
+Außerhalb {_} Öffnungszeiten kannst du deine Bücher in den Kasten am Eingang werfen.||der|den|die|Außerhalb + Genitiv Plural: außerhalb der Öffnungszeiten.||dieser;unserer;eurer;ihrer;meiner;deiner;seiner
+Am Rand des {_} neben dem Dom stehen im Advent viele kleine Buden.|Platz|Platzes|Platz|Platzs|Genitiv beim Nomen auf -z: Das Nomen bekommt -es, des Platzes.|
+Angesichts {_} vielen Staus auf der A9 fahren wir lieber mit dem Zug nach Berlin.||der|den|die|Angesichts + Genitiv Plural: angesichts der vielen Staus.||dieser
+Trotz {_} Verletzung am Knie spielte Moritz im Finale die ganze zweite Halbzeit.||seiner|seine|seinem|Trotz + Genitiv: trotz seiner Verletzung.||der;einer;dieser
+Die Mutter {_} Mitschülerin hält am Berufsinfotag einen Vortrag über ihre Arbeit als Ärztin.||einer|eine|einem|Genitiv beim die-Wort: die Mutter einer Mitschülerin.||der;meiner;deiner;seiner;ihrer;unserer;eurer;dieser
+Die Bilder des {_} Kunstprojekts hängen bis Ostern im Foyer der Stadtbücherei.|letzt + Endung|letzten|letzte|letztes|Genitiv nach des: Das Adjektiv bekommt -en, des letzten Kunstprojekts.|
+Während {_} Führung durch das Schloss darf man nicht fotografieren.||einer|einem|eine|Während + Genitiv: während einer Führung.||der;dieser;jeder;unserer;eurer;meiner;deiner;seiner;ihrer
+Innerhalb {_} Fußgängerzone dürfen nur Lieferwagen fahren, und das nur bis zehn Uhr.||der|die|dem|Innerhalb + Genitiv: innerhalb der Fußgängerzone.||dieser;unserer;eurer;ihrer;einer;jeder
+Die Namen {_} Gewinner stehen seit gestern am Schwarzen Brett vor dem Sekretariat.||der|den|die|Genitiv Plural: die Namen der Gewinner.||aller;dieser;unserer;eurer
+Im Flur hängen die Fotos unserer {_} Radtour an der Donau.|lang|langen|lange|langer|Genitiv nach unserer: Das Adjektiv bekommt -en, unserer langen Radtour.|
+Aufgrund {_} Baustelle vor dem Rathaus findet der Weihnachtsmarkt dieses Jahr am Kirchplatz statt.||der|die|dem|Aufgrund + Genitiv: aufgrund der Baustelle.||einer;dieser
+Eine {_} Cousinen studiert Medizin in Würzburg.||meiner|meine|meinen|Genitiv Plural: eine meiner Cousinen, also eine von meinen Cousinen.||unserer;deiner;seiner;ihrer;eurer;der;dieser
+Die Trainerin {_} Handballmannschaft hat alle Spielerinnen zum Eisessen eingeladen.||unserer|unsere|unserem|Genitiv beim die-Wort: die Trainerin unserer Handballmannschaft.||der;eurer;ihrer;dieser;meiner;deiner;seiner;einer
+Wegen des dichten {_} musste unser Bus auf der Autobahn sehr langsam fahren.|Nebel|Nebels|Nebel|Nebeln|Wegen + Genitiv: wegen des dichten Nebels, das Nomen bekommt -s.|
+Anhand {_} alten Stadtplans zeigt Frau Berger, wie unser Viertel früher aussah.||eines|einem|einen|Anhand + Genitiv: anhand eines alten Stadtplans.||des;dieses;ihres;seines;unseres;eures;meines;deines
+In Deutsch lesen wir gerade die Geschichte einer {_} Bergsteigerin aus dem Allgäu.|jung|jungen|junge|junger|Genitiv nach einer: Das Adjektiv bekommt -en, einer jungen Bergsteigerin.|
+Laut {_} neuen Fahrplans hält die S-Bahn ab Dezember auch am Sportpark.||des|dem|den|Laut + Genitiv oder Dativ. Das Nomen hat -s, also steht der Genitiv: laut des neuen Fahrplans.||dieses;eines;unseres;eures
+Das Büro des {_} liegt im Erdgeschoss direkt neben der Sporthalle.|Hausmeister|Hausmeisters|Hausmeister|Hausmeistern|Genitiv beim der-Wort: Das Nomen bekommt -s, des Hausmeisters.|
+Auf der ersten Seite des neuen {_} steht groß der Name unseres Vereins.|Kalender|Kalenders|Kalender|Kalendern|Genitiv beim der-Wort: Das Nomen bekommt -s, des neuen Kalenders.|
+Während {_} Bauarbeiten am Bahnhof fahren die Busse von einer anderen Haltestelle ab.||der|den|die|Während + Genitiv Plural: während der Bauarbeiten.||dieser
+Mithilfe {_} Taschenlampe fand Papa den Schlüssel unter dem Sofa.||seiner|seine|seinem|Mithilfe + Genitiv: mithilfe seiner Taschenlampe.||der;einer;dieser;meiner;unserer;eurer;ihrer
+Infolge {_} Überschwemmung mussten wir unseren Campingurlaub nach drei Tagen abbrechen.||einer|einem|eine|Infolge + Genitiv: infolge einer Überschwemmung.||der;dieser`},
+ {stage:116, kind:"fehler", hint:"Fehlerjagd in der Schriftsprache: Tippe auf das falsche Wort.", data:`Nach dem Spiel lobte der Trainer vor allem die Leistung des jungen [Kapitän].|Kapitäns|Kapitäne|Kapitänen|Genitiv beim der-Wort: Das Nomen bekommt -s, des jungen Kapitäns.
+Der Schwimmverein bietet infolge [den] vielen Anmeldungen ab März eine zweite Gruppe an.|der|die|dem|Infolge + Genitiv Plural: infolge der vielen Anmeldungen.|dieser
+Innerhalb eines Jahres hat unser Schachclub zwanzig neue Mitglieder gewonnen.|-|||Der Satz ist richtig. Innerhalb + Genitiv: innerhalb eines Jahres.
+Laut der [neue] Hausordnung dürfen im Treppenhaus keine Fahrräder mehr stehen.|neuen|neuer|neuem|Nach der im Genitiv bekommt das Adjektiv -en: laut der neuen Hausordnung.
+Statt [einem] Ausflugs ins Museum sahen wir uns am letzten Schultag einen Film in der Aula an.|eines|einen|ein|Statt + Genitiv: statt eines Ausflugs.|des
+Vom Kirchturm aus sieht man die Dächer der ganzen [Altstadts].|Altstadt|Altstädten|Altstadtes|Genitiv beim die-Wort: Das Nomen bekommt kein -s, der ganzen Altstadt.
+Statt eines Referats schreibt Ida in Biologie einen kurzen Test.|-|||Der Satz ist richtig. Statt + Genitiv: statt eines Referats.
+Während [dem] Elternabends am Donnerstag betreut die SMV die jüngeren Geschwister in der Turnhalle.|des|den|der|Während + Genitiv: während des Elternabends.|eines;dieses
+Die Schwester meines besten Freundes macht gerade eine Ausbildung zur Bäckerin.|-|||Der Satz ist richtig. Genitiv beim der-Wort: meines besten Freundes.
+Wegen des [kaputte] Aufzugs mussten die Lehrer die Bücher in den dritten Stock tragen.|kaputten|kaputter|kaputtem|Wegen + Genitiv: Nach des bekommt das Adjektiv -en, des kaputten Aufzugs.
+Die Teilnehmer des [Kurs] bekommen am Ende eine Urkunde von der Volkshochschule.|Kurses|Kurss|Kurse|Genitiv beim Nomen auf -s: Das Nomen bekommt -es, des Kurses.
+Während der Klassenfahrt nach Berlin schliefen wir in einer Jugendherberge am Wannsee.|-|||Der Satz ist richtig. Während + Genitiv: während der Klassenfahrt.
+Die Bilder [des] Ausstellung im Rathaus haben Schüler der 10b gemalt.|der|dem|die|Genitiv beim die-Wort: die Bilder der Ausstellung.|dieser;einer
+Im Sommer fährt [Paul's] Familie mit dem Wohnwagen nach Kroatien.|Pauls|Paulen|Paules|Bei Paul steht im Genitiv nur -s: Pauls Familie.`},
+ {stage:118, kind:"cloze", hint:"Verbindungswort: Welches Wort passt?", data:`Im Stadion ging plötzlich das Flutlicht aus, {_} musste der Schiedsrichter die Partie unterbrechen.||deshalb|trotzdem|weil|Folge (kein Licht, also Pause), danach kommt sofort das Verb (musste der Schiedsrichter): deshalb. Trotzdem passt nicht zur Bedeutung, dafür nennt keine Folge, nach weil steht das Verb am Ende.|dafür|deswegen;darum;daher;also;folglich;dann;daraufhin
+{_} unsere Klasse letztes Jahr in Dresden war, besichtigte sie die Frauenkirche.||Als|Wenn|Wann|Zeit, einmal in der Vergangenheit (letztes Jahr), Verb am Ende: Als.||Während;Da;Weil
+Der Chor probt heute in der Turnhalle, {_} in der Aula der Elternabend stattfindet.||weil|denn|deshalb|Grund, das Verb steht am Ende (stattfindet): weil. Nach denn und deshalb steht das Verb nicht am Ende.||da;während;solange
+Unsere kleine Schwester ist erst vier und kann weder lesen {_} schreiben.||noch|oder|und|Weder … noch: keins von beiden (nicht lesen, nicht schreiben): noch.
+Der Aufstieg zur Hütte war steil und lang, {_} gab keiner aus unserer Klasse auf.||trotzdem|deshalb|obwohl|Gegensatz zum Grund (steil und lang, und doch gab keiner auf), danach kommt sofort das Verb (gab keiner): trotzdem. Deshalb passt nicht zur Bedeutung, nach obwohl steht das Verb am Ende.||dennoch;jedoch;allerdings;doch
+{_} der Hausmeister den Rasen mähte, mussten wir die Fenster schließen.||Während|Beim|Dabei|Zeit, gleichzeitig, das Verb steht am Ende (mähte): Während. Nach dabei kommt sofort das Verb, beim ist eine Präposition.||Als;Solange;Weil;Da;Wenn;Bevor;Sobald
+Beim Schwimmfest bekamen nicht nur die Sieger einen Preis, {_} auch die jüngsten Kinder.||sondern|als|oder|Nicht nur …, sondern auch: Das Zweite kommt dazu (die Sieger und die jüngsten Kinder): sondern.
+Am Samstag gehen wir entweder ins Kino {_} zum Bowling.||oder|noch|als auch|Entweder … oder: eins von beiden (Kino oder Bowling): oder.
+Mein Bruder steht am Wochenende schon um sieben auf, {_} ich bis Mittag im Bett bleibe.||während|aber|jedoch|Gegensatz, das Verb steht am Ende (bleibe): während. Nach aber und jedoch steht das Verb nicht am Ende.||wohingegen;wogegen
+Die Schülerzeitung druckt einen Plan des Schulhauses, {_} die neuen Fünftklässler alle Räume finden.||damit|deshalb|denn|Zweck (Wozu?), das Verb steht am Ende (finden): damit. Nach deshalb und denn steht das Verb nicht am Ende.||sodass;so dass
+{_} der Bürgermeister das Band durchgeschnitten hatte, durften alle die neue Bücherei betreten.||Nachdem|Nach|Danach|Zeit, was zuerst passiert ist, steht mit hatte + Partizip (durchgeschnitten hatte): Nachdem. Nach ist eine Präposition. Steht Danach vorn, kommt sofort das Verb.||Als;Sobald;Weil;Da
+Moritz geht heute schon um neun ins Bett. {_} er schreibt morgen eine Schulaufgabe in Englisch.|im Aufsatz|Denn|Weil|Deshalb|Grund, das Verb steht an Position 2 (er schreibt): Denn. Nach weil steht das Verb am Ende, nach deshalb kommt sofort das Verb.
+Im Schullandheim gibt es sowohl einen Fußballplatz {_} eine Kletterwand.||als auch|noch|oder|Sowohl … als auch: beides (Fußballplatz und Kletterwand): als auch.||wie auch;wie
+Der Fotograf drückt auf den Auslöser, {_} alle Kinder lächeln.||sobald|sofort|gleich|Zeit, direkt im Anschluss, das Verb steht am Ende (lächeln): sobald. Sofort und gleich machen keinen Nebensatz.||wenn;sowie;während;weil;da;solange
+Der Zug stand eine Stunde vor Landshut, {_} wir den Anschluss nach Passau verpassten.||sodass|deshalb|denn|Folge, das Verb steht am Ende (verpassten): sodass. Nach deshalb und denn steht das Verb nicht am Ende.||so dass;weshalb;weswegen;wodurch
+{_} Elif im Schulchor singt, traut sie sich viel mehr zu.||Seitdem|Seither|Damals|Zeit, ab diesem Zeitpunkt und noch jetzt, das Verb steht am Ende (singt): Seitdem. Seither und damals machen keinen Nebensatz.||Seit;Weil;Da;Wenn;Sobald;Solange;Während;Indem
+Der Schiedsrichter hat {_} das Foul noch das Handspiel gesehen.||weder|sowohl|auch|Zu noch gehört weder: keins von beiden hat er gesehen.
+Beim Ausflug schien die Sonne, {_} war der Weg vom Regen der letzten Nacht sehr matschig.||jedoch|weil|obwohl|Gegensatz, danach kommt sofort das Verb (war der Weg): jedoch. Weil nennt einen Grund, nach weil und obwohl steht das Verb am Ende.||allerdings;trotzdem;dennoch;doch;dagegen;hingegen
+Greta ging am Samstag zum Turnier, {_} sie seit Tagen Halsschmerzen hatte.||obwohl|weil|damit|Gegensatz zum Grund (krank, und doch beim Turnier), das Verb steht am Ende (hatte): obwohl. Weil und damit passen nicht zur Bedeutung.||obgleich;obschon;wenngleich;auch wenn
+Lies dir alle Aufgaben genau durch, {_} du mit dem Schreiben anfängst.||bevor|vorher|vor|Zeit, erst lesen, dann schreiben, das Verb steht am Ende (anfängst): bevor. Vor ist eine Präposition, nach vorher kommt sofort das Verb.||ehe
+Je näher die Sommerferien rücken, {_} aufgeregter wird die ganze Klasse.||desto|dann|als|Je … desto: Nach desto + Adjektiv (desto aufgeregter) kommt sofort das Verb (wird): desto.||umso
+{_} die Gäste den Eingang nicht übersehen, stellen wir am Tor ein Schild auf.||Damit|Deshalb|Denn|Zweck (Wozu?), das Verb steht am Ende (übersehen): Damit. Nach deshalb und denn steht das Verb nicht am Ende.
+{_} der Kunstraum wegen eines Wasserschadens gesperrt ist, malen wir heute im Klassenzimmer.||Da|Obwohl|Denn|Grund (gesperrt, also malen wir woanders), das Verb steht am Ende (gesperrt ist): Da. Obwohl passt nicht zur Bedeutung, nach denn steht das Verb nicht am Ende.||Weil;Solange;Wenn
+Die Kinder dürfen so lange auf dem Pausenhof spielen, {_} es zur nächsten Stunde klingelt.||bis|bisher|bis dahin|Zeit, nennt das Ende (so lange, bis), das Verb steht am Ende (klingelt): bis. Nach bisher und bis dahin kommt sofort das Verb.
+Unsere Mannschaft lag zur Halbzeit mit zwei Toren hinten. {_} gewann sie am Ende noch knapp.||Dennoch|Deshalb|Obwohl|Gegensatz zum Grund (hinten, und doch gewonnen), danach kommt sofort das Verb (gewann sie): Dennoch. Deshalb passt nicht zur Bedeutung, nach obwohl steht das Verb am Ende.||Trotzdem;Jedoch;Allerdings;Doch
+{_} die Trainerin als auch zwei Väter helfen beim Aufbau der Zelte.||Sowohl|Weder|Entweder|Zu als auch gehört sowohl. Es sind zwei Subjekte (die Trainerin, zwei Väter), das Verb steht im Plural (helfen).
+Mein Opa hält sich fit, {_} er jeden Morgen eine Runde um den See läuft.||indem|dabei|durch|Art und Weise (Wie hält er sich fit?), das Verb steht am Ende (läuft): indem. Nach dabei kommt sofort das Verb, durch ist eine Präposition.||weil;da;wenn
+Unser Ferienhaus war zwar klein, {_} wir hatten einen eigenen Strand.||aber|als|deshalb|Zwar …, aber: Das Erste stimmt, das Zweite ist ein Gegensatz. Nach aber steht hier erst das Subjekt (wir hatten): aber. Nach deshalb kommt sofort das Verb.||doch
+Im Kino gab es keine Karten mehr, {_} ging Carla mit ihrer Cousine ins Eiscafé.||also|denn|weil|Folge, danach kommt sofort das Verb (ging Carla): also. Nach denn passt diese Stellung nicht (denn Carla ging), nach weil steht das Verb am Ende.||deshalb;deswegen;darum;daher;folglich;dann;daraufhin;stattdessen
+In Wien war nicht nur das Museum spannend, sondern {_} die Stadtführung am Abend.||auch|als|oder|Nicht nur …, sondern auch: Das Zweite kommt dazu (das Museum und die Stadtführung): auch.||ebenso;sogar;vor allem;genauso
+{_} lauter das Publikum klatscht, desto mutiger tanzen die Kinder auf der Bühne.||Je|Umso|Desto|Je … desto: Je steht am Anfang des ersten Teils, dort steht das Verb am Ende (klatscht): Je. Desto und umso gehören in den zweiten Teil.`},
+ {stage:118, kind:"order", hint:"Verbindungswort: Welcher Satz ist richtig?", data:`Der Aufzug war kaputt, deshalb trugen wir die Kisten hinauf.|Der Aufzug war kaputt, deshalb wir trugen die Kisten hinauf.|Der Aufzug war kaputt, deshalb wir trugen hinauf die Kisten.|Folge: Steht deshalb vorn, kommt sofort das Verb (trugen wir), hinauf steht am Ende.
+Obwohl Jannik kaum trainiert hatte, lief er die schnellste Zeit.|Obwohl Jannik hatte kaum trainiert, lief er die schnellste Zeit.|Obwohl Jannik kaum hatte trainiert, er lief die schnellste Zeit.|Nach obwohl steht das Verb am Ende (trainiert hatte), nach dem Komma kommt sofort das Verb (lief er).
+Paul packt schnell seine Tasche, denn der Unterricht fängt gleich an.|Paul packt schnell seine Tasche, denn der Unterricht gleich anfängt.|Paul packt schnell seine Tasche, denn der Unterricht fängt an gleich.|Nach denn kommt ein normaler Hauptsatz, das Verb steht an Position 2 (fängt), an steht am Ende.
+Je früher die Familie morgens losfährt, desto entspannter kommt sie am Zeltplatz an.|Je früher die Familie morgens losfährt, desto entspannter sie am Zeltplatz ankommt.|Je früher die Familie morgens fährt los, desto entspannter sie am Zeltplatz ankommt.|Nach je steht das Verb am Ende (losfährt). Nach desto + Adjektiv (desto entspannter) kommt sofort das Verb (kommt … an).
+Die Kinder waren schon müde, trotzdem spielten sie noch draußen.|Die Kinder waren schon müde, trotzdem sie spielten noch draußen.|Die Kinder waren schon müde, trotzdem sie noch draußen spielten.|Gegensatz zum Grund: Steht trotzdem vorn, kommt sofort das Verb (spielten), dann das Subjekt (sie).
+Wir packen die Instrumente ein, sobald das Konzert vorbei ist.|Wir packen die Instrumente ein, sobald das Konzert ist vorbei.|Wir packen die Instrumente ein, sobald ist das Konzert vorbei.|Nach sobald steht das Verb am Ende (vorbei ist).
+Nicht nur die Stürmer spielten stark, sondern auch der Torwart.|Nicht nur die Stürmer stark spielten, sondern auch der Torwart.|Nicht nur die Stürmer stark spielten, sondern auch spielte der Torwart.|Vorn steht „Nicht nur die Stürmer“, danach kommt sofort das Verb (spielten). „Sondern auch der Torwart“ kommt hier ohne eigenes Verb ans Ende.
+Nachdem Opa den Grill angezündet hatte, holten wir die Würstchen.|Nachdem Opa hatte den Grill angezündet, holten wir die Würstchen.|Nachdem Opa den Grill hatte angezündet, wir holten die Würstchen.|Nach nachdem steht das Verb am Ende (angezündet hatte), nach dem Komma kommt sofort das Verb (holten wir).
+Wir nehmen heute den Schirm mit, denn der Wetterbericht sagt Regen voraus.|Wir nehmen heute den Schirm mit, denn der Wetterbericht Regen voraussagt.|Wir nehmen heute den Schirm mit, denn der Wetterbericht sagt voraus Regen.|Nach denn kommt ein normaler Hauptsatz, das Verb steht an Position 2 (sagt), voraus steht am Ende.
+Auf dem Sportplatz liegt noch Schnee, deshalb fällt das Spiel aus.|Auf dem Sportplatz liegt noch Schnee, deshalb das Spiel fällt aus.|Auf dem Sportplatz liegt noch Schnee, deshalb das Spiel ausfällt.|Folge: Steht deshalb vorn, kommt sofort das Verb (fällt), aus steht am Ende.
+Sobald alle Gäste da sind, eröffnen wir das Buffet.|Sobald alle Gäste da sind, wir eröffnen das Buffet.|Sobald alle Gäste sind da, wir eröffnen das Buffet.|Nach sobald steht das Verb am Ende (da sind), nach dem Komma kommt sofort das Verb (eröffnen wir).
+Wir gingen ins Freibad, obwohl der Himmel voller Wolken war.|Wir gingen ins Freibad, obwohl der Himmel war voller Wolken.|Wir gingen ins Freibad, obwohl war der Himmel voller Wolken.|Gegensatz zum Grund: Nach obwohl steht das Verb am Ende (war).
+Je später Nora aufsteht, desto hektischer wird ihr Morgen.|Je später Nora aufsteht, desto hektischer ihr Morgen wird.|Je später Nora steht auf, desto hektischer ihr Morgen wird.|Nach je steht das Verb am Ende (aufsteht). Nach desto + Adjektiv (desto hektischer) kommt sofort das Verb (wird).
+Der Bus war völlig überfüllt, trotzdem fand Oma noch einen Sitzplatz.|Der Bus war völlig überfüllt, trotzdem Oma fand noch einen Sitzplatz.|Der Bus war völlig überfüllt, trotzdem Oma noch einen Sitzplatz fand.|Gegensatz zum Grund: Steht trotzdem vorn, kommt sofort das Verb (fand), dann das Subjekt.
+Einerseits freut sich Malte auf die neue Schule, andererseits vermisst er seine alten Freunde.|Einerseits Malte freut sich auf die neue Schule, andererseits er vermisst seine alten Freunde.|Einerseits freut sich Malte auf die neue Schule, andererseits er vermisst seine alten Freunde.|Stehen einerseits und andererseits vorn, kommt sofort das Verb (freut sich Malte, vermisst er).
+Wir spielen heute ohne Mila, weil sie erkältet ist und kaum sprechen kann.|Wir spielen heute ohne Mila, weil sie erkältet ist und kann kaum sprechen.|Wir spielen heute ohne Mila, weil sie erkältet ist und kaum kann sprechen.|Der Nebensatz mit weil hat zwei Teile mit und. In beiden steht das Verb am Ende, mit Modalverb erst der Infinitiv, dann das Modalverb (kaum sprechen kann).
+Die Trainerin sagt, dass wir in der Halle trainieren, wenn es regnet.|Die Trainerin sagt, dass wir trainieren in der Halle, wenn es regnet.|Die Trainerin sagt, dass wenn es regnet, trainieren wir in der Halle.|Nach dass steht das Verb am Ende (in der Halle trainieren). Danach folgt der Satz mit wenn (wenn es regnet).`},
+ {stage:120, kind:"cloze", hint:"Dativ oder Akkusativ: Was passt?", data:`Laute Musik über Kopfhörer schadet auf Dauer {_} Gehör.||dem|den|das|Schaden + Dativ: dem Gehör.||unserem;eurem;ihrem;seinem;meinem;deinem;jedem
+Hat die Bibliothekarin {_} Bruder schon ein Buch für sein Referat empfohlen?||deinem|deinen|dein|Empfehlen + Dativ und Akkusativ: Die Person steht im Dativ, deinem Bruder.||dem;meinem;seinem;ihrem;unserem;eurem;einem
+Bei der Abstimmung im Sportverein stimmte die Mehrheit {_} Vorschlag des Vorstands zu.||diesem|diesen|dieser|Zustimmen + Dativ: diesem Vorschlag.||dem;einem;jedem
+Das Skateboard vor der Turnhalle gehört {_} Hausmeister.||unserem|unseren|unser|Gehören + Dativ: unserem Hausmeister.||dem;eurem;einem;meinem;deinem;seinem;ihrem;diesem
+Jeden Samstag bringt Malte {_} Nachbarin die Einkäufe vom Markt.||der|die|den|Bringen + Dativ und Akkusativ: Die Person steht im Dativ, der Nachbarin.||seiner;einer;unserer;eurer;meiner;deiner;dieser
+Nach dem Endspiel gratulierte die Bürgermeisterin {_} Gewinner persönlich auf dem Platz.||dem|den|der|Gratulieren + Dativ: dem Gewinner.||diesem;jedem;einem
+Für die Klassenfahrt leiht mir meine Schwester {_} großen Rucksack.||ihren|ihrem|ihre|Leihen + Dativ und Akkusativ: Die Sache steht im Akkusativ, ihren großen Rucksack.||den;einen;diesen;unseren
+Wegen des Sturms verbot der Schulleiter den Klassen {_} geplanten Grillabend am See.||den|dem|des|Verbieten + Dativ und Akkusativ: Die Sache steht im Akkusativ, den geplanten Grillabend.||diesen;ihren;einen
+Das neue Klettergerüst auf dem Spielplatz gefällt {_} kleinen Bruder besonders gut.||meinem|meinen|mein|Gefallen + Dativ: meinem kleinen Bruder.||dem;deinem;seinem;ihrem;unserem;eurem;einem
+Tim war eine Woche krank. Frau Ritter hat alle Arbeitsblätter für ihn gesammelt und gibt {_} am Montag.||sie ihm|ihm sie|sie ihn|Geben + Person im Dativ und Sache im Akkusativ. Sind beide kurze Wörter wie sie und ihm, steht die Sache zuerst: sie (die Arbeitsblätter) ihm (Tim).||ihm die Arbeitsblätter;ihm alle Arbeitsblätter;Tim die Arbeitsblätter;Tim alle Arbeitsblätter;sie Tim
+Die Ärztin riet {_} Sportler, eine Woche Pause zu machen.||dem|den|der|Raten + Dativ: dem Sportler.||diesem;jedem;einem
+Beim Abendessen erzählt Ida {_} Vater eine lustige Geschichte aus dem Zeltlager.||ihrem|ihren|ihrer|Erzählen + Dativ und Akkusativ: Die Person steht im Dativ, ihrem Vater.||dem;meinem;deinem;seinem;unserem;eurem
+Zum Ruhestand schenkten die Kollegen {_} Chef eine Reise nach Rom.||ihrem|ihren|ihre|Schenken + Dativ und Akkusativ: Die Person steht im Dativ, ihrem Chef.||dem;unserem;eurem;meinem;deinem;seinem
+Ein Erste-Hilfe-Kurs nützt {_} Autofahrer, denn bei einem Unfall zählt jede Minute.||jedem|jeden|jeder|Nützen + Dativ: jedem Autofahrer.||dem;einem
+Im Römermuseum zeigt uns die Museumsführerin {_} ältesten Helm der ganzen Sammlung.||den|dem|des|Zeigen + Dativ und Akkusativ: Die Sache steht im Akkusativ, den ältesten Helm.||diesen
+Nach dem Konzert dankte die Dirigentin {_} Publikum für den Applaus.||dem|den|das|Danken + Dativ: dem Publikum.||ihrem;diesem;unserem;eurem;jedem
+Im Klassenrat widersprach Nico {_} Klassensprecher beim Thema Sitzordnung.||dem|den|der|Widersprechen + Dativ: dem Klassensprecher.||unserem;eurem;seinem;ihrem;einem;diesem
+Nach dem Ausflug schickte uns Frau Lang {_} Link zu allen Fotos.||den|dem|der|Schicken + Dativ und Akkusativ: Die Sache steht im Akkusativ, den Link.||einen;diesen
+Am ersten Arbeitstag erklärte die Chefin {_} neuen Mitarbeiter die Kaffeemaschine.||dem|den|der|Erklären + Dativ und Akkusativ: Die Person steht im Dativ, dem neuen Mitarbeiter.||ihrem;unserem;einem;jedem;diesem
+Der Sänger antwortete {_} Fan noch am selben Abend.||dem|den|der|Antworten + Dativ: dem Fan.||einem;jedem;diesem;seinem
+Beim Wandern folgte die Gruppe {_} Bergführer bis zur Hütte.||ihrem|ihren|ihr|Folgen + Dativ: ihrem Bergführer.||dem;einem;diesem;unserem;eurem;seinem
+Im Korb lag noch ein Brötchen. Meine Oma bot {_} an, aber ich war schon satt.||es mir|mir es|es mich|Anbieten + Person im Dativ und Sache im Akkusativ. Sind beide kurze Wörter wie es und mir, steht die Sache zuerst: es (das Brötchen) mir.|mich es|mir das Brötchen
+Am Samstag begegnete Selin auf dem Wochenmarkt zufällig {_} Klassenlehrer.||ihrem|ihren|ihrer|Begegnen + Dativ: ihrem Klassenlehrer.||dem;einem;unserem;eurem;meinem;deinem
+Vor dem Finale versprach die Trainerin ihren Spielerinnen {_} Ausflug in den Freizeitpark.||einen|einem|ein|Versprechen + Dativ und Akkusativ: Die Sache steht im Akkusativ, einen Ausflug.||den
+In der Aula hörten alle Schüler {_} Gast aus dem Landtag aufmerksam zu.||unserem|unseren|unser|Zuhören + Dativ: unserem Gast.||dem;einem;eurem;diesem;ihrem;meinem;deinem
+Am Wochenende hilft Jannik {_} Opa im Garten.||seinem|seinen|seiner|Helfen + Dativ: seinem Opa.||dem;meinem;deinem;ihrem;unserem;eurem
+Frau Ottmann zu ihrer Klasse: „Die Noten stehen schon fest. Morgen sage ich {_}.“||sie euch|euch sie|sie dich|Sagen + Person im Dativ und Sache im Akkusativ. Sind beide kurze Wörter wie sie und euch, steht die Sache zuerst: sie (die Noten) euch (der Klasse).||euch die Noten;euch alle Noten
+Nach dem Sturz beim Inlineskaten tut {_} Bruder das Knie weh.||meinem|meinen|mein|Wehtun + Dativ: meinem Bruder.||dem;diesem;deinem;seinem;ihrem;unserem;eurem
+Du kommst gerade vom Fußballplatz. Wasch {_} bitte vor dem Essen die Hände.||dir|dich|du|Die Hände sind die Sache im Akkusativ. Dann steht die Person im Dativ: dir.|sich
+Beim Hochzeitsessen servierte die Kellnerin {_} Bräutigam zuerst den Nachtisch.||dem|den|des|Servieren + Dativ und Akkusativ: Die Person steht im Dativ, dem Bräutigam.
+Beim Konzert in der Aula sah Svenja ihren {_} von der ersten Reihe aus zu.|Freunde|Freunden|Freunde|Freund|Zusehen + Dativ. Im Dativ Plural bekommt das Nomen meist -n: ihren Freunden.
+Bei jeder Übung der Jugendfeuerwehr gehorchen alle sofort den {_} des Kommandanten.|Befehle|Befehlen|Befehle|Befehl|Gehorchen + Dativ. Im Dativ Plural bekommt das Nomen meist -n: den Befehlen.`},
+ {stage:120, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`Nach der langen Radtour kaufte unser Opa jedem Enkelkind [einem] großen Eisbecher.|einen|ein|einer|Kaufen + Dativ und Akkusativ: Die Sache steht im Akkusativ, einen großen Eisbecher.|den
+Weil Henrik schon zweimal gelogen hatte, vertrauten [ihn] seine Freunde nicht mehr.|ihm|ihnen|ihr|Vertrauen + Dativ: ihm (Henrik).
+Nach einer Woche hat Lara ihrem Bruder die Lüge endlich verziehen.|-|||Der Satz ist richtig. Verzeihen + Dativ: ihrem Bruder.
+Auf dem Ausflug erlaubte die Lehrerin [die] ganzen Klasse eine Pause am Kiosk.|der|den|des|Erlauben + Dativ und Akkusativ: Die Person steht im Dativ, der ganzen Klasse.|ihrer;dieser
+Für das Turnier am Samstag borgte mir Anton [seinem] alten Tennisschläger.|seinen|seiner|sein|Borgen + Dativ und Akkusativ: Die Sache steht im Akkusativ, seinen alten Tennisschläger.|den;einen
+Die Schuhe meiner großen Schwester passen mir leider noch nicht.|-|||Der Satz ist richtig. Passen + Dativ: Die Schuhe passen mir.
+Nach dem Streit glaubte Mats [seinen] Vater zwei Tage lang kein Wort.|seinem|seiner|sein|Glauben + Dativ: seinem Vater.|dem
+Am letzten Schultag wünschte die Schulleiterin [ihr] Sekretärin erholsame Ferien.|ihrer|ihre|ihrem|Wünschen + Dativ und Akkusativ: Die Person steht im Dativ, ihrer Sekretärin.|der
+Weil Moritz ständig foulte, drohte [ihn] der Schiedsrichter mit der Roten Karte.|ihm|ihnen|ihr|Drohen + Dativ: ihm (Moritz).
+In der Stadtbücherei liest eine Autorin den Kindern aus ihrem ersten Roman vor.|-|||Der Satz ist richtig. Vorlesen + Dativ Plural mit -n: den Kindern.
+Aus dem Schullandheim schrieb Greta ihrer Patentante [einem] kurzen Gruß auf einer Postkarte.|einen|einer|ein|Schreiben + Dativ und Akkusativ: Die Sache steht im Akkusativ, einen kurzen Gruß.
+Im letzten Sommer hat mein Opa meiner kleinen Cousine das Schwimmen beigebracht.|-|||Der Satz ist richtig. Beibringen + Dativ und Akkusativ: meiner kleinen Cousine das Schwimmen.
+In einem Brief teilte der Schulleiter [die] Eltern den geänderten Termin für den Elternabend mit.|den|der|dem|Mitteilen + Dativ und Akkusativ: Die Person steht im Dativ, den Eltern.|allen
+Der weinende Junge am Spielplatz tat [die] Nachbarin sehr leid.|der|den|dem|Leidtun + Dativ: der Nachbarin.|seiner;einer;ihrer;unserer;meiner;deiner;eurer
+Das ist ein Geheimnis, aber ich verrate es [dich], wenn du niemandem davon erzählst.|dir|mir|uns|Verraten + Person im Dativ und Sache im Akkusativ: es (das Geheimnis) dir.`}];
 // Fehlerjagd (kind "fehler", Lois 2026-12-15): Zeile "Satz mit [falschem Wort]|Korrektur|falsch2|falsch3|Erklaerung|weitere richtige Korrekturen a;b"
 // oder richtiger Satz "Satz ohne Klammern|-|||Erklaerung". Schritt 1: falsches Wort antippen oder "Der Satz ist richtig". Schritt 2: verbessern (Auswahl, ab Box 3 tippen).
 const FEHLER_OK="Der Satz ist richtig.";
