@@ -795,7 +795,26 @@ const TOPIC_SETS=[
  {stage:80, kind:"cloze", hint:"Passiv: Welche Form passt?", data:`%%DATA:liam_passiv%%`},
  {stage:80, kind:"order", hint:"Passiv: Welcher Satz ist richtig?", data:`%%DATA:liam_passiv_s%%`},
  {stage:80, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:liam_passiv_f%%`},
- {stage:81, kind:"order", hint:"Satzzeichen: Welcher Satz ist richtig?", exakt:true, data:`%%DATA:liam_satzzeichen_s%%`}];
+ {stage:81, kind:"order", hint:"Satzzeichen: Welcher Satz ist richtig?", exakt:true, data:`%%DATA:liam_satzzeichen_s%%`},
+ // Joyce Teil 1 (Mike 2026-12-17): Stufe = 95 + Nummer ihrer Themenliste (Joyce ab 96); keine Saetze und Fehlschreibungen von Joyce (Mike: „Ja, gilt auch“)
+ {stage:96, kind:"cloze", hint:"Präposition und Fall: Welches Wort passt?", data:`%%DATA:joyce_praep%%`},
+ {stage:96, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_praep_f%%`},
+ {stage:97, kind:"cloze", hint:"Plural: Welche Form passt?", data:`%%DATA:joyce_datpl%%`},
+ {stage:97, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_datpl_f%%`},
+ {stage:98, kind:"cloze", hint:"Genus: Welches Wort passt?", data:`%%DATA:joyce_genus%%`},
+ {stage:98, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_genus_f%%`},
+ {stage:99, kind:"cloze", hint:"Adjektiv und Vergleich: Welche Form passt?", data:`%%DATA:joyce_adj%%`},
+ {stage:99, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_adj_f%%`},
+ {stage:100, kind:"cloze", hint:"Verb am Ende: Was passt in die Lücke?", data:`%%DATA:joyce_vende%%`},
+ {stage:100, kind:"order", hint:"Verb am Ende: Welcher Satz ist richtig?", data:`%%DATA:joyce_vende_s%%`},
+ {stage:101, kind:"cloze", hint:"Verb an Position 2: Was passt in die Lücke?", data:`%%DATA:joyce_vpos2%%`},
+ {stage:101, kind:"order", hint:"Verb an Position 2: Welcher Satz ist richtig?", data:`%%DATA:joyce_vpos2_s%%`},
+ {stage:102, kind:"cloze", hint:"Welches Wort passt?", data:`%%DATA:joyce_alswenn%%`},
+ {stage:102, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_alswenn_f%%`},
+ {stage:103, kind:"cloze", hint:"Welche Form passt zum Subjekt und zur Zeit?", data:`%%DATA:joyce_kongruenz%%`},
+ {stage:103, kind:"fehler", hint:"Fehlerjagd: Passt das Verb zum Subjekt? Tippe auf das falsche Wort.", data:`%%DATA:joyce_kongruenz_f%%`},
+ {stage:104, kind:"cloze", hint:"Präteritum oder Konjunktiv? Welche Form passt?", data:`%%DATA:joyce_praetkonj%%`},
+ {stage:104, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_praetkonj_f%%`}];
 // Fehlerjagd (kind "fehler", Lois 2026-12-15): Zeile "Satz mit [falschem Wort]|Korrektur|falsch2|falsch3|Erklaerung|weitere richtige Korrekturen a;b"
 // oder richtiger Satz "Satz ohne Klammern|-|||Erklaerung". Schritt 1: falsches Wort antippen oder "Der Satz ist richtig". Schritt 2: verbessern (Auswahl, ab Box 3 tippen).
 const FEHLER_OK="Der Satz ist richtig.";
