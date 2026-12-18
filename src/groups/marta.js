@@ -15,7 +15,7 @@ const GROUP={
   2
  ],
  "startTage": 7,
- "intros": true,
+ "intros": false,
  "typedRecall": true,
  "teenPron": false,
  "weekView": true,

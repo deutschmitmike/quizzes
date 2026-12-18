@@ -10,7 +10,7 @@ const GROUP={
  "mascot": true,
  "critters": true,
  "allOpen": true,
- "intros": true,
+ "intros": false,
  "typedRecall": true,
  "teenPron": false,
  "weekView": false,

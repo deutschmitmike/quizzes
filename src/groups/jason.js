@@ -11,7 +11,7 @@ const GROUP={
  "mascot": false,
  "critters": false,
  "allOpen": true,
- "intros": true,
+ "intros": false,
  "typedRecall": true,
  "teenPron": false,
  "weekView": true,
