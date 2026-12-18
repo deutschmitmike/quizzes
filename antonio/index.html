@@ -627,7 +627,7 @@ const ADJ_LEAD={nom:["Das ist"], akk:["Ich sehe"], dat:["Hier ist ein Bild mit"]
 
 const PAKK_WHO=["Antonio"], PAKK_VERB=["sieht"];
 
-const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-18-1"});
+const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-18-2"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -7059,7 +7059,12 @@ function startSession(mode){
   sessionDay=t; if(mode!=="hard"){ S.resume={day:t, ids:queue.map(q=>q.id), total:queue.length}; save(); }   // Rest der Tagesrunde merken
   show("play"); nextCard();
 }
+function fehlerLayout(kompakt){ const w=document.querySelector(".promptwrap"), b=document.getElementById("promptBox"); if(!w||!b) return;   // Mike 2026-12-18: nichts klebt unten. Steckbrief "oben" (Liam, Joyce): Karte und Antworten direkt darunter, oben ausgerichtet; Fehlerjagd (alle Gruppen) zusaetzlich kompakter Hinweis
+  const oben=!!(CFG.oben||kompakt);
+  w.style.flex=oben?"none":""; w.style.justifyContent=oben?"flex-start":""; w.style.overflowY=oben?"visible":""; w.style.marginTop=oben?"10px":"";
+  b.style.padding=kompakt?"12px 16px":""; b.style.marginBottom=oben?"6px":""; }
 function nextCard(){
+  fehlerLayout(false);
   if(queue.length===0){ finishSession(); return; }
   current=queue[0];
   if(CFG.intros && INTRO[current.stage] && !(S.seenIntro&&S.seenIntro[current.stage])
@@ -7082,7 +7087,7 @@ function renderCurrent(){
   shownAt=Date.now(); answeredAt=0;
   const it=current, d=nameSwap(cardData(it),it); curD=d; helpUsed=false;
   const box=document.getElementById("promptBox"), opts=document.getElementById("opts"), fb=document.getElementById("fb");
-  fb.textContent=""; fb.className="feedback"; opts.innerHTML=""; box.innerHTML=d.prompt; preloadNext();
+  fehlerLayout(false); fb.textContent=""; fb.className="feedback"; opts.innerHTML=""; box.innerHTML=d.prompt; preloadNext();
   const bx=(S.cards[it.id]&&S.cards[it.id].box)||0;
   const recall=bx>=3;                                       // sicheres Wort -> Abruf statt Ankreuzen
   // Tipps (scaffold) ausgeblendet: keine Vorab-Hinweise mehr
@@ -7138,8 +7143,9 @@ function renderCurrent(){
 let rateSperre=0, karteNr=0, freiAb=0;   // Raten bremsen: schnell + falsch -> naechste 3 Karten 3 s warten
 // Fehlerjagd (Lois 2026-12-15): Schritt 1 Woerter als Knoepfe plus "Der Satz ist richtig"; Schritt 2 Korrektur auswaehlen (ab Box 3 tippen)
 function renderFehler(d,it,recall){ const opts=document.getElementById("opts"), F=d.fehler, token=++karteNr; let frei=false;
-  const line=document.createElement("div"); line.style.cssText="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:0 0 14px;";
-  const chips=F.words.map((w,i)=>{ const c=document.createElement("button"); c.className="ctlbtn"; c.textContent=w; c.style.cssText="font-size:clamp(17px,4.6vw,21px); padding:8px 10px; opacity:.4;";
+  fehlerLayout(true);   // Mike 2026-12-18: alles oben (Hinweis, Satz, "Der Satz ist richtig"), kein Leerraum in der Mitte
+  const line=document.createElement("div"); line.style.cssText="display:flex; flex-wrap:wrap; gap:8px 8px; justify-content:center; margin:0; background:#fff; border-radius:22px; padding:18px 14px; box-shadow:0 4px 16px rgba(31,42,68,.08);";
+  const chips=F.words.map((w,i)=>{ const c=document.createElement("button"); c.className="ctlbtn"; c.textContent=w; c.style.cssText="font-size:clamp(19px,5.4vw,24px); font-weight:700; padding:10px 13px; opacity:.4;";
     c.onclick=()=>pick(i); line.appendChild(c); return c; });
   const ok=document.createElement("button"); ok.className="btn opt"; ok.textContent=FEHLER_OK; ok.style.opacity=".4"; ok.onclick=()=>pick(-1);
   opts.appendChild(line); opts.appendChild(ok);
