@@ -879,7 +879,24 @@ const TOPIC_SETS=[
  {stage:118, kind:"cloze", hint:"Verbindungswort: Welches Wort passt?", data:`%%DATA:joyce_konnektor%%`},
  {stage:118, kind:"order", hint:"Verbindungswort: Welcher Satz ist richtig?", data:`%%DATA:joyce_konnektor_s%%`},
  {stage:120, kind:"cloze", hint:"Dativ oder Akkusativ: Was passt?", data:`%%DATA:joyce_vdativ%%`},
- {stage:120, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_vdativ_f%%`}];
+ {stage:120, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_vdativ_f%%`},
+ // Joyce Teil 3 (Mike 2026-12-17): Themen 12, 15, 18, 19, 20, 22, 24, 26, 27 ihrer Liste; Komma (122) nur ganze Saetze mit exakt (immer Auswahl)
+ {stage:107, kind:"cloze", hint:"Schriftsprache: Welche Verbform passt?", data:`%%DATA:joyce_konj2%%`},
+ {stage:107, kind:"fehler", hint:"Fehlerjagd in der Schriftsprache: Tippe auf das falsche Wort.", data:`%%DATA:joyce_konj2_f%%`},
+ {stage:110, kind:"cloze", hint:"Feste Verbindung: Was passt?", data:`%%DATA:joyce_fest%%`},
+ {stage:110, kind:"fehler", hint:"Fehlerjagd in der Schriftsprache: Tippe auf das falsche Wort.", data:`%%DATA:joyce_fest_f%%`},
+ {stage:113, kind:"fehler", hint:"Fehlerjagd in der Schriftsprache: Tippe auf das falsche Wort.", data:`%%DATA:joyce_mix_f%%`},
+ {stage:114, kind:"cloze", hint:"Welche Form passt?", data:`%%DATA:joyce_ndekl%%`},
+ {stage:114, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_ndekl_f%%`},
+ {stage:115, kind:"cloze", hint:"Partizip als Adjektiv: Welche Form passt?", data:`%%DATA:joyce_partizip%%`},
+ {stage:115, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_partizip_f%%`},
+ {stage:117, kind:"cloze", hint:"Nominalstil: Was passt?", data:`%%DATA:joyce_nominal%%`},
+ {stage:117, kind:"fehler", hint:"Fehlerjagd: Tippe auf das falsche Wort.", data:`%%DATA:joyce_nominal_f%%`},
+ {stage:119, kind:"cloze", hint:"Infinitiv mit oder ohne zu: Was passt?", data:`%%DATA:joyce_zu%%`},
+ {stage:119, kind:"order", hint:"Infinitiv mit oder ohne zu: Welcher Satz ist richtig?", data:`%%DATA:joyce_zu_s%%`},
+ {stage:121, kind:"cloze", hint:"Was passt in die Lücke?", data:`%%DATA:joyce_es%%`},
+ {stage:121, kind:"order", hint:"Welcher Satz ist richtig?", data:`%%DATA:joyce_es_s%%`},
+ {stage:122, kind:"order", hint:"Komma: Welcher Satz ist richtig?", exakt:true, data:`%%DATA:joyce_komma_s%%`}];
 // Fehlerjagd (kind "fehler", Lois 2026-12-15): Zeile "Satz mit [falschem Wort]|Korrektur|falsch2|falsch3|Erklaerung|weitere richtige Korrekturen a;b"
 // oder richtiger Satz "Satz ohne Klammern|-|||Erklaerung". Schritt 1: falsches Wort antippen oder "Der Satz ist richtig". Schritt 2: verbessern (Auswahl, ab Box 3 tippen).
 const FEHLER_OK="Der Satz ist richtig.";
