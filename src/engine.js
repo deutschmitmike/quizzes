@@ -2009,7 +2009,8 @@ function startSession(mode){
 function fehlerLayout(kompakt){ const w=document.querySelector(".promptwrap"), b=document.getElementById("promptBox"); if(!w||!b) return;   // Mike 2026-12-18: nichts klebt unten. Steckbrief "oben" (Liam, Joyce): Karte und Antworten direkt darunter, oben ausgerichtet; Fehlerjagd (alle Gruppen) zusaetzlich kompakter Hinweis
   const oben=!!(CFG.oben||kompakt);
   w.style.flex=oben?"none":""; w.style.justifyContent=oben?"flex-start":""; w.style.overflowY=oben?"visible":""; w.style.marginTop=oben?"10px":"";
-  b.style.padding=kompakt?"12px 16px":""; b.style.marginBottom=oben?"6px":""; }
+  b.style.padding=kompakt?"12px 16px":""; b.style.marginBottom=oben?"6px":"";
+  const f=document.getElementById("fb"); if(f){ f.style.minHeight=kompakt?"0":""; f.style.margin=kompakt?"0":""; } if(kompakt) b.style.marginBottom="12px"; }
 function nextCard(){
   fehlerLayout(false);
   if(queue.length===0){ finishSession(); return; }
