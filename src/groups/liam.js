@@ -11,7 +11,6 @@ const GROUP={
  "critters": false,
  "allOpen": true,
  "intros": false,
- "oben": true,
  "typedRecall": true,
  "teenPron": true,
  "weekView": true,
