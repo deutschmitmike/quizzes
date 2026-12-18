@@ -20,6 +20,7 @@ const GROUP={
  "allowSkip": false,
  "extraRounds": false,
  "stapeln": true,
+ "stufeOffset": 69,
  "praise": [
   "Richtig."
  ],
@@ -28,14 +29,14 @@ const GROUP={
  ],
  "geratenNach": "",
  "roundStart": [
-  25,
-  13,
-  25
+  30,
+  15,
+  30
  ],
  "roundFull": [
-  25,
-  13,
-  25
+  30,
+  15,
+  30
  ],
  "roundStartDays": 7,
  "verbenZuerst": [],

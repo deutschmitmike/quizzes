@@ -707,7 +707,7 @@ const INTRO={   // kurz halten (Mike 2026-09-27): hoechstens zwei kurze Saetze m
 
 const ADJ_LEAD={nom:["Das ist","Hier ist","Da ist"], akk:["Ich sehe","Ich suche","Mia hat","Olivia braucht","Ich finde"], dat:["Ich erzähle von","Mia träumt von","Olivia spricht von"]};
 
-const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-18-5"});
+const CFG=Object.assign({},GROUP,{teacher:false, build:"2026-12-18-6"});
 // ===== Gemeinsamer Kern aller Deutsch-Spiele (der-die-das/Kyana, Mia & Olivia, ...) =====
 // Gruppenspezifisches steht in src/groups/<gruppe>.js (CFG + Inhalte). Zusammensetzen: python3 src/build.py
 "use strict";
@@ -13937,6 +13937,7 @@ function renderLeaderboard(){ const panel=document.getElementById("lbPanel"); if
   }); }
 // lokaler Tag: folgt der Zeitzone des Geräts, passt sich beim Reisen automatisch an
 function today(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000);}
+function stufeAnz(n){ return n-(CFG.stufeOffset||0); }   // stufeOffset im Steckbrief (Joyce 95, Liam 69, Mike 2026-12-18): angezeigte Stufennummer faengt bei 1 an, intern bleibt die Nummer
 const MAX_STAGE=Math.max(...STAGES.map(x=>x.id));   // hoechste Stufennummer (Nummern duerfen Luecken haben, z. B. entfernte Themen)
 function stageName(id){ return (STAGES.find(x=>x.id===id)||{name:""}).name; }
 let S=load(), saveOk=true;
@@ -14050,7 +14051,7 @@ function sortPlace(a){ if(gSel==null||!gQ[gSel]||gQ[gSel].done) return; const c=
 function gameDailyFinish(){ firstTry=gRight; sessionTotal=gQ.length; cleared=new Set(); for(let i=0;i<gRight;i++)cleared.add(i); finishSession(); }
 function startStageTest(stage){   // Lehrerversion: 20 Karten NUR aus dieser Stufe, SRS egal
   queue=shuffle(ITEMS.filter(it=>it.stage===stage)).slice(0,20);
-  if(!queue.length){ alert("Keine Karten in Stufe "+stage); return; }
+  if(!queue.length){ alert("Keine Karten in Stufe "+stufeAnz(stage)); return; }
   sessionTotal=queue.length; cleared=new Set(); missSess={}; firstTry=0; current=null; stufenTest=true; sessionDay=null;   // gemerkte Tagesrunde nicht ueberschreiben
   show("play"); nextCard();
 }
@@ -14382,7 +14383,7 @@ function finishSession(){
   else if(CFG.wochenZiel){ const n=dieseWoche(uebTage()).length; ub.innerHTML+='<div class="unlock">Du hast diese Woche '+n+(n===1?' Tag':' Tage')+' geübt.</div>'; }
   if(medalNew!=null) ub.innerHTML+='<div class="unlock medalbox">'+medalSvg(medalNew)+' '+medalNew+' Übungstage, neues Abzeichen!</div>';
   if(wordMedalNew!=null) ub.innerHTML+='<div class="unlock medalbox" style="background:linear-gradient(135deg,#E2F7F2,#C3EFE6);border-color:#2BA89A;color:#0d6b5e;">'+medalSvg(wordMedalNew,"teal")+' '+wordMedalNew+' Wörter gemeistert!</div>';
-  if(u){const st=STAGES.find(x=>x.id===u)||{name:""}; ub.innerHTML+='<div class="unlock">Neu frei: Stufe '+u+', '+st.name+'!</div>';}
+  if(u){const st=STAGES.find(x=>x.id===u)||{name:""}; ub.innerHTML+='<div class="unlock">Neu frei: Stufe '+stufeAnz(u)+', '+st.name+'!</div>';}
   if(CFG.critters){
   const gotNow=crittersGot(S.points||0), gotBefore=(S.crittersSeen==null?crittersGot(0):S.crittersSeen);
   if(gotNow>gotBefore){ for(let i=gotBefore;i<gotNow && i<ANIMALS.length;i++){
@@ -14455,13 +14456,13 @@ function renderHome(){
     const learned=ITEMS.filter(it=>it.stage===st.id && S.cards[it.id] && S.cards[it.id].box>=SICHER_BOX).length;
     const locked=st.id>S.unlocked;
     const d=document.createElement("div"); d.className="stage"+(locked?" locked":"");
-    d.innerHTML='<div class="num">'+st.id+'</div><div class="meta"><b>'+st.name+'</b><div>'+
-      (locked?("kommt nach Stufe "+(st.id-1)):st.desc)+
+    d.innerHTML='<div class="num">'+stufeAnz(st.id)+'</div><div class="meta"><b>'+st.name+'</b><div>'+
+      (locked?("kommt nach Stufe "+stufeAnz(st.id-1)):st.desc)+
       '</div><div class="bar"><i style="width:'+(100*learned/total)+'%"></i></div></div>';
     list.appendChild(d);
   });
   const tb=document.getElementById("teacherBtns");
-  if(tb && !tb.children.length){ STAGES.forEach(st=>{ const b=document.createElement("button"); b.className="btn"; b.style.cssText="flex:0 0 auto; padding:8px 13px; font-size:15px; background:#eef1f7; color:var(--ink);"; b.textContent=st.id; b.title=st.name; b.onclick=()=>startStageTest(st.id); tb.appendChild(b); }); }
+  if(tb && !tb.children.length){ STAGES.forEach(st=>{ const b=document.createElement("button"); b.className="btn"; b.style.cssText="flex:0 0 auto; padding:8px 13px; font-size:15px; background:#eef1f7; color:var(--ink);"; b.textContent=stufeAnz(st.id); b.title=st.name; b.onclick=()=>startStageTest(st.id); tb.appendChild(b); }); }
   renderLeaderboard();
   chatZeigen(); if(chatAn()&&chatNachr!==null) chatHolen(); wahlZeigen(); wahlHolen();   // beim Zurueck auf die Startseite neu laden
 }
